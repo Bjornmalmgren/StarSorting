@@ -121,7 +121,7 @@ public partial class Constellation : Node3D
             {
                 StarsDone++;
             }
-            GD.Print(Stars[i].GlobalPosition.DistanceTo(new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, Stars[i].GlobalPosition.Z)));
+
         }
         if(StarsDone == StarsInConstellation)
         {
