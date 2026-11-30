@@ -48,6 +48,7 @@ public partial class GameEvents : Node
 
     public void EmitConstellationDone(string[] OrderToDrawBetweenStars, Vector2[] Positions, Array<Node3D> Stars)
     {
+  
         EmitSignal(SignalName.ConstellationDone, OrderToDrawBetweenStars,Positions,Stars);
     }
 

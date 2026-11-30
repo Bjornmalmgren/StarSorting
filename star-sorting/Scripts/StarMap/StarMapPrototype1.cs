@@ -29,8 +29,8 @@ public partial class StarMapPrototype1 : Node3D
     public bool OperateStarMap = false;
     bool CurrentlyDrawing = false;
     int CurrentGrid = 44+7;
-    float CameraSpeed = 0.03f;
-    float CameraSpeedFaster = 0.03f;
+    float CameraSpeed = 0.06f;
+    float CameraSpeedFaster = 0.04f;
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
