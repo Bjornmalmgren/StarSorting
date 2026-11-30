@@ -18,14 +18,11 @@ public partial class ConstellationManager : Node3D
     [Export]
     Array<Array<string>> ConstellationDrawOrder = new Array<Array<string>>();
 
-    [Export]
+
     Array<Array<Vector2>> SafetyConstellationPositions = new Array<Array<Vector2>>();
 
-
-
-    [Export]
     Array<Array<string>> SafetyConstellationStars = new Array<Array<string>>();
-    [Export]
+
     Array<Array<string>> SafetyConstellationDrawOrder = new Array<Array<string>>();
 
     [ExportToolButton("Refresh Constellations")]
