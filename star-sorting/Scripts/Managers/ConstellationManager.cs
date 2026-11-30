@@ -33,7 +33,16 @@ public partial class ConstellationManager : Node3D
     //choses the position of the stars that are to be created
     [Export]
     Node3D PositionChoser;
-    
+
+
+    public Callable DebugTest
+    {
+        get => Callable.From(DebugTesting);
+        set
+        {
+
+        }
+    }
 
     public Callable GetPositionAndDrawArray
     {
@@ -70,6 +79,15 @@ public partial class ConstellationManager : Node3D
 
         }
     }
+    public Callable StoreOldStarValues
+    {
+        get => Callable.From(StoreOldValues);
+        set
+        {
+
+        }
+    }
+
 
     [ExportCategory("ConstellationChoice")]
     private bool _ChangeExistingConstellation = false;
@@ -158,6 +176,24 @@ public partial class ConstellationManager : Node3D
                 {"hint_string", "RevertToOriginal" },
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
+
+            Properties.Add(new Dictionary()
+            {
+                {"name", "DebugTest" },
+                {"type", (int)Variant.Type.Callable},
+                {"hint", (int)PropertyHint.ToolButton},
+                {"hint_string", "DebugTest" },
+                {"usage", (int)PropertyUsageFlags.Editor }
+            });
+
+            Properties.Add(new Dictionary()
+            {
+                {"name", "StoreOldStarValues" },
+                {"type", (int)Variant.Type.Callable},
+                {"hint", (int)PropertyHint.ToolButton},
+                {"hint_string", "StoreOldStarValues" },
+                {"usage", (int)PropertyUsageFlags.Editor }
+            });
         }
         
     
@@ -165,6 +201,30 @@ public partial class ConstellationManager : Node3D
         return Properties;
     }
 
+
+    public void DebugTesting()
+    {
+        ConstellationPositions.Add(new Array<Vector2>());
+        ConstellationPositions.Add(new Array<Vector2>());
+        ConstellationPositions.Add(new Array<Vector2>());
+
+        ConstellationPositions[0].Add(new Vector2(122, 45));
+        ConstellationPositions[0].Add(new Vector2(122, 36));
+        ConstellationPositions[0].Add(new Vector2(130, 42));
+        ConstellationPositions[0].Add(new Vector2(135, 33));
+
+    }
+
+    public void StoreOldValues()
+    {
+        SafetyConstellationPositions.Clear();
+        SafetyConstellationDrawOrder.Clear();
+        SafetyConstellationStars.Clear();
+
+        SafetyConstellationPositions = ConstellationPositions.Duplicate(true);
+        SafetyConstellationDrawOrder = ConstellationDrawOrder.Duplicate(true);
+        SafetyConstellationStars = ConstellationStars.Duplicate(true);
+    }
 
     public override Variant _Get(StringName property)
     {
@@ -181,12 +241,14 @@ public partial class ConstellationManager : Node3D
 
     public void AddNewStar()
     {
+        StoreOldValues();
+
         var TempPositions = ConstellationPositions[CurrentConstellation];
         TempPositions.Add(NewStarPosition);
         var TempName = ConstellationStars[CurrentConstellation];
         TempName.Add(StarName);
-        var TempOrder = ConstellationDrawOrder[CurrentConstellation];
-       
+
+        //StoreOldValues();
 
         ConstellationPositions[CurrentConstellation] = TempPositions;
         ConstellationDrawOrder[CurrentConstellation] = CurrentConstellationsOrder;
@@ -197,9 +259,9 @@ public partial class ConstellationManager : Node3D
 
     public void RevertToOriginalArrays()
     {
-        ConstellationPositions = SafetyConstellationPositions;
-        ConstellationDrawOrder = SafetyConstellationDrawOrder;
-        ConstellationStars = SafetyConstellationStars;
+        ConstellationPositions = SafetyConstellationPositions.Duplicate(true);
+        ConstellationDrawOrder = SafetyConstellationDrawOrder.Duplicate(true);
+        ConstellationStars = SafetyConstellationStars.Duplicate(true);
     }
 
     //fixes existing constellations
