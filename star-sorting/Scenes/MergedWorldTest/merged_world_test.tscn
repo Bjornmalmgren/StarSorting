@@ -37,6 +37,11 @@ data = ExtResource("5_efgwt")
 modelRotationDegrees = Vector3(-90, 90, 0)
 modelScale = 70.0
 
+[node name="StarMapViewport" type="SubViewport" parent="." unique_id=1532808463]
+own_world_3d = true
+size = Vector2i(2048, 2048)
+render_target_update_mode = 4
+
 [node name="StarMapPrototype1" parent="." unique_id=1944135883 instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
 
