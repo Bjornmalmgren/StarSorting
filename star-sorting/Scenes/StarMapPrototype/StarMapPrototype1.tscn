@@ -143,11 +143,11 @@ fov = 96.5
 size = 56.0
 
 [node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1833207996]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 28, 2.3410454)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 28, 2.341)
 light_energy = 17.075
 light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_size = 1.0
 area_range = 15.0
 area_attenuation = 0.0
-area_size = Vector2(88, 56)
+area_size = Vector2(100, 56)
