@@ -78,7 +78,7 @@ font_size = 90
 horizontal_alignment = 0
 
 [node name="StarMapGrid" type="MeshInstance3D" parent="." unique_id=1345439374]
-transform = Transform3D(88, 0, 0, 0, 56, -1.511468e-07, 0, 8.455765e-06, 1.001, 44, 28, -11)
+transform = Transform3D(100, 0, 0, 0, 56, -1.511468e-07, 0, 8.455765e-06, 1.001, 50, 28, -11)
 layers = 7
 mesh = SubResource("BoxMesh_5nfw5")
 script = ExtResource("3_7fhu6")
@@ -126,25 +126,26 @@ Stars = []
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("Constellations", "PositionChoser")]
 script = ExtResource("5_3ghi2")
-Constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
+Constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3"), null]
 ConstellationPositions = Array[Array]([[Vector2(122, 45), Vector2(122, 38), Vector2(130, 42), Vector2(135, 35)], [Vector2(154, 45), Vector2(165, 46), Vector2(170, 42), Vector2(150, 38), Vector2(158, 35)], [Vector2(129, 14), Vector2(135, 9), Vector2(134, 19), Vector2(139, 13), Vector2(150, 10), Vector2(145, 18), Vector2(145, 15)]])
 ConstellationStars = Array[Array]([["Abdicus", "Klarna", "Atrocius", "Testu"], ["Tepums", "Nuzders", "Kocan", "Platums", "Nesaut"], ["Omakt", "Utibriax", "Gisleesh", "Qirsol", "Nuca", "Zlak", "Isluxaecs"]])
 ConstellationDrawOrder = Array[Array]([["0,1", "1,2", "2,0", "2,3"], ["0,1", "1,2", "2,3", "3,4", "4,2"], ["0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0"]])
 PositionChoser = NodePath("ChosePosition")
-Index = 3
 
 [node name="ChosePosition" type="Node3D" parent="ConstellationManager" unique_id=1072206434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.821667, 18.764416, -9.400113)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ConstellationManager/ChosePosition" unique_id=445867439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.273895, -10.621525, 3.4087582)
 mesh = SubResource("SphereMesh_j7ty3")
 
 [node name="OverheadCam" type="Camera3D" parent="." unique_id=797653283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 28.333048, 14.210278)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 28, 14.21)
 cull_mask = 1048571
 projection = 1
 current = true
-size = 56.155
+fov = 96.5
+size = 56.0
 
 [node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=1833207996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 28, 2.3410454)

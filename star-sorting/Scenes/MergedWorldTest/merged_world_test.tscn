@@ -39,7 +39,7 @@ modelScale = 70.0
 
 [node name="StarMapViewport" type="SubViewport" parent="." unique_id=1532808463]
 own_world_3d = true
-size = Vector2i(2048, 2048)
+size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
 [node name="StarMapPrototype1" parent="StarMapViewport" unique_id=1944135883 node_paths=PackedStringArray("OrbDomeViewport", "StarMapScreen", "PlayerEditViewport", "PlayerEditViewportCam") instance=ExtResource("5_67l1d")]
