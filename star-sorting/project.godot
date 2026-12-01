@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-InputManager="*uid://c1jnelprxyl5l"
 GameEvents="*uid://dlaqp67hbw4ad"
+InputManager="*uid://bmhav3lf5adx1"
 
 [display]
 
