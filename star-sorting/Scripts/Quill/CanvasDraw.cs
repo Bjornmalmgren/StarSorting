@@ -60,14 +60,14 @@ public partial class CanvasDraw : Node2D
 
     public override void _Ready()
 	{
-
+        GameEvents.Instance.ConstellationDone += AddContellationsToDraw;
         Lines = new Array<Line>();
         Circles = new Array<Circle>();
         GameEvents.Instance.StarmapEnded += ExitQuill;
 
         CircleIndicatorPosition = Vector2.Zero;
         CircleIndicatorRadius = -1;
-        GameEvents.Instance.ConstellationDone += AddContellationsToDraw;
+       
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -132,7 +132,8 @@ public partial class CanvasDraw : Node2D
 
     public void AddContellationsToDraw(string[] OrderToDrawBetweenStars, Vector2[] Positions, Array<Node3D> Stars)
     {
-        
+        GD.Print("Here");
+        GD.Print(OrderToDrawBetweenStars.Count());
         
 
         for (int i = 0; i < OrderToDrawBetweenStars.Length; i++)

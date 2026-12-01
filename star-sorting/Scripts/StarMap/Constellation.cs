@@ -36,7 +36,7 @@ public partial class Constellation : Node3D
     int RandomYFloor = 0;
     int RandomYCeiling = 56;
 
-    float StarPlacementLeniancy = 0.5f;
+    float StarPlacementLeniancy = 3.0f;
 
     float StarScale = 0.5f;
     [Export]
@@ -121,6 +121,7 @@ public partial class Constellation : Node3D
             {
                 StarsDone++;
             }
+
         }
         if(StarsDone == StarsInConstellation)
         {
