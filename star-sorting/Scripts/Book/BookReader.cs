@@ -20,12 +20,11 @@ public partial class BookReader : CanvasLayer
     private Button prevButton;
     [Export] 
     private Button nextButton;
-
+    
 
     private Texture2D coverPageTexture;
     private List<Control> pages = new();
-    private int currentState = 0; // 0 = Closed cover, 1+ = Open spreads
-   
+    public int currentState = 0; // 0 = Closed cover, 1+ = Open spreads
     public void Initialize(BookData data)
     {
         if (data == null) 
@@ -68,7 +67,7 @@ public partial class BookReader : CanvasLayer
         }
 
         
-        currentState = 0;
+        currentState = data.leftAtPage;
         UpdateBookDisplay();
     }
     public override void _Process(double delta)
@@ -91,7 +90,7 @@ public partial class BookReader : CanvasLayer
             return;
         }
         currentState--;
-        
+
         UpdateBookDisplay();
     }
     public void OnButtonNextPressed()
@@ -102,7 +101,7 @@ public partial class BookReader : CanvasLayer
             return;
         }
         currentState++;
-     
+
         UpdateBookDisplay();
     }
     private void UpdateBookDisplay()

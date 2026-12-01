@@ -18,6 +18,8 @@ public partial class BookData : Resource
     public bool RotateCover90Degrees { get; set; } = false;
     [Export]
     public bool RotateClockwise { get; set; } = false;
+    
+    public int leftAtPage = 0;
 
     [ExportCategory("If Book Is Scene")]
     /// <summary>

@@ -233,6 +233,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         
         if (activeBookUI != null)
         {
+            //saves the page the book was on
+            data.leftAtPage = activeBookUI.currentState;
             activeBookUI.QueueFree();
             activeBookUI = null;
         }
