@@ -106,16 +106,16 @@ public partial class StarMapPrototype1 : Node3D
             if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = -1;
-                HoldingStarLabel.Position = new Vector2(-300, 0);
-                GridLabel.Position = new Vector2(-300, 50);
+                HoldingStarLabel.Position = new Vector2(-200, 0);
+                GridLabel.Position = new Vector2(-200, 50);
                 StarHolder.FlipH = true;
 
             }else if(GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = 1;
                 StarHolder.FlipH = false;
-                HoldingStarLabel.Position = new Vector2(300, 0);
-                GridLabel.Position = new Vector2(300, 50);
+                HoldingStarLabel.Position = new Vector2(100, 0);
+                GridLabel.Position = new Vector2(100, 50);
             }
             StarHolder.Position = GetViewport().GetMousePosition() + new Vector2(50*SideOfScreen, 0);
             if (InputManager.Instance.PickupPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
