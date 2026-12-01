@@ -91,7 +91,7 @@ public partial class Player : CharacterBody3D
             Vector3 vec = new Vector3(Mathf.Clamp(playerCamera.Rotation.X, -Mathf.DegToRad(80), Mathf.DegToRad(80)), playerCamera.Rotation.Y, playerCamera.Rotation.Z);
             playerCamera.Rotation = vec;
         }
-        if (@event.IsActionPressed("mouse_left_click"))
+        if (InputManager.Instance.MouseLeftJustPressed)
         {
             if (isReading || isOperatingStarmap)
             {
@@ -108,7 +108,7 @@ public partial class Player : CharacterBody3D
             }
 
         }
-        if (@event.IsActionPressed("interact"))
+        if (InputManager.Instance.InteractPressed)
         {
             if(isReading)
             {
@@ -139,7 +139,7 @@ public partial class Player : CharacterBody3D
             }
 
         }
-        if (@event.IsActionPressed("open_menu"))
+        if (InputManager.Instance.OpenMenuPressed)
         {
             if(isReading)
             {

@@ -113,16 +113,18 @@ public partial class StarMapPrototype1 : Node3D
                 StarHolder.FlipH = false;
             }
             StarHolder.Position = GetViewport().GetMousePosition() + new Vector2(50*SideOfScreen, 0);
-            if (Input.IsActionJustPressed("pickup") && CurrentlyHoveringStar && CurrentlyHeldStar == null)
+            if (InputManager.Instance.PickupPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
             {
 
                 CurrentlyHeldStar = Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex];
+                InputManager.Instance.PickupPressed = false;
             }
-            else if (Input.IsActionJustPressed("pickup") && CurrentlyHeldStar != null && !CurrentlyDrawing)
+            else if (InputManager.Instance.PickupPressed && CurrentlyHeldStar != null && !CurrentlyDrawing)
             {
                 Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
                 CurrentlyHeldStar = null;
+                InputManager.Instance.PickupPressed = false;
             }
 
             if (CurrentlyHeldStar != null)
@@ -133,29 +135,33 @@ public partial class StarMapPrototype1 : Node3D
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
             }
             //zoom
-            if (Input.IsActionJustReleased("scroll_wheel_up"))
+            if (InputManager.Instance.ScrollWheelUp)
             {
-                if(Camera.Size > MinZoom)
+                InputManager.Instance.ScrollWheelUp = false;
+                if (Camera.Size > MinZoom)
                 {
-                    Camera.Size -= 0.2f;
+                    Camera.Size -= 1f;
                 }
             }
-            if (Input.IsActionJustReleased("scroll_wheel_down"))
+            if (InputManager.Instance.ScrollWheelDown)
             {
+                InputManager.Instance.ScrollWheelDown = false;
                 if (Camera.Size < MaxZoom)
                 {
-                    Camera.Size += 0.2f;
+                    Camera.Size += 1f;
                 }
             }
 
 
             //drag the camera with the mouse and pick up stars
-            if (Input.IsActionJustPressed("mouse_left_click")){
+            if (InputManager.Instance.MouseLeftJustPressed)
+            {
                 DragScreen = true;
                 LastFramesMousePos = GetViewport().GetMousePosition();
             }
-            if (Input.IsActionJustReleased("mouse_left_click"))
+            else if (InputManager.Instance.MouseLeftReleased)
             {
+                
                 DragScreen = false;
             }
 
@@ -176,24 +182,24 @@ public partial class StarMapPrototype1 : Node3D
 
             if (OperateStarMap && !MouseCameraMovement)
         {
-            if (Input.IsActionPressed("move_faster"))
+            if (InputManager.Instance.MoveFasterPressed)
             {
                 CameraSpeedFaster = 0.04f;
             }
 
-            if (Input.IsActionPressed("move_left"))
+            if (InputManager.Instance.MoveLeftPressed)
             {
                 Camera.Position -= new Vector3(CameraSpeed + CameraSpeedFaster, 0, 0);
             }
-            if (Input.IsActionPressed("move_forward"))
+            if (InputManager.Instance.MoveForwardPressed)
             {
                 Camera.Position += new Vector3(0, CameraSpeed + CameraSpeedFaster, 0);
             }
-            if (Input.IsActionPressed("move_right"))
+            if (InputManager.Instance.MoveRightPressed)
             {
                 Camera.Position += new Vector3(CameraSpeed + CameraSpeedFaster, 0, 0);
             }
-            if (Input.IsActionPressed("move_backward"))
+            if (InputManager.Instance.MoveBackwardPressed)
             {
                 Camera.Position -= new Vector3(0, CameraSpeed + CameraSpeedFaster, 0);
             }
@@ -203,13 +209,13 @@ public partial class StarMapPrototype1 : Node3D
         }
         CameraSpeedFaster = 0;
 
-        if (Input.IsActionJustPressed("change_to_drawing_mode") && CurrentlyHeldStar == null)
+        if (InputManager.Instance.ChangeToDrawingModePressed && CurrentlyHeldStar == null)
         {
             CurrentlyDrawing = !CurrentlyDrawing;
             StarHolder.Visible = !StarHolder.Visible;
         }
 
-        if (Input.IsActionJustPressed("mouse_left_click") && CurrentlyHeldStar == null && !CurrentlyDrawing)
+        if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !CurrentlyDrawing)
         {
             
             RayCast.ForceRaycastUpdate();
@@ -225,7 +231,7 @@ public partial class StarMapPrototype1 : Node3D
             
             
         }
-        else if(Input.IsActionJustPressed("mouse_left_click") && CurrentlyHeldStar != null && !CurrentlyDrawing && !MouseCameraMovement)
+        else if(InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing && !MouseCameraMovement)
         {
             (CurrentlyHeldStar.GetParent() as Constellation).CheckCorrectPositions();
             CurrentlyHeldStar = null;
