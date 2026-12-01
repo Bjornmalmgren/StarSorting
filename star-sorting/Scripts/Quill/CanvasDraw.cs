@@ -77,10 +77,11 @@ public partial class CanvasDraw : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-        if (Input.IsActionJustPressed("change_to_drawing_mode") && StarMap.CurrentlyHeldStar == null && StarMap.OperateStarMap)
+        if (InputManager.Instance.ChangeToDrawingModePressed && StarMap.CurrentlyHeldStar == null && StarMap.OperateStarMap)
         {
             InDrawMode = !InDrawMode;
             ShowDrawMenu(!Menu.Visible);
+            InputManager.Instance.ChangeToDrawingModePressed = false;
         }
         if(Brush.Selected != SelectedBrush)
         {
@@ -136,7 +137,7 @@ public partial class CanvasDraw : Node2D
 
     public void AddContellationsToDraw(string[] OrderToDrawBetweenStars, Vector2[] Positions, Array<Node3D> Stars)
     {
-        GD.Print("Here");
+
         GD.Print(OrderToDrawBetweenStars.Count());
         
 
@@ -169,7 +170,7 @@ public partial class CanvasDraw : Node2D
 
         DrawSetTransformMatrix(GetGlobalTransform().AffineInverse());
         
-		if(InDrawMode && CanDraw && Input.IsActionPressed("mouse_left_click"))
+		if(InDrawMode && CanDraw && InputManager.Instance.MouseLeftPressed)
 		{
             if(SelectedBrush == 0)
             {
@@ -249,7 +250,7 @@ public partial class CanvasDraw : Node2D
         }
 
         //permanent circle
-        if (InDrawMode && Input.IsActionJustPressed("mouse_left_click") && CanDraw)
+        if (InDrawMode && InputManager.Instance.MouseLeftJustPressed && CanDraw)
         {
             if (SelectedBrush == 1)
             {
@@ -259,7 +260,7 @@ public partial class CanvasDraw : Node2D
                 CircleIndicatorPosition = CurrentMousePosition;
             }
         }
-        if (InDrawMode && Input.IsActionJustReleased("mouse_left_click") && CanDraw)
+        if (InDrawMode && InputManager.Instance.MouseLeftReleased && CanDraw)
         {
             if (SelectedBrush == 1 && CircleIndicatorPosition != Vector2.Zero)
             {

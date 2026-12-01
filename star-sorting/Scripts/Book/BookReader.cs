@@ -70,7 +70,19 @@ public partial class BookReader : CanvasLayer
         currentState = data.leftAtPage;
         UpdateBookDisplay();
     }
-
+    public override void _Process(double delta)
+    {
+        if (InputManager.Instance.NextPressed)
+        {
+            InputManager.Instance.NextPressed = false;
+            OnButtonNextPressed();
+        }
+        if (InputManager.Instance.ChangeToDrawingModePressed)
+        {
+            InputManager.Instance.ChangeToDrawingModePressed = false;
+            OnButtonPreviousPressed();
+        }
+    }
     public void OnButtonPreviousPressed()
     {
         if(currentState<=0)
