@@ -84,6 +84,7 @@ public partial class StarMapPrototype1 : Node3D
         if (SharedSkyMaterial != null && OrbDomeViewport != null)
         {
             SharedSkyMaterial.AlbedoTexture = OrbDomeViewport.GetTexture();
+            SharedSkyMaterial.EmissionEnabled = true;
             
             SharedSkyMaterial.EmissionTexture = OrbDomeViewport.GetTexture();
         }

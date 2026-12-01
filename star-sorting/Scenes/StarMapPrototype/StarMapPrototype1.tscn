@@ -3,15 +3,14 @@
 [ext_resource type="Script" uid="uid://dyqh4j2liejyk" path="res://Scripts/StarMap/StarMapPrototype1.cs" id="1_6usu6"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarMapMaterial.tres" id="2_1k2ha"]
 [ext_resource type="Script" uid="uid://bakmoic5cyp0f" path="res://Scripts/Grid.cs" id="3_7fhu6"]
-[ext_resource type="PackedScene" uid="uid://cdrh4ed55qlco" path="res://Scenes/QuillPrototype/canvas_draw.tscn" id="4_3ghi2"]
 [ext_resource type="PackedScene" uid="uid://bqepf8s4nx4f5" path="res://Scenes/StarMapPrototype/Constellation.tscn" id="4_c6in8"]
 [ext_resource type="Script" uid="uid://defukebk2uqqb" path="res://Scripts/Managers/ConstellationManager.cs" id="5_3ghi2"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fhu6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ghi2"]
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7fhu6"]
-material = SubResource("StandardMaterial3D_7fhu6")
+material = SubResource("StandardMaterial3D_3ghi2")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4f6j3"]
 
@@ -101,10 +100,6 @@ CorrectPositions = PackedVector2Array(122, 45, 122, 38, 130, 42, 135, 35)
 CorrectStars = PackedStringArray("Abdicus", "Klarna", "Atrocius", "Testu")
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,0", "2,3")
 Stars = []
-
-[node name="CanvasDraw" parent="." unique_id=2129074521 node_paths=PackedStringArray("Camera") instance=ExtResource("4_3ghi2")]
-position = Vector2(-3, 2)
-Camera = NodePath("../Camera3D")
 
 [node name="Constellation 2" parent="." unique_id=37396266 node_paths=PackedStringArray("Camera", "StarMapGridMesh", "Stars") instance=ExtResource("4_c6in8")]
 Camera = NodePath("../Camera3D")

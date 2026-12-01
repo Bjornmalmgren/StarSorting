@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
 [ext_resource type="Resource" uid="uid://qtgs8gfee84e" path="res://Scenes/BookPrototype/ConstellationReport.tres" id="5_efgwt"]
 [ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
+[ext_resource type="PackedScene" uid="uid://cdrh4ed55qlco" path="res://Scenes/QuillPrototype/canvas_draw.tscn" id="8_yr7xu"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -39,6 +40,7 @@ modelScale = 70.0
 
 [node name="StarMapViewport" type="SubViewport" parent="." unique_id=1532808463]
 own_world_3d = true
+use_hdr_2d = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
@@ -47,7 +49,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
 OrbDomeViewport = NodePath("..")
 StarMapScreen = NodePath("../../StarmapLayer/SubViewportContainer")
 PlayerEditViewport = NodePath("../../StarmapLayer/SubViewportContainer/SubViewport")
-PlayerEditViewportCam = NodePath("../../StarmapLayer/SubViewportContainer/SubViewport/Camera3D")
+PlayerEditViewportCam = NodePath("../../StarmapLayer/SubViewportContainer/SubViewport/PlayerEditorCam")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078991047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 14, -10)
@@ -154,4 +156,10 @@ handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 0
 
-[node name="Camera3D" type="Camera3D" parent="StarmapLayer/SubViewportContainer/SubViewport" unique_id=1379584631]
+[node name="CanvasDraw" parent="StarmapLayer/SubViewportContainer/SubViewport" unique_id=2129074521 node_paths=PackedStringArray("Camera") instance=ExtResource("8_yr7xu")]
+Camera = NodePath("../PlayerEditorCam")
+
+[node name="PlayerEditorCam" type="Camera3D" parent="StarmapLayer/SubViewportContainer/SubViewport" unique_id=1379584631]
+projection = 1
+size = 12.893
+far = 4004.65

@@ -26,7 +26,7 @@ public partial class CanvasDraw : Node2D
 {
 
 	bool InDrawMode = false;
-
+    bool IsOpen = false;
     [ExportCategory("Refrences")]
     [Export]
     Camera3D Camera;
@@ -64,7 +64,7 @@ public partial class CanvasDraw : Node2D
         Lines = new Array<Line>();
         Circles = new Array<Circle>();
         GameEvents.Instance.StarmapEnded += ExitQuill;
-
+        GameEvents.Instance.StarmapStarted += EnterUI;
         CircleIndicatorPosition = Vector2.Zero;
         CircleIndicatorRadius = -1;
        
@@ -149,7 +149,10 @@ public partial class CanvasDraw : Node2D
         }
     }
 
-
+    public void EnterUI()
+    {
+        IsOpen= true;
+    }
     public void ExitQuill()
     {
         InDrawMode = false;
@@ -158,12 +161,12 @@ public partial class CanvasDraw : Node2D
 
     public override void _Draw()
     {
-        if (!(GetParent() as StarMapPrototype1).OperateStarMap)
+        if (!IsOpen)
         {
             Menu.Visible = false;
             return;
         }
-        if ((GetParent() as StarMapPrototype1).OperateStarMap)
+        if (IsOpen)
         {
            Menu.Visible = true;
         }
