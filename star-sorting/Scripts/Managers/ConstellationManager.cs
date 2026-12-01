@@ -126,7 +126,7 @@ public partial class ConstellationManager : Node3D
         set
         {
             _ChangeExistingConstellation = value;
-            NotifyPropertyListChanged();
+            NotifyPropertyListChanged(); 
         }
     }
 
@@ -170,6 +170,7 @@ public partial class ConstellationManager : Node3D
 
     private int RemoveConstellationIndex = 0;
 
+    //contains which of the propertys should be shown when a bool is enabled
     public override Array<Dictionary> _GetPropertyList()
     {
         Array<Dictionary> Properties = [];
@@ -265,14 +266,7 @@ public partial class ConstellationManager : Node3D
                 {"hint_string", "StoreOldStarValues" },
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
-            Properties.Add(new Dictionary()
-            {
-                {"name", "AddConstellation" },
-                {"type", (int)Variant.Type.Callable},
-                {"hint", (int)PropertyHint.ToolButton},
-                {"hint_string", "AddConstellation" },
-                {"usage", (int)PropertyUsageFlags.Editor }
-            });
+
         }
 
         if (_CreateNewConstellations)
@@ -377,6 +371,7 @@ public partial class ConstellationManager : Node3D
 
 
 
+    //stores old values from the arrays
     public void StoreOldValues()
     {
         SafetyConstellationPositions.Clear();

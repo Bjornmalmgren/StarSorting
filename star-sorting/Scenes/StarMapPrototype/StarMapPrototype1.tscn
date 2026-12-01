@@ -124,9 +124,6 @@ Constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), 
 ConstellationPositions = Array[Array]([[Vector2(122, 45), Vector2(122, 38), Vector2(130, 42), Vector2(135, 35)], [Vector2(154, 45), Vector2(165, 46), Vector2(170, 42), Vector2(150, 38), Vector2(158, 35)], [Vector2(129, 14), Vector2(135, 9), Vector2(134, 19), Vector2(139, 13), Vector2(150, 10), Vector2(145, 18), Vector2(145, 15)]])
 ConstellationStars = Array[Array]([["Abdicus", "Klarna", "Atrocius", "Testu"], ["Tepums", "Nuzders", "Kocan", "Platums", "Nesaut"], ["Omakt", "Utibriax", "Gisleesh", "Qirsol", "Nuca", "Zlak", "Isluxaecs"]])
 ConstellationDrawOrder = Array[Array]([["0,1", "1,2", "2,0", "2,3"], ["0,1", "1,2", "2,3", "3,4", "4,2"], ["0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0"]])
-SafetyConstellationPositions = Array[Array]([[Vector2(122, 45), Vector2(122, 38), Vector2(130, 42), Vector2(135, 35)], [Vector2(154, 45), Vector2(165, 46), Vector2(170, 42), Vector2(150, 38), Vector2(158, 35)], [Vector2(129, 14), Vector2(135, 9), Vector2(134, 19), Vector2(139, 13), Vector2(150, 10), Vector2(145, 18), Vector2(145, 15)]])
-SafetyConstellationStars = Array[Array]([["Abdicus", "Klarna", "Atrocius", "Testu"], ["Tepums", "Nuzders", "Kocan", "Platums", "Nesaut"], ["Omakt", "Utibriax", "Gisleesh", "Qirsol", "Nuca", "Zlak", "Isluxaecs"]])
-SafetyConstellationDrawOrder = Array[Array]([["0,1", "1,2", "2,0", "2,3"], ["0,1", "1,2", "2,3", "3,4", "4,2"], ["0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0"]])
 PositionChoser = NodePath("ChosePosition")
 Index = 3
 
