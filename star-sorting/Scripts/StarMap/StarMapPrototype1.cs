@@ -15,15 +15,19 @@ public partial class StarMapPrototype1 : Node3D
     [Export]
     Camera3D Camera;
     [Export]
-    Label3D GridLabel;
+    Label GridLabel;
     [Export]
-    Label3D HoldingStarLabel;
+    Label HoldingStarLabel;
+    [Export]
+    Sprite2D StarHolder;
+    [Export]
+    Node2D DrawSystem;
     [ExportCategory("Variables")]
    
     int CurrentHoveringStar = -1;
     bool CurrentlyHoveringStar = false;
     [Export]
-    Node3D CurrentlyHeldStar = null;
+    public Node3D CurrentlyHeldStar = null;
     RayCast3D RayCast;
     
     bool MouseCameraMovement = true;
@@ -37,10 +41,15 @@ public partial class StarMapPrototype1 : Node3D
     int CurrentHoveringConstellationIndex = 0;
 
     Array<Constellation> Constellations = new Array<Constellation>();
-    [Export]
-    Sprite2D StarHolder;
-    
+   
     int SideOfScreen = 1; //1 for right and -1 for left
+    bool DragScreen = false;
+
+    Vector2 LastFramesMousePos = new Vector2();
+
+    Vector2 MousePositionWhenExiting = new Vector2();
+    float MaxZoom = 30;
+    float MinZoom = 12.8f;
 
     public override void _Ready()
     {
@@ -57,9 +66,9 @@ public partial class StarMapPrototype1 : Node3D
             }
             
         }
+        MousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
 
-
-        Input.MouseMode = Input.MouseModeEnum.Confined;
+        Input.MouseMode = Input.MouseModeEnum.Captured;
 
         //checks if this is the correct start position
  
@@ -76,6 +85,11 @@ public partial class StarMapPrototype1 : Node3D
         GameEvents.Instance.StarmapStarted += StarMapEnter;
         GameEvents.Instance.MouseEnteredStar += MouseEnteredStar;
         GameEvents.Instance.MouseExitedStar += MouseExitedStar;
+        if (MouseCameraMovement)
+        {
+            (Camera.GetChild(0) as MeshInstance3D).Visible = false;
+            (Camera.GetChild(1) as MeshInstance3D).Visible = false;
+        }
     }
 
     
@@ -88,7 +102,7 @@ public partial class StarMapPrototype1 : Node3D
 
         if (OperateStarMap && MouseCameraMovement)
         {
-            
+            //picking up stars
             if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = -1;
@@ -104,7 +118,7 @@ public partial class StarMapPrototype1 : Node3D
 
                 CurrentlyHeldStar = Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex];
             }
-            else if (Input.IsActionJustPressed("pickup") && CurrentlyHeldStar != null)
+            else if (Input.IsActionJustPressed("pickup") && CurrentlyHeldStar != null && !CurrentlyDrawing)
             {
                 Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
@@ -112,12 +126,51 @@ public partial class StarMapPrototype1 : Node3D
             }
 
             if (CurrentlyHeldStar != null)
-            {   
-                Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * SideOfScreen,-0.15f,0);
+            {
+                float ZoomDiff = Camera.Size / MinZoom;
+                if (ZoomDiff == 0) ZoomDiff = 1;
+                Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * SideOfScreen * ZoomDiff,-0.15f,0);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
             }
+            //zoom
+            if (Input.IsActionJustReleased("scroll_wheel_up"))
+            {
+                if(Camera.Size > MinZoom)
+                {
+                    Camera.Size -= 0.2f;
+                }
+            }
+            if (Input.IsActionJustReleased("scroll_wheel_down"))
+            {
+                if (Camera.Size < MaxZoom)
+                {
+                    Camera.Size += 0.2f;
+                }
+            }
 
-            //drag the camera with the mouse and pick up stars with space? while hovering them
+
+            //drag the camera with the mouse and pick up stars
+            if (Input.IsActionJustPressed("mouse_left_click")){
+                DragScreen = true;
+                LastFramesMousePos = GetViewport().GetMousePosition();
+            }
+            if (Input.IsActionJustReleased("mouse_left_click"))
+            {
+                DragScreen = false;
+            }
+
+            if (DragScreen && !CurrentlyDrawing)
+            {
+                Vector2 NewFramesMousePos = GetViewport().GetMousePosition();
+                Vector2 Movement = NewFramesMousePos-LastFramesMousePos;
+                LastFramesMousePos = NewFramesMousePos;
+                
+                Camera.GlobalPosition += new Vector3(-Movement.X*0.01f, Movement.Y * 0.01f, 0);
+
+            }
+            Vector3 ProjectMouse = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
+            CurrentGrid = StarMapGrid.GridPosition(CurrentGrid, new Vector2(ProjectMouse.X, ProjectMouse.Y));
+            GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
         }
 
 
@@ -125,7 +178,7 @@ public partial class StarMapPrototype1 : Node3D
         {
             if (Input.IsActionPressed("move_faster"))
             {
-                CameraSpeedFaster = 0.03f;
+                CameraSpeedFaster = 0.04f;
             }
 
             if (Input.IsActionPressed("move_left"))
@@ -153,14 +206,7 @@ public partial class StarMapPrototype1 : Node3D
         if (Input.IsActionJustPressed("change_to_drawing_mode") && CurrentlyHeldStar == null)
         {
             CurrentlyDrawing = !CurrentlyDrawing;
-            if(Input.MouseMode == Input.MouseModeEnum.Captured)
-            {
-                Input.MouseMode = Input.MouseModeEnum.Confined;
-            }
-            else
-            {
-                Input.MouseMode = Input.MouseModeEnum.Captured;
-            }
+            StarHolder.Visible = !StarHolder.Visible;
         }
 
         if (Input.IsActionJustPressed("mouse_left_click") && CurrentlyHeldStar == null && !CurrentlyDrawing)
@@ -196,12 +242,15 @@ public partial class StarMapPrototype1 : Node3D
 
     public void StarMapExit()
     {
+        MousePositionWhenExiting = GetViewport().GetMousePosition();
+        (DrawSystem as CanvasDraw).InDrawMode = false;
+        (DrawSystem as CanvasDraw).Menu.Visible = false;
         StarHolder.Visible = false;
         CurrentlyDrawing = false;
         OperateStarMap = false;
         Camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
-
+        
     }
 
     public void StarMapEnter()
@@ -210,6 +259,7 @@ public partial class StarMapPrototype1 : Node3D
         OperateStarMap = true;
         Camera.Current = true;
         StarHolder.Visible = true;
+        GetViewport().WarpMouse(MousePositionWhenExiting);
     }
 
     public override void _PhysicsProcess(double delta)

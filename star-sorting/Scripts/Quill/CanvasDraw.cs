@@ -25,19 +25,23 @@ public partial class Circle : Resource
 public partial class CanvasDraw : Node2D
 {
 
-	bool InDrawMode = false;
+	public bool InDrawMode = false;
 
     [ExportCategory("Refrences")]
     [Export]
     Camera3D Camera;
     [Export]
-    Control Menu;
+    public Control Menu;
     [Export]
     HSlider Slider;
     [Export]
     OptionButton Brush;
     [Export]
     OptionButton Color;
+    [Export]
+    StarMapPrototype1 StarMap;
+
+
     [ExportCategory("Variables")]
     Vector2 LastMousePos;
     Vector2 CurrentMousePosition;
@@ -67,16 +71,16 @@ public partial class CanvasDraw : Node2D
 
         CircleIndicatorPosition = Vector2.Zero;
         CircleIndicatorRadius = -1;
-       
+        Menu.Visible = false;
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-        if (Input.IsActionJustPressed("change_to_drawing_mode"))
+        if (Input.IsActionJustPressed("change_to_drawing_mode") && StarMap.CurrentlyHeldStar == null && StarMap.OperateStarMap)
         {
             InDrawMode = !InDrawMode;
-      
+            ShowDrawMenu(!Menu.Visible);
         }
         if(Brush.Selected != SelectedBrush)
         {
@@ -158,15 +162,11 @@ public partial class CanvasDraw : Node2D
 
     public override void _Draw()
     {
-        if (!(GetParent() as StarMapPrototype1).OperateStarMap)
+        if (!StarMap.OperateStarMap)
         {
-            Menu.Visible = false;
             return;
         }
-        if ((GetParent() as StarMapPrototype1).OperateStarMap)
-        {
-           Menu.Visible = true;
-        }
+
         DrawSetTransformMatrix(GetGlobalTransform().AffineInverse());
         
 		if(InDrawMode && CanDraw && Input.IsActionPressed("mouse_left_click"))
@@ -329,6 +329,11 @@ public partial class CanvasDraw : Node2D
             
         }
        
+    }
+
+    public void ShowDrawMenu(bool show)
+    {
+        Menu.Visible = show;
     }
 
     public void HoveringGUI()

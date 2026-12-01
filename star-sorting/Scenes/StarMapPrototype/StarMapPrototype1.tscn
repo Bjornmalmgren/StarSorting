@@ -25,18 +25,25 @@ material = SubResource("ORMMaterial3D_7fhu6")
 
 [sub_resource type="SphereMesh" id="SphereMesh_j7ty3"]
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder")]
+[sub_resource type="LabelSettings" id="LabelSettings_1k2ha"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
+font_size = 24
+
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder", "DrawSystem")]
 script = ExtResource("1_6usu6")
 StarMapGrid = NodePath("StarMapGrid")
 Camera = NodePath("Camera3D")
-GridLabel = NodePath("Camera3D/Label3D")
-HoldingStarLabel = NodePath("Camera3D/HoldingStarLabel")
-StarHolder = NodePath("Camera3D/BesideMouse")
+GridLabel = NodePath("CanvasLayer/BesideMouse/GridLabel")
+HoldingStarLabel = NodePath("CanvasLayer/BesideMouse/StarHoldingLabel")
+StarHolder = NodePath("CanvasLayer/BesideMouse")
+DrawSystem = NodePath("CanvasLayer/CanvasDraw")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
 projection = 1
-size = 12.893
+size = 12.8
 far = 4004.65
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D" unique_id=882494382]
@@ -59,23 +66,6 @@ mesh = SubResource("BoxMesh_7fhu6")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/MeshInstance3D3/Area3D" unique_id=1399243849]
 shape = SubResource("BoxShape3D_4f6j3")
 disabled = true
-
-[node name="Label3D" type="Label3D" parent="Camera3D" unique_id=1540651341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.3370285, 6.032839, -4.363848)
-text = "test"
-font_size = 90
-horizontal_alignment = 0
-
-[node name="HoldingStarLabel" type="Label3D" parent="Camera3D" unique_id=39417190]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.338086, 5.222, -4.364)
-text = "test"
-font_size = 90
-horizontal_alignment = 0
-
-[node name="BesideMouse" type="Sprite2D" parent="Camera3D" unique_id=1864029889]
-visible = false
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_1k2ha")
 
 [node name="StarMapGrid" type="MeshInstance3D" parent="." unique_id=1345439374]
 transform = Transform3D(88, 0, 0, 0, 56, -1.511468e-07, 0, 8.455765e-06, 1.001, 44, 28, -11)
@@ -102,10 +92,6 @@ CorrectStars = PackedStringArray("Abdicus", "Klarna", "Atrocius", "Testu")
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,0", "2,3")
 Stars = []
 
-[node name="CanvasDraw" parent="." unique_id=2129074521 node_paths=PackedStringArray("Camera") instance=ExtResource("4_3ghi2")]
-position = Vector2(-3, 2)
-Camera = NodePath("../Camera3D")
-
 [node name="Constellation 2" parent="." unique_id=37396266 node_paths=PackedStringArray("Camera", "StarMapGridMesh", "Stars") instance=ExtResource("4_c6in8")]
 Camera = NodePath("../Camera3D")
 StarMapGridMesh = NodePath("../StarMapGrid")
@@ -127,7 +113,7 @@ Stars = []
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("Constellations", "PositionChoser")]
 script = ExtResource("5_3ghi2")
-Constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
+Constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3"), null]
 ConstellationPositions = Array[Array]([[Vector2(122, 45), Vector2(122, 38), Vector2(130, 42), Vector2(135, 35)], [Vector2(154, 45), Vector2(165, 46), Vector2(170, 42), Vector2(150, 38), Vector2(158, 35)], [Vector2(129, 14), Vector2(135, 9), Vector2(134, 19), Vector2(139, 13), Vector2(150, 10), Vector2(145, 18), Vector2(145, 15)]])
 ConstellationStars = Array[Array]([["Abdicus", "Klarna", "Atrocius", "Testu"], ["Tepums", "Nuzders", "Kocan", "Platums", "Nesaut"], ["Omakt", "Utibriax", "Gisleesh", "Qirsol", "Nuca", "Zlak", "Isluxaecs"]])
 ConstellationDrawOrder = Array[Array]([["0,1", "1,2", "2,0", "2,3"], ["0,1", "1,2", "2,3", "3,4", "4,2"], ["0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0"]])
@@ -149,3 +135,29 @@ light_size = 1.0
 area_range = 15.0
 area_attenuation = 0.0
 area_size = Vector2(88, 56)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508111353]
+
+[node name="BesideMouse" type="Sprite2D" parent="CanvasLayer" unique_id=1864029889]
+visible = false
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_1k2ha")
+
+[node name="GridLabel" type="Label" parent="CanvasLayer/BesideMouse" unique_id=1515303695]
+offset_left = 102.66667
+offset_top = -34.666668
+offset_right = 142.66667
+offset_bottom = -11.666668
+label_settings = SubResource("LabelSettings_1k2ha")
+
+[node name="StarHoldingLabel" type="Label" parent="CanvasLayer/BesideMouse" unique_id=1001955539]
+offset_left = 105.333336
+offset_top = -9.333333
+offset_right = 145.33334
+offset_bottom = 13.666667
+label_settings = SubResource("LabelSettings_g7wuw")
+
+[node name="CanvasDraw" parent="CanvasLayer" unique_id=2129074521 node_paths=PackedStringArray("Camera", "StarMap") instance=ExtResource("4_3ghi2")]
+position = Vector2(-3, 2)
+Camera = NodePath("../../Camera3D")
+StarMap = NodePath("../..")
