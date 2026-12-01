@@ -20,6 +20,11 @@ public partial class GameEvents : Node
     [Signal]
     public delegate void ConstellationDoneEventHandler(string[] OrderToDrawBetweenStars, Vector2[] Positions, Array<Node3D> Stars);
 
+    [Signal]
+    public delegate void MouseEnteredStarEventHandler(int StarIndex, int ConstellationIndex);
+    [Signal]
+    public delegate void MouseExitedStarEventHandler(int StarIndex, int ConstellationIndex);
+
 
     public override void _Ready()
     {
@@ -50,6 +55,16 @@ public partial class GameEvents : Node
     {
   
         EmitSignal(SignalName.ConstellationDone, OrderToDrawBetweenStars,Positions,Stars);
+    }
+
+    public void EmitMouseEnteredStar(int StarIndex, int ConstellationIndex)
+    {
+        EmitSignal(SignalName.MouseEnteredStar,StarIndex,ConstellationIndex);
+    }
+
+    public void EmitMouseExitedStar(int StarIndex, int ConstellationIndex)
+    {
+        EmitSignal(SignalName.MouseExitedStar, StarIndex, ConstellationIndex);
     }
 
 }

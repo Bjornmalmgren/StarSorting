@@ -166,17 +166,14 @@ public partial class Player : CharacterBody3D
     public void StartOperatingStarmap()
     {
         isOperatingStarmap = true;
-        (GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
-        GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
+        //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
+        //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
         GD.Print("Tried operating starmap");
     }
     public void StopOperatingStarmap()
     {
         GameEvents.Instance.EmitStarmapEnded();
         isOperatingStarmap = false;
-        (GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = false;
-        GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = false;
-        Input.MouseMode = Input.MouseModeEnum.Captured;
         GD.Print("Tried leaving starmap");
 
     }

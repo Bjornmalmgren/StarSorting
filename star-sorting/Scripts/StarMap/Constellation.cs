@@ -42,8 +42,11 @@ public partial class Constellation : Node3D
     [Export]
     bool Debug = false;
 
-    [ExportToolButton("Refresh Constellations")]
-    public Callable RunConstellation => Callable.From(RunInEditor);
+    int index = 0;
+
+   
+    static int ConstellationIndex = 0;
+
     public override void _Ready()
 	{
         if (Engine.IsEditorHint())
@@ -66,17 +69,13 @@ public partial class Constellation : Node3D
         //usefull for testing features associtaed with constellations
         if(Debug)
             DebugConstellation();
+        ConstellationIndex++;
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 	}
-
-    public void RunInEditor()
-    {
-        GD.Print("testing");
-    }
 
     void CreateStars()
     {
@@ -93,6 +92,10 @@ public partial class Constellation : Node3D
             Stars.Last<Node3D>().GlobalPosition = Pos;
             Stars.Last<Node3D>().Scale *= StarScale;
             (Stars.Last<Node3D>() as StarPrototype).StarName = CorrectStars[i];
+            (Stars.Last<Node3D>() as StarPrototype).StarIndex = index;
+            index++;
+            (Stars.Last<Node3D>() as StarPrototype).BelongsToConstellation = ConstellationIndex;
+
         }
     }
     //used to test and debug
