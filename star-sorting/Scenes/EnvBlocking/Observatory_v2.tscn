@@ -12,6 +12,7 @@
 [ext_resource type="Material" uid="uid://b8kssthq1gbda" path="res://Scenes/ShaderTesting/materials/glassRoof.tres" id="10_6n7g6"]
 [ext_resource type="Material" uid="uid://cbe6q4krqapmm" path="res://Scenes/ShaderTesting/materials/roofBeams.tres" id="11_6fe6t"]
 [ext_resource type="ArrayMesh" uid="uid://c3thd2tvtq81n" path="res://Assets/Floor03.fbx" id="12_mc473"]
+[ext_resource type="ArrayMesh" uid="uid://c1ba4uctkd3c4" path="res://Assets/Bookshelves.fbx" id="13_g5xx3"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mubur"]
 points = PackedVector3Array(-0.8207884, -0.17243142, -2.8146105, -0.8207884, 0.00352031, -2.8146105, -6.98151, -0.17243142, 0.5290063, 1.8191075, -0.17243142, 2.2889886, -6.8049383, 0.00352031, 0.70485467, 2.3468938, -0.17243142, -1.7585212, -1.8773257, 0.00352031, 2.2889886, -6.8049383, 0.00352031, -0.70243186, 1.6435003, 0.00352031, -2.4624143, -1.8773257, -0.17243142, 2.2889886, -6.8049383, -0.17243142, -0.70243186, 1.8191075, 0.00352031, 2.2889886, 2.8756447, -0.17243142, -0.35073513, 2.3468938, 0.00352031, -1.7585212, 0.76257014, -0.17243142, -2.8146105, 2.6990728, -0.17243142, 1.057051, 2.67843, 0, 0.32803065, -6.8049383, -0.17243142, 0.70485467, 2.3468938, 0.00352031, 1.7609439, 0.76257014, 0.00352031, -2.8146105, -6.98151, 0.00352031, -0.5265835, 1.6435003, -0.17243142, -2.4624143, 2.67843, -1.3877788e-17, -0.34721687, -6.98151, -0.17243142, -0.5265835, -6.98151, 0.00352031, 0.5290063, 2.3468938, -0.17243142, 1.7609439, 2.8756447, -0.17243142, 0.35265833, 2.6990728, -0.17243142, -1.0546281, 1.2913213, 0.00352031, -2.6382625, 1.2913213, -0.17243142, -2.6382625)
@@ -96,6 +97,7 @@ material_override = ExtResource("2_3fqx6")
 material_override = ExtResource("2_3fqx6")
 
 [node name="books" parent="." index="2" unique_id=2110142867]
+visible = false
 material_override = ExtResource("3_cmy58")
 
 [node name="dome" parent="." index="3" unique_id=818819232]
@@ -132,6 +134,7 @@ visible = false
 shape = SubResource("ConcavePolygonShape3D_kdbcn")
 
 [node name="shelves" parent="." index="6" unique_id=2071818611]
+visible = false
 material_override = ExtResource("7_6n7g6")
 
 [node name="Sphere" parent="." index="7" unique_id=811197995]
@@ -202,3 +205,10 @@ mesh = SubResource("ArrayMesh_cmy58")
 [node name="Floor03" type="MeshInstance3D" parent="." index="13" unique_id=2032706819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41997838, 0, 0.65029633)
 mesh = ExtResource("12_mc473")
+
+[node name="Bookshelves" type="MeshInstance3D" parent="." index="14" unique_id=1418084424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.423, 0, 0.652)
+mesh = ExtResource("13_g5xx3")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." index="15" unique_id=667309654]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.9365479, 3.7901416, 0.7151615)
