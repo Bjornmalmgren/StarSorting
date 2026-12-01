@@ -42,8 +42,12 @@ own_world_3d = true
 size = Vector2i(2048, 2048)
 render_target_update_mode = 4
 
-[node name="StarMapPrototype1" parent="." unique_id=1944135883 instance=ExtResource("5_67l1d")]
+[node name="StarMapPrototype1" parent="StarMapViewport" unique_id=1944135883 node_paths=PackedStringArray("OrbDomeViewport", "StarMapScreen", "PlayerEditViewport", "PlayerEditViewportCam") instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
+OrbDomeViewport = NodePath("..")
+StarMapScreen = NodePath("../../StarmapLayer/SubViewportContainer")
+PlayerEditViewport = NodePath("../../StarmapLayer/SubViewportContainer/SubViewport")
+PlayerEditViewportCam = NodePath("../../StarmapLayer/SubViewportContainer/SubViewport/Camera3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078991047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 14, -10)
@@ -133,3 +137,21 @@ light_color = Color(0.93333334, 0.4627451, 0, 1)
 light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
+
+[node name="StarmapLayer" type="CanvasLayer" parent="." unique_id=140469620]
+visible = false
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="StarmapLayer" unique_id=24808752]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="StarmapLayer/SubViewportContainer" unique_id=1539886413]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="StarmapLayer/SubViewportContainer/SubViewport" unique_id=1379584631]

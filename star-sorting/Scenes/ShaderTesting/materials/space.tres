@@ -76,6 +76,6 @@ shader_parameter/WarpSpeed = 0.1
 shader_parameter/Brighness = 0.61
 shader_parameter/StarBrighness = 10.0
 shader_parameter/CloudBrigtness = 0.1
-shader_parameter/CLoudAbsorbRed = 1.6099999999999999
+shader_parameter/CLoudAbsorbRed = 1.61
 shader_parameter/CLoudAbsorbGreen = 2.0
 shader_parameter/CloudAbsorbBlue = 1.0

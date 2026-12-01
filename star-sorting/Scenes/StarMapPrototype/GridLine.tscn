@@ -9,4 +9,5 @@ material = SubResource("StandardMaterial3D_c6in8")
 [node name="Node3D" type="Node3D" unique_id=87849186]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1392549472]
+layers = 4
 mesh = SubResource("BoxMesh_j7ty3")

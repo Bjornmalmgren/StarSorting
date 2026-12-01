@@ -18,12 +18,29 @@ public partial class StarMapPrototype1 : Node3D
     Label3D GridLabel;
     [Export]
     Label3D HoldingStarLabel;
+    
+    [Export] 
+    public SubViewport OrbDomeViewport;
+    [Export] 
+    public SubViewportContainer StarMapScreen; // On your CanvasLayer, Visible = false at start
+    [Export] 
+    public SubViewport PlayerEditViewport;
+    [Export] 
+    public Camera3D PlayerEditViewportCam;
+
+    [Export] 
+    public Camera3D OverheadCaptureCam;
+
+    [Export] 
+    public StandardMaterial3D SharedSkyMaterial;
+
     [ExportCategory("Variables")]
    
     int CurrentHoveringStar = -1;
     bool CurrentlyHoveringStar = false;
     [Export]
     Node3D CurrentlyHeldStar = null;
+    
     RayCast3D RayCast;
     //
     public bool OperateStarMap = false;
@@ -37,8 +54,9 @@ public partial class StarMapPrototype1 : Node3D
         RayCast = new RayCast3D();
         AddChild(RayCast);
 
+        GameEvents.Instance.StarmapStarted += StartOperatingStarmap;
+        GameEvents.Instance.StarmapEnded += StopOperatingStarmap;
 
-        
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
         //checks if this is the correct start position
@@ -52,11 +70,35 @@ public partial class StarMapPrototype1 : Node3D
        
         //sets camera position to middle of the starting grid
        Camera.GlobalPosition = new Vector3(StarMapGrid.GridSquares[CurrentGrid].BLCorner.X, StarMapGrid.GridSquares[CurrentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
- 
+       
+        
+        if (OrbDomeViewport != null && PlayerEditViewport != null)
+        {
+            PlayerEditViewport.World3D = OrbDomeViewport.FindWorld3D();
+        }
+        if (OverheadCaptureCam != null && StarMapGrid != null)
+        {
+            
+            OverheadCaptureCam.Current = true;
+        }
+        if (SharedSkyMaterial != null && OrbDomeViewport != null)
+        {
+            SharedSkyMaterial.AlbedoTexture = OrbDomeViewport.GetTexture();
+            
+            SharedSkyMaterial.EmissionTexture = OrbDomeViewport.GetTexture();
+        }
+
     }
 
-    
 
+    public override void _ExitTree()
+    {
+        if (!Engine.IsEditorHint() && GameEvents.Instance != null)
+        {
+            GameEvents.Instance.StarmapEnded -= StopOperatingStarmap;
+            GameEvents.Instance.StarmapStarted -= StartOperatingStarmap;
+        }
+    }
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
@@ -135,6 +177,10 @@ public partial class StarMapPrototype1 : Node3D
             NewPosition.Z = CurrentlyHeldStar.GlobalPosition.Z;
             CurrentlyHeldStar.GlobalPosition = NewPosition;
         }
+        if (PlayerEditViewportCam != null && Camera != null)
+        {
+            PlayerEditViewportCam.GlobalTransform = Camera.GlobalTransform;
+        }
     }
 
     public override void _PhysicsProcess(double delta)
@@ -152,5 +198,23 @@ public partial class StarMapPrototype1 : Node3D
 
     }
 
-       
+
+    public void StartOperatingStarmap()
+    {
+        GD.Print("Got to starmap operation");
+        OperateStarMap = true;
+        StarMapScreen.Visible = true; // Shows the star map full-screen!
+        PlayerEditViewportCam.Current = true;
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+
+    }
+    public void StopOperatingStarmap()
+    {
+
+        OperateStarMap = false;
+        StarMapScreen.Visible = false; // Returns immediately to the 3D Player camera!
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+
+
+    }
 }

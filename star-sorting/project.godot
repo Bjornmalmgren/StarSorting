@@ -85,6 +85,7 @@ move_faster={
 
 [layer_names]
 
+3d_render/layer_3="Grid&Labels"
 3d_physics/layer_1="world"
 3d_physics/layer_2="Interactables"
 

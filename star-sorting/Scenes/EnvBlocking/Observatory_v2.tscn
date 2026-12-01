@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://x74kxexkl554" path="res://Scripts/StarMap/TheOrb.cs" id="5_3fqx6"]
 [ext_resource type="Material" uid="uid://br7b2q1jux721" path="res://Scenes/ShaderTesting/materials/shelves.tres" id="7_6n7g6"]
 [ext_resource type="Material" uid="uid://fh8s1s2135gt" path="res://Scenes/ShaderTesting/materials/table.tres" id="8_6fe6t"]
+[ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarMapMaterial.tres" id="9_mc473"]
 [ext_resource type="Material" uid="uid://b8kssthq1gbda" path="res://Scenes/ShaderTesting/materials/glassRoof.tres" id="10_6n7g6"]
 [ext_resource type="Material" uid="uid://cbe6q4krqapmm" path="res://Scenes/ShaderTesting/materials/roofBeams.tres" id="11_6fe6t"]
 
@@ -88,19 +89,19 @@ shadow_mesh = SubResource("ArrayMesh_x4x8q")
 
 [node name="observatory test scene_v2" unique_id=1615855448 instance=ExtResource("1_mubur")]
 
-[node name="angle" parent="." index="0" unique_id=768422166]
+[node name="angle" parent="." index="0" unique_id=610030026]
 material_override = ExtResource("2_3fqx6")
 
-[node name="angle_002" parent="." index="1" unique_id=1090621114]
+[node name="angle_002" parent="." index="1" unique_id=1392505788]
 material_override = ExtResource("2_3fqx6")
 
-[node name="books" parent="." index="2" unique_id=1261373014]
+[node name="books" parent="." index="2" unique_id=2114682233]
 material_override = ExtResource("3_cmy58")
 
-[node name="dome" parent="." index="3" unique_id=1300915320]
+[node name="dome" parent="." index="3" unique_id=78119405]
 surface_material_override/0 = ExtResource("3_1hybo")
 
-[node name="floor" parent="." index="4" unique_id=1370669536]
+[node name="floor" parent="." index="4" unique_id=329127818]
 material_override = ExtResource("4_kdbcn")
 
 [node name="CollisionBody" type="StaticBody3D" parent="floor" index="0" unique_id=1456145]
@@ -111,7 +112,7 @@ shape = SubResource("ConvexPolygonShape3D_mubur")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="floor/CollisionBody" index="1" unique_id=1302771141]
 shape = SubResource("ConvexPolygonShape3D_3fqx6")
 
-[node name="platform" parent="." index="5" unique_id=1968970104]
+[node name="platform" parent="." index="5" unique_id=1832238776]
 material_override = ExtResource("2_3fqx6")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="platform" index="0" unique_id=1679256583]
@@ -129,13 +130,13 @@ transform = Transform3D(0.28415912, 0, 0, 0, 0.28415912, 0, 0, 0, 0.28415912, 0,
 visible = false
 shape = SubResource("ConcavePolygonShape3D_kdbcn")
 
-[node name="shelves" parent="." index="6" unique_id=1756432443]
+[node name="shelves" parent="." index="6" unique_id=194192875]
 material_override = ExtResource("7_6n7g6")
 
-[node name="Sphere" parent="." index="7" unique_id=1488673287]
+[node name="Sphere" parent="." index="7" unique_id=351114014]
 visible = false
 
-[node name="table" parent="." index="8" unique_id=1728525666]
+[node name="table" parent="." index="8" unique_id=1675882847]
 material_override = ExtResource("8_6fe6t")
 
 [node name="CollisionBody" type="StaticBody3D" parent="table" index="0" unique_id=248105852]
@@ -158,9 +159,9 @@ shape = SubResource("ConvexPolygonShape3D_6n7g6")
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="table/CollisionBody" index="5" unique_id=479254800]
 shape = SubResource("ConvexPolygonShape3D_6fe6t")
 
-[node name="the orb" parent="." index="9" unique_id=16375356 node_paths=PackedStringArray("interactPrompt")]
+[node name="the orb" parent="." index="9" unique_id=1315945108 node_paths=PackedStringArray("interactPrompt")]
 transform = Transform3D(6.734, 0, 0, 0, 6.734, 0, 0, 0, 6.734, -0.4168154, 1.1191255, 0.6628785)
-material_override = ExtResource("3_1hybo")
+material_override = ExtResource("9_mc473")
 script = ExtResource("5_3fqx6")
 interactPrompt = NodePath("Label3D")
 
@@ -185,10 +186,10 @@ outline_size = 5
 visible = false
 shape = SubResource("ConvexPolygonShape3D_g5xx3")
 
-[node name="window" parent="." index="10" unique_id=2019054241]
+[node name="window" parent="." index="10" unique_id=1766897063]
 material_override = ExtResource("10_6n7g6")
 
-[node name="window_001" parent="." index="11" unique_id=1555245222]
+[node name="window_001" parent="." index="11" unique_id=515560574]
 visible = false
 material_override = ExtResource("2_3fqx6")
 
