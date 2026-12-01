@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://37ln5ngofvoh" path="res://Scripts/Quill/CanvasDraw.cs" id="1_5jgbo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5nfw5"]
-size = Vector2(240, 216)
+size = Vector2(167, 216)
 
 [node name="CanvasDraw" type="Node2D" unique_id=2129074521 node_paths=PackedStringArray("Menu", "Slider", "Brush", "Color")]
 script = ExtResource("1_5jgbo")
@@ -17,7 +17,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_top = 99.0
 offset_right = 148.0
-offset_bottom = 250.0
+offset_bottom = 293.0
 
 [node name="Clear" type="Button" parent="Menu" unique_id=2085056031]
 layout_mode = 0
@@ -99,8 +99,7 @@ value = 1.0
 [node name="Area2D" type="Area2D" parent="." unique_id=1544760983]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2020707510]
-visible = false
-position = Vector2(78, 199)
+position = Vector2(74.5, 199)
 shape = SubResource("RectangleShape2D_5nfw5")
 
 [connection signal="mouse_entered" from="Menu" to="." method="HoveringGUI"]
@@ -112,5 +111,3 @@ shape = SubResource("RectangleShape2D_5nfw5")
 [connection signal="mouse_entered" from="Menu/Color/OptionButton" to="." method="HoveringGUI"]
 [connection signal="mouse_entered" from="Menu/WidthSlider" to="." method="HoveringGUI"]
 [connection signal="mouse_entered" from="Menu/WidthSlider/HSlider" to="." method="HoveringGUI"]
-[connection signal="mouse_entered" from="Area2D" to="." method="HoveringGUI"]
-[connection signal="mouse_exited" from="Area2D" to="." method="NotHoveringGUI"]

@@ -49,6 +49,7 @@ public partial class CanvasDraw : Node2D
     [Export]
     Array<Line> LinesBetweenStars = new Array<Line>();
 
+    
     Vector2 CircleIndicatorPosition;
     float CircleIndicatorRadius;
     
@@ -88,7 +89,10 @@ public partial class CanvasDraw : Node2D
             SelectedColor = Color.Selected;
             ColorPicker();
         }
+        bool isMouseOverSettings = Menu.GetGlobalRect().HasPoint(GetGlobalMousePosition());
 
+        // Automatically disables interaction while inside the settings rect, and re-enables the instant you leave!
+        CanDraw = !isMouseOverSettings;
         LastMousePos = CurrentMousePosition;
         CurrentMousePosition = GetGlobalMousePosition();
         QueueRedraw();
@@ -336,10 +340,8 @@ public partial class CanvasDraw : Node2D
 
     public void HoveringGUI()
     {
+        GD.Print("went into gui");
         CanDraw = false;
     }
-    public void NotHoveringGUI()
-    {
-        CanDraw = true;
-    }
+   
 }
