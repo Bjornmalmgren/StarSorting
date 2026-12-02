@@ -22,8 +22,9 @@ tonemap_mode = 3
 
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
 
-[node name="Player" parent="." unique_id=1506620306 instance=ExtResource("2_67l1d")]
+[node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("Keyboard") instance=ExtResource("2_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8864365, 0, 0)
+Keyboard = NodePath("../CanvasLayer")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.7476034)
@@ -133,3 +134,58 @@ light_color = Color(0.93333334, 0.4627451, 0, 1)
 light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1294382389]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1589380986]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerInputs" type="Label" parent="CanvasLayer/Panel" unique_id=431533172]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -269.0
+offset_top = -114.0
+offset_right = -1.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player Inputs
+W: Move forward
+A: Move Left
+S: Move Backward
+D: Move Right
+
+Left Mouse Button: Pick up objects
+F: Interact with objects
+Tab: Open and close this menu
+E: In books goes to next page
+Q: In books goes to previous page"
+
+[node name="StarMapInputs" type="Label" parent="CanvasLayer/Panel" unique_id=278427033]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = -114.0
+offset_right = 348.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Star Map Inputs
+Left Mouse Button: Picks up stars
+Right Mouse Button: Hold  and drag
+to move around
+
+Q: Switch to drawing mode
+Left Mouse Button: Hold it to draw"

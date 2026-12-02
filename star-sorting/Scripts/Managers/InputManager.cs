@@ -26,6 +26,7 @@ public partial class InputManager : Node
     public bool MoveLeftPressed = false;
     public bool MoveBackwardPressed = false;
     public bool MoveRightPressed = false;
+    public bool TabMenuPressed = false;
 
     public override void _Ready()
     {
@@ -42,6 +43,8 @@ public partial class InputManager : Node
         NextPressed = Input.IsActionJustPressed("next");
         //Q
         ChangeToDrawingModePressed = Input.IsActionJustPressed("change_to_drawing_mode");
+
+        TabMenuPressed = Input.IsActionJustPressed("tab_menu");
         //mouse motion
         if (@event is InputEventMouseMotion eventMouseMotion)
         {
