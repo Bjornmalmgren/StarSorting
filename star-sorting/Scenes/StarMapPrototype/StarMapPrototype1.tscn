@@ -139,6 +139,7 @@ area_size = Vector2(88, 56)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508111353]
 
 [node name="BesideMouse" type="Sprite2D" parent="CanvasLayer" unique_id=1864029889]
+visible = false
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_1k2ha")
 
