@@ -84,12 +84,16 @@ public partial class Player : CharacterBody3D
         {
             if (isReading || isOperatingStarmap || tabMenuOpen)
             {
-                return;
+                //return;
             }
-            RotateY(-eventMouseMotion.Relative.X * mouseSensitivity);
-            playerCamera.RotateX(-eventMouseMotion.Relative.Y * mouseSensitivity);
-            Vector3 vec = new Vector3(Mathf.Clamp(playerCamera.Rotation.X, -Mathf.DegToRad(80), Mathf.DegToRad(80)), playerCamera.Rotation.Y, playerCamera.Rotation.Z);
-            playerCamera.Rotation = vec;
+            else
+            {
+                RotateY(-eventMouseMotion.Relative.X * mouseSensitivity);
+                playerCamera.RotateX(-eventMouseMotion.Relative.Y * mouseSensitivity);
+                Vector3 vec = new Vector3(Mathf.Clamp(playerCamera.Rotation.X, -Mathf.DegToRad(80), Mathf.DegToRad(80)), playerCamera.Rotation.Y, playerCamera.Rotation.Z);
+                playerCamera.Rotation = vec;
+            }
+            
         }
         if (InputManager.Instance.MouseLeftJustPressed)
         {
@@ -110,6 +114,7 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.InteractPressed)
         {
+            
             if(isReading)
             {
               

@@ -33,10 +33,16 @@ public partial class InputManager : Node
         Instance = this;
     }
 
+    public override void _Process(double delta)
+    {
+        
+    }
+
     public override void _Input(InputEvent @event)
     {
         //space bar
         PickupPressed = Input.IsActionJustPressed("pickup");
+        
         //left shift
         MoveFasterPressed = Input.IsActionPressed("move_faster");
         //E
@@ -46,10 +52,10 @@ public partial class InputManager : Node
 
         TabMenuPressed = Input.IsActionJustPressed("tab_menu");
         //mouse motion
-        if (@event is InputEventMouseMotion eventMouseMotion)
-        {
-            MouseMotion = eventMouseMotion;
-        }
+        //if (@event is InputEventMouseMotion eventMouseMotion)
+        //{
+        //    MouseMotion = eventMouseMotion;
+        //}
         //mouse scroll wheel
         ScrollWheelUp = Input.IsActionJustReleased("scroll_wheel_up");
         ScrollWheelDown = Input.IsActionJustReleased("scroll_wheel_down");
@@ -70,10 +76,10 @@ public partial class InputManager : Node
         OpenMenuPressed  = Input.IsActionJustPressed("open_menu");
 
         //WASD
-        MoveForwardPressed = Input.IsActionPressed("move_forward", true);
-        MoveLeftPressed = Input.IsActionPressed("move_left", true);
-        MoveBackwardPressed = Input.IsActionPressed("move_backward", true);
-        MoveRightPressed = Input.IsActionPressed("move_right", true);
+        MoveForwardPressed = Input.IsActionPressed("move_forward");
+        MoveLeftPressed = Input.IsActionPressed("move_left");
+        MoveBackwardPressed = Input.IsActionPressed("move_backward");
+        MoveRightPressed = Input.IsActionPressed("move_right");
     }
 
     
