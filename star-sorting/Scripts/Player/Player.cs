@@ -16,7 +16,7 @@ public partial class Player : CharacterBody3D
 
     [ExportCategory("Variables")]
     [Export]
-    public float Speed { get; set; } = 6.0f;
+    public float Speed { get; set; } = 5.0f;
     [Export]
     public float JumpVelocity { get; set; } = 4.5f;
     [Export]
