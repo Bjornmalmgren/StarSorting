@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Linq;
+using static Godot.OpenXRInterface;
 
 [Tool]
 public partial class ConstellationManager : Node3D
@@ -169,6 +170,24 @@ public partial class ConstellationManager : Node3D
     private int CurrentIndex = 0;
 
     private int RemoveConstellationIndex = 0;
+
+    //varibles for creating the stars
+    int TotalStars = 0;
+
+    Array<int> AmountOfEachStarType = new Array<int>();
+    [ExportCategory("Creating Stars")]
+    [Export]
+    public Array<Node3D> Stars = new Array<Node3D>();
+
+    int RandomXFloor = 100;
+    int RandomXCeiling = 188;
+
+    int RandomYFloor = 0;
+    int RandomYCeiling = 56;
+    float StarScale = 0.5f;
+    int index = 0;
+    string StarPath = "res://Scenes/StarMapPrototype/Star.tscn";
+    static int ConstellationIndex = 0;
 
     //contains which of the propertys should be shown when a bool is enabled
     public override Array<Dictionary> _GetPropertyList()
@@ -496,14 +515,14 @@ public partial class ConstellationManager : Node3D
 
             
             Constellations[i].CorrectPositions = new Vector2[ConstellationPositions[i].Count];
-            Constellations[i].CorrectStars = new string[ConstellationPositions[i].Count];
+            //Constellations[i].CorrectStars = new string[ConstellationPositions[i].Count];
             Constellations[i].OrderToDrawBetweenStars = new string[ConstellationPositions[i].Count];
             Constellations[i].StarsInConstellation = ConstellationPositions[i].Count;
             
             for (int j = 0; j < Constellations[i].StarsInConstellation; j++)
             {
                 Constellations[i].CorrectPositions[j] = ConstellationPositions[i][j];
-                Constellations[i].CorrectStars[j] = ConstellationStars[i][j];
+                //Constellations[i].CorrectStars[j] = ConstellationStars[i][j];
                 Constellations[i].OrderToDrawBetweenStars[j] = ConstellationDrawOrder[i][j];
             }
             
@@ -537,17 +556,76 @@ public partial class ConstellationManager : Node3D
 		{
             //GameEvents.Instance.SendConstellations += GetConstellations;
             (GetChild(0) as Node3D).Visible = false;
+            
+            AmountOfEachStarType.Add(0);
+            AmountOfEachStarType.Add(0);
+            AmountOfEachStarType.Add(0);
+            AmountOfEachStarType.Add(0);
+            AmountOfEachStarType.Add(0);
+            AmountOfEachStarType.Add(0);
+            CreateStars();
         }
 
 		
 		
 	}
 
+    void CreateStars()
+    {
+        //gets how many stars are needed and of which type
+        foreach(var constellation in Constellations)
+        {
+            if (constellation == null) break;   
+            AmountOfStars += constellation.StarsInConstellation;
+            foreach(var startype in constellation.CorrectStars)
+            {
+                AmountOfEachStarType[((int)startype)] += 1;
+            }
+        }
 
-	public override void _Process(double delta)
+        PackedScene StarScene = GD.Load<PackedScene>(StarPath);
+        RandomNumberGenerator rand = new RandomNumberGenerator();
+        foreach (var constellation in Constellations)
+        {
+            for(int i = 0; i < constellation.StarsInConstellation; i++)
+            {
+                Stars.Add(StarScene.Instantiate() as Node3D);
+                AddChild(Stars.Last<Node3D>());
+
+                Godot.Vector3 Pos = new Godot.Vector3(rand.RandfRange(RandomXFloor, RandomXCeiling), rand.RandfRange(RandomYFloor, RandomYCeiling), constellation.Camera.GlobalPosition.Z - constellation.StarDistanceFromCamera);
+                Stars.Last<Node3D>().GlobalPosition = Pos;
+                Stars.Last<Node3D>().Scale *= StarScale;
+                (Stars.Last<Node3D>() as StarPrototype).TypeOfStar = constellation.CorrectStars[i];
+                (Stars.Last<Node3D>() as StarPrototype).StarIndex = index;
+                index++;
+                (Stars.Last<Node3D>() as StarPrototype).BelongsToConstellation = ConstellationIndex;
+            }
+            ConstellationIndex++;
+        }
+
+    }
+
+    public void CheckCorrectPosition(int StarIndex)
+    {
+        foreach (var constellation in Constellations)
+        {
+            constellation.CheckCorrectPositions((Stars[StarIndex] as StarPrototype).TypeOfStar, Stars[StarIndex].GlobalPosition, StarIndex);
+        }
+    }
+
+
+    public override void _Process(double delta)
 	{
-       
-       
+
+        if (Engine.IsEditorHint())
+        {
+
+            
+        }
+        else
+        {
+            
+        }
 
     }
 

@@ -22,6 +22,8 @@ public partial class StarMapPrototype1 : Node3D
     Sprite2D StarHolder;
     [Export]
     Node2D DrawSystem;
+    [Export]
+    public ConstellationManager ConstellationManager;
     [ExportCategory("Variables")]
    
     int CurrentHoveringStar = -1;
@@ -107,7 +109,7 @@ public partial class StarMapPrototype1 : Node3D
             if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = -1;
-                HoldingStarLabel.Position = new Vector2(-200, 0);
+                HoldingStarLabel.Position = new Vector2(-100- HoldingStarLabel.Size.X, 0);
                 GridLabel.Position = new Vector2(-200, 50);
                 StarHolder.FlipH = true;
 
@@ -122,21 +124,27 @@ public partial class StarMapPrototype1 : Node3D
             //pickup
             if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
             {
-
-                CurrentlyHeldStar = Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex];
-                HoldingStarLabel.Text = (Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex] as StarPrototype).StarName;
+             
+                CurrentlyHeldStar = ConstellationManager.Stars[CurrentHoverinStarIndex];
+                string[] Parts = ((ConstellationManager.Stars[CurrentHoverinStarIndex] as StarPrototype).TypeOfStar).ToString().Split("_");
+                HoldingStarLabel.Text = "Held star: " + Parts[0] + " " + Parts[1];
                 InputManager.Instance.MouseLeftJustPressed = false;
+                
+
+
             }
             else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing)
             {
                 
                 Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
-                (CurrentlyHeldStar.GetParent() as Constellation).CheckCorrectPositions();
+                (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
                 CurrentlyHeldStar = null;
                 InputManager.Instance.MouseLeftJustPressed = false;
                 HoldingStarLabel.Text = "";
+                HoldingStarLabel.Size = new Vector2(10, 10);
             }
+            
             //setting held stars ro correct position
             float ZoomDiff = Camera.Size / MinZoom;
             if (ZoomDiff == 0) ZoomDiff = 1;
@@ -237,7 +245,9 @@ public partial class StarMapPrototype1 : Node3D
                 Node3D Parent = ((RayCast.GetCollider() as Area3D).GetParent().GetParent() as Node3D);
 
                 CurrentlyHeldStar = Parent;
-                HoldingStarLabel.Text = "Held star: " + (Parent as StarPrototype).StarName;
+                string[] Parts = ((Parent as StarPrototype).TypeOfStar).ToString().Split("_");
+                HoldingStarLabel.Text = "Held star: " +Parts[0] + " " + Parts[1];
+
             }
             
             
@@ -245,7 +255,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         else if(InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing && !MouseCameraMovement)
         {
-            (CurrentlyHeldStar.GetParent() as Constellation).CheckCorrectPositions();
+            (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
             CurrentlyHeldStar = null;
             HoldingStarLabel.Text = "";
 

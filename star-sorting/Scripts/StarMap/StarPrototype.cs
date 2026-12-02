@@ -6,8 +6,9 @@ public partial class StarPrototype : Node3D
 
 
 	[Export]
-	public string StarName;
+	public StarType TypeOfStar;
 
+	
 	public int StarIndex = 0;
 	public int BelongsToConstellation = 0;
 

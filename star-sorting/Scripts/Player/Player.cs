@@ -12,8 +12,8 @@ public partial class Player : CharacterBody3D
 
     [Export]
     public Marker3D carryObjectMarker;
-    
-
+    [Export]
+    public CanvasLayer Keyboard;
     [ExportCategory("Variables")]
     [Export]
     public float Speed { get; set; } = 5.0f;
@@ -27,7 +27,7 @@ public partial class Player : CharacterBody3D
 
 	public bool isReading = false;
     public bool isOperatingStarmap = false;
-
+    public bool tabMenuOpen = true;
 
     public override void _Ready()
     {
@@ -45,7 +45,7 @@ public partial class Player : CharacterBody3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        if (isReading||isOperatingStarmap)
+        if (isReading||isOperatingStarmap||tabMenuOpen)
         {
             return;
         }
@@ -82,7 +82,7 @@ public partial class Player : CharacterBody3D
     {
         if (@event is InputEventMouseMotion eventMouseMotion)
         {
-            if (isReading || isOperatingStarmap)
+            if (isReading || isOperatingStarmap || tabMenuOpen)
             {
                
             }
@@ -114,6 +114,7 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.InteractPressed)
         {
+            
             if(isReading)
             {
               
@@ -156,6 +157,14 @@ public partial class Player : CharacterBody3D
                 StopOperatingStarmap();
                 return;
             }
+        }
+        //show the menu describing inputs
+        if (InputManager.Instance.TabMenuPressed && !isReading && !isOperatingStarmap)
+        {
+            InputManager.Instance.TabMenuPressed = false;
+            tabMenuOpen = !Keyboard.Visible;
+            Keyboard.Visible = !Keyboard.Visible;
+            
         }
 
     }
