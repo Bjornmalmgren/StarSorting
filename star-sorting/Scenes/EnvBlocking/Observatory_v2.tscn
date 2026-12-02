@@ -232,8 +232,7 @@ shape = SubResource("ConvexPolygonShape3D_6fe6t")
 
 [node name="the orb2" type="MeshInstance3D" parent="." index="9" unique_id=1843632282]
 transform = Transform3D(78.462, 0, 0, 0, 78.462, 0, 0, 0, 78.462, 0, 0, 0)
-material_override = ExtResource("3_1hybo")
-material_overlay = ExtResource("9_ehf6g")
+material_override = ExtResource("9_ehf6g")
 mesh = SubResource("ArrayMesh_qpcn2")
 
 [node name="the orb" parent="." index="10" unique_id=1315945108 node_paths=PackedStringArray("interactPrompt")]

@@ -126,7 +126,7 @@ omni_range = 8.19246
 
 [node name="TextureViewport" type="SubViewport" parent="." unique_id=1412702150]
 transparent_bg = true
-size = Vector2i(1920, 1080)
+size = Vector2i(2048, 2048)
 script = ExtResource("7_yr7xu")
 SharedSkyMaterial = ExtResource("8_mx83o")
 
