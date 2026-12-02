@@ -1,0 +1,15 @@
+using Godot;
+using System;
+
+public partial class TextureLoader : SubViewport
+{
+    [Export] public StandardMaterial3D SharedSkyMaterial { get; set; }
+
+    public override void _Ready()
+    {
+        if (SharedSkyMaterial != null)
+        {
+            SharedSkyMaterial.AlbedoTexture = GetTexture();
+        }
+    }
+}

@@ -48,6 +48,7 @@ far = 4004.65
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D" unique_id=882494382]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, -6)
+layers = 4
 mesh = SubResource("BoxMesh_7fhu6")
 
 [node name="Area3D" type="Area3D" parent="Camera3D/MeshInstance3D2" unique_id=2127840566]
@@ -68,8 +69,8 @@ shape = SubResource("BoxShape3D_4f6j3")
 disabled = true
 
 [node name="StarMapGrid" type="MeshInstance3D" parent="." unique_id=1345439374]
-transform = Transform3D(88, 0, 0, 0, 56, -1.511468e-07, 0, 8.455765e-06, 1.001, 44, 28, -11)
-layers = 7
+transform = Transform3D(100, 0, 0, 0, 56, -1.511468e-07, 0, 8.455765e-06, 1.001, 50, 28, -11)
+layers = 4
 mesh = SubResource("BoxMesh_5nfw5")
 script = ExtResource("3_7fhu6")
 

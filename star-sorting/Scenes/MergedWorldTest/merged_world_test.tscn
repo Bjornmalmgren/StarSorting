@@ -6,6 +6,8 @@
 [ext_resource type="Resource" uid="uid://b7ssgbfk7qrab" path="res://Scenes/BookPrototype/CelestialCartography101.tres" id="4_0atyl"]
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
 [ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
+[ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
+[ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -29,11 +31,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.74760
 data = ExtResource("4_0atyl")
 modelRotationDegrees = Vector3(-90, 90, 0)
 modelScale = 100.0
-
-[node name="StarMapViewport" type="SubViewport" parent="." unique_id=1532808463]
-own_world_3d = true
-size = Vector2i(2048, 2048)
-render_target_update_mode = 4
 
 [node name="StarMapPrototype1" parent="." unique_id=1944135883 instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
@@ -126,3 +123,17 @@ light_color = Color(0.93333334, 0.4627451, 0, 1)
 light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
+
+[node name="TextureViewport" type="SubViewport" parent="." unique_id=1412702150]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+script = ExtResource("7_yr7xu")
+SharedSkyMaterial = ExtResource("8_mx83o")
+
+[node name="OverheadCam" type="Camera3D" parent="TextureViewport" unique_id=2102093176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 28, 0)
+keep_aspect = 0
+cull_mask = 1048571
+projection = 1
+fov = 122.4
+size = 100.0
