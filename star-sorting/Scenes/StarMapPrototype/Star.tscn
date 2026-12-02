@@ -9,7 +9,7 @@ disable_receive_shadows = true
 material = SubResource("StandardMaterial3D_3ghi2")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5nfw5"]
-radius = 0.559132
+radius = 0.8328005
 
 [node name="Star" type="Node3D" unique_id=2036784439]
 script = ExtResource("1_47l23")

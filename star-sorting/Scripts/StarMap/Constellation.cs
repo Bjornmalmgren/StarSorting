@@ -43,8 +43,8 @@ public partial class Constellation : Node3D
     bool Debug = false;
 
     int index = 0;
+    
 
-   
     static int ConstellationIndex = 0;
 
     public override void _Ready()
@@ -126,6 +126,7 @@ public partial class Constellation : Node3D
             }
 
         }
+
         if(StarsDone == StarsInConstellation)
         {
             for (int i = 0; i < StarsInConstellation; i++)

@@ -48,9 +48,10 @@ public partial class StarMapPrototype1 : Node3D
     Vector2 LastFramesMousePos = new Vector2();
 
     Vector2 MousePositionWhenExiting = new Vector2();
-    float MaxZoom = 30;
-    float MinZoom = 12.8f;
-
+    float MaxZoom = 26f;
+    float MinZoom = 13f;
+    [Export]
+    bool Lmb = false;
     public override void _Ready()
     {
         RayCast = new RayCast3D();
@@ -118,25 +119,30 @@ public partial class StarMapPrototype1 : Node3D
                 GridLabel.Position = new Vector2(100, 50);
             }
             StarHolder.Position = GetViewport().GetMousePosition() + new Vector2(50*SideOfScreen, 0);
-            if (InputManager.Instance.PickupPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
+            //pickup
+            if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
             {
 
                 CurrentlyHeldStar = Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex];
                 HoldingStarLabel.Text = (Constellations[CurrentHoveringConstellationIndex].Stars[CurrentHoverinStarIndex] as StarPrototype).StarName;
-                InputManager.Instance.PickupPressed = false;
+                InputManager.Instance.MouseLeftJustPressed = false;
             }
-            else if (InputManager.Instance.PickupPressed && CurrentlyHeldStar != null && !CurrentlyDrawing)
+            else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing)
             {
+                
                 Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
+                (CurrentlyHeldStar.GetParent() as Constellation).CheckCorrectPositions();
                 CurrentlyHeldStar = null;
-                InputManager.Instance.PickupPressed = false;
+                InputManager.Instance.MouseLeftJustPressed = false;
+                HoldingStarLabel.Text = "";
             }
-
+            //setting held stars ro correct position
+            float ZoomDiff = Camera.Size / MinZoom;
+            if (ZoomDiff == 0) ZoomDiff = 1;
             if (CurrentlyHeldStar != null)
             {
-                float ZoomDiff = Camera.Size / MinZoom;
-                if (ZoomDiff == 0) ZoomDiff = 1;
+               
                 Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * SideOfScreen * ZoomDiff,-0.15f,0);
                 CurrentlyHeldStar.GlobalPosition = MouseToStar;
             }
@@ -160,24 +166,24 @@ public partial class StarMapPrototype1 : Node3D
 
 
             //drag the camera with the mouse and pick up stars
-            if (InputManager.Instance.MouseLeftJustPressed)
+            if (InputManager.Instance.MouseRightJustPressed && !CurrentlyHoveringStar)
             {
                 DragScreen = true;
                 LastFramesMousePos = GetViewport().GetMousePosition();
             }
-            else if (InputManager.Instance.MouseLeftReleased)
+            else if (InputManager.Instance.MouseRightReleased)
             {
                 
                 DragScreen = false;
             }
-
+            //drag the camera
             if (DragScreen && !CurrentlyDrawing)
             {
                 Vector2 NewFramesMousePos = GetViewport().GetMousePosition();
                 Vector2 Movement = NewFramesMousePos-LastFramesMousePos;
                 LastFramesMousePos = NewFramesMousePos;
                 
-                Camera.GlobalPosition += new Vector3(-Movement.X*0.01f, Movement.Y * 0.01f, 0);
+                Camera.GlobalPosition += new Vector3(-Movement.X*0.01f*ZoomDiff, Movement.Y * 0.01f * ZoomDiff, 0);
 
             }
             Vector3 ProjectMouse = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
@@ -185,7 +191,7 @@ public partial class StarMapPrototype1 : Node3D
             GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
         }
 
-
+            //WASD code
             if (OperateStarMap && !MouseCameraMovement)
         {
             if (InputManager.Instance.MoveFasterPressed)

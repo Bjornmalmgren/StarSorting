@@ -16,6 +16,10 @@ public partial class InputManager : Node
     public bool MouseLeftJustPressed = false;
     public bool MouseLeftPressed = false;
     public bool MouseLeftReleased = false;
+
+    public bool MouseRightJustPressed = false;
+    public bool MouseRightPressed = false;
+    public bool MouseRightReleased = false;
     public bool InteractPressed = false;
     public bool OpenMenuPressed = false;
     public bool MoveForwardPressed = false;
@@ -50,6 +54,10 @@ public partial class InputManager : Node
         MouseLeftJustPressed = Input.IsActionJustPressed("mouse_left_click");
         MouseLeftPressed = Input.IsActionPressed("mouse_left_click");
         MouseLeftReleased = Input.IsActionJustReleased("mouse_left_click");
+
+        MouseRightJustPressed = Input.IsActionJustPressed("mouse_right_click");
+        MouseRightPressed = Input.IsActionPressed("mouse_right_click");
+        MouseRightReleased = Input.IsActionJustReleased("mouse_right_click");
 
 
 
