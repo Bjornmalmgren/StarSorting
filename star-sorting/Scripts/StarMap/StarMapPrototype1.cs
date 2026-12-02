@@ -106,14 +106,14 @@ public partial class StarMapPrototype1 : Node3D
         if (OperateStarMap && MouseCameraMovement)
         {
             //picking up stars
-            if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2 && SideOfScreen != -1)
+            if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = -1;
                 HoldingStarLabel.Position = new Vector2(-100- HoldingStarLabel.Size.X, 0);
                 GridLabel.Position = new Vector2(-200, 50);
                 StarHolder.FlipH = true;
 
-            }else if(GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2 && SideOfScreen != 1)
+            }else if(GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2)
             {
                 SideOfScreen = 1;
                 StarHolder.FlipH = false;
@@ -129,12 +129,7 @@ public partial class StarMapPrototype1 : Node3D
                 string[] Parts = ((ConstellationManager.Stars[CurrentHoverinStarIndex] as StarPrototype).TypeOfStar).ToString().Split("_");
                 HoldingStarLabel.Text = "Held star: " + Parts[0] + " " + Parts[1];
                 InputManager.Instance.MouseLeftJustPressed = false;
-                if (SideOfScreen == -1)
-                {
-                    
-                    HoldingStarLabel.Position = new Vector2(-100 - HoldingStarLabel.Size.X, 0);
-
-                }
+                
 
 
             }
