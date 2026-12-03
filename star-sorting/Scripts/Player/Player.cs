@@ -107,17 +107,20 @@ public partial class Player : CharacterBody3D
                 return;
 
             }
+            var snapSlot = playerInteractor.GetSnapSlot();
+            if(snapSlot!=null)
+            {
+                GD.Print("Snapslot exists");
+            }
+
             if (heldItem == null)
             {
                 PickUpObject(playerInteractor.GetPickable());
             }
-            else if(playerInteractor.GetInteractable()!=null) 
+            else if (snapSlot != null)
             {
-                if(playerInteractor.GetInteractable() is Book)
-                {
-
-                }
-                PlaceHeldObject();
+                GD.Print($"Success! Aiming at SnapSlot: {snapSlot.Name} while holding an item!");
+               // PlaceHeldObject();
             }
             else
             {

@@ -114,6 +114,7 @@ tab_menu={
 3d_render/layer_3="PlayerAssistance"
 3d_physics/layer_1="world"
 3d_physics/layer_2="Interactables"
+3d_physics/layer_4="SnapSlots"
 
 [physics]
 

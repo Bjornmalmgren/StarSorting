@@ -5,14 +5,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_67vl3"]
 size = Vector3(0.1, 0.02, 0.1)
 
-[node name="TableForBooks" type="Node3D" unique_id=1844873348]
+[node name="SnapSlot" type="Node3D" unique_id=1844873348]
 
-[node name="Area3D" type="Area3D" parent="." unique_id=524145961]
-transform = Transform3D(3.519155, 0, 0, 0, 3.519155, 0, 0, 0, 3.519155, 0, 0, 0)
-collision_layer = 2
-collision_mask = 2
+[node name="SnapSlotArea" type="Area3D" parent="." unique_id=524145961]
+collision_layer = 8
+collision_mask = 8
 script = ExtResource("1_3lmbu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1897111224]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SnapSlotArea" unique_id=1897111224]
 transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 shape = SubResource("BoxShape3D_67vl3")

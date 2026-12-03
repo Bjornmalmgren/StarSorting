@@ -6,6 +6,8 @@ public partial class InteractionRay : RayCast3D
 {
     private IInteractable currentInteractable;
     private IPickable currentPickable;
+
+    private SnapSlot currentSnapSlot;
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
@@ -21,11 +23,12 @@ public partial class InteractionRay : RayCast3D
 
         IInteractable hitInteractable = null;
         IPickable hitPickable = null;
+        SnapSlot hitSnapSlot = null;
 
         if (IsColliding())
         {
             var collider = GetCollider() as Node;
-            var target = (collider is IInteractable || collider is IPickable) ? collider : collider?.GetParent();
+            var target = (collider is IInteractable || collider is IPickable || collider is SnapSlot)? collider: collider?.GetParent();
 
             if (target is IInteractable interactable && interactable.canInteract)
             {
@@ -33,8 +36,13 @@ public partial class InteractionRay : RayCast3D
             }
 
             if (target is IPickable pickable && pickable.CanPickUp)
-            { 
+            {
                 hitPickable = pickable;
+            }
+
+            if (target is SnapSlot snapSlot && !snapSlot.IsOccupied)
+            {
+                hitSnapSlot = snapSlot;
             }
         }
 
@@ -44,7 +52,7 @@ public partial class InteractionRay : RayCast3D
             currentInteractable = hitInteractable;
             currentInteractable?.ShowPrompt();
         }
-
+        currentSnapSlot = hitSnapSlot;
         currentPickable = hitPickable;
     }
 
@@ -56,6 +64,10 @@ public partial class InteractionRay : RayCast3D
         }
     }
 
+    public SnapSlot GetSnapSlot()
+    {
+        return currentSnapSlot;
+    }
     public IPickable GetPickable()
     {
         return currentPickable;
