@@ -117,19 +117,19 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //Dynamic collision resizing
     private void FitCollisionToModel(Node modelRoot)
     {
-        // Ensure exports are resolved even when running in [Tool] mode before _Ready()
+        
         physicsCollision ??= GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
         areaCollision ??= GetNodeOrNull<CollisionShape3D>("Area3D/CollisionShape3D");
 
         Aabb combinedAabb = new Aabb();
         bool hasAabb = false;
 
-        // Pass modelPivot.Transform so modelPivot's rotation & scale are included!
+     
         CollectMeshAabbs(modelRoot, modelPivot.Transform, ref combinedAabb, ref hasAabb);
 
         if (!hasAabb) return;
 
-        // Reset collision rotation to Identity because combinedAabb is already world/root-aligned
+      
         BoxShape3D box = new BoxShape3D { Size = combinedAabb.Size };
         Vector3 centerOffset = combinedAabb.GetCenter();
 
@@ -141,12 +141,16 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
         if (areaCollision != null)
         {
-            areaCollision.Shape = new BoxShape3D { Size = combinedAabb.Size * 1.5f };
+            areaCollision.Shape = new BoxShape3D { Size = new Vector3(combinedAabb.Size.X * 1.5f, combinedAabb.Size.Y, combinedAabb.Size.Z * 1.5f) };
             // Convert from Book root space to Area3D local space in case Area3D isn't at (0,0,0)
             if (areaCollision.GetParent() is Node3D areaNode)
+            {
                 areaCollision.Position = areaNode.ToLocal(ToGlobal(centerOffset));
+            }
             else
+            {
                 areaCollision.Position = centerOffset;
+            }
         }
     }
     private void CollectMeshAabbs(Node current, Transform3D parentTransform, ref Aabb totalAabb, ref bool hasAabb)
