@@ -235,7 +235,7 @@ public partial class Player : CharacterBody3D
 			return;
 		}
 
-        playerInteractor.Disable();
+        
         item.OnPickUp(carryObjectMarker);
         heldItem = item;
 
@@ -247,7 +247,7 @@ public partial class Player : CharacterBody3D
 
         heldItem.OnDrop();
         heldItem = null;
-        playerInteractor.Enable();
+ 
     }
     //---------------
     private void OpenPauseMenu()
