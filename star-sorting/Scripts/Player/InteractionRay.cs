@@ -14,7 +14,10 @@ public partial class InteractionRay : RayCast3D
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
-        if (!Enabled) return;
+        if (!Enabled)
+        {
+            return;
+        }
 
         IInteractable hitInteractable = null;
         IPickable hitPickable = null;
@@ -25,10 +28,14 @@ public partial class InteractionRay : RayCast3D
             var target = (collider is IInteractable || collider is IPickable) ? collider : collider?.GetParent();
 
             if (target is IInteractable interactable && interactable.canInteract)
+            {
                 hitInteractable = interactable;
+            }
 
             if (target is IPickable pickable && pickable.CanPickUp)
+            { 
                 hitPickable = pickable;
+            }
         }
 
         if (hitInteractable != currentInteractable)
@@ -52,5 +59,9 @@ public partial class InteractionRay : RayCast3D
     public IPickable GetPickable()
     {
         return currentPickable;
+    }
+    public IInteractable GetInteractable()
+    {
+        return currentInteractable;
     }
 }

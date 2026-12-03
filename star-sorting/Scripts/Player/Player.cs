@@ -111,6 +111,14 @@ public partial class Player : CharacterBody3D
             {
                 PickUpObject(playerInteractor.GetPickable());
             }
+            else if(playerInteractor.GetInteractable()!=null) 
+            {
+                if(playerInteractor.GetInteractable() is Book)
+                {
+
+                }
+                PlaceHeldObject();
+            }
             else
             {
                 DropHeldObject();
@@ -237,9 +245,18 @@ public partial class Player : CharacterBody3D
 
         
         item.OnPickUp(carryObjectMarker);
-        heldItem = item;
+        if (item.CanPickUp)
+        {
+            heldItem = item;
+        }
+       
+    }
+    public void PlaceHeldObject()
+    {
+        if (heldItem == null) return;
 
-
+      
+        heldItem = null;
     }
     public void DropHeldObject()
     {

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1mcph2ibmkbm"]
 
-[ext_resource type="Script" uid="uid://c2f870rk3vyk2" path="res://Scripts/Book/BookReader.cs" id="1_rrtj1"]
+[ext_resource type="Script" uid="uid://c2f870rk3vyk2" path="res://Scripts/Props/Book/BookReader.cs" id="1_rrtj1"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ukaml"]
 

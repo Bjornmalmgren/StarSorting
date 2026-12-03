@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqudq6kxckdto"]
 
-[ext_resource type="Script" uid="uid://ldybgws4y721" path="res://Scripts/Book/Book.cs" id="1_7fvek"]
+[ext_resource type="Script" uid="uid://ldybgws4y721" path="res://Scripts/Props/Book/Book.cs" id="1_7fvek"]
 [ext_resource type="PackedScene" uid="uid://d1mcph2ibmkbm" path="res://Scenes/BookPrototype/BookReader.tscn" id="2_qlyl7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_67vl3"]
