@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bqudq6kxckdto" path="res://Scenes/BookPrototype/BaseBook.tscn" id="3_efgwt"]
 [ext_resource type="Resource" uid="uid://b7ssgbfk7qrab" path="res://Scenes/BookPrototype/CelestialCartography101.tres" id="4_0atyl"]
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
+[ext_resource type="PackedScene" uid="uid://dadhpiym6043w" path="res://Scenes/Props/WorkTable.tscn" id="6_mcxj7"]
 [ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
@@ -72,6 +73,9 @@ mesh = SubResource("SphereMesh_5nfw5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 16, -10)
 visible = false
 mesh = SubResource("SphereMesh_5nfw5")
+
+[node name="TableForBooks" parent="." unique_id=1844873348 instance=ExtResource("6_mcxj7")]
+transform = Transform3D(-0.63952905, 0, -0.18945071, 0, 1.5, 0, 0.18945071, 0, -0.63952905, 1.9466939, 1.0439843, 2.041761)
 
 [node name="Lighting" type="Node3D" parent="." unique_id=521220023]
 
