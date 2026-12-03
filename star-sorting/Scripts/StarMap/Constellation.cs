@@ -40,7 +40,7 @@ public partial class Constellation : Node3D
     public string[] OrderToDrawBetweenStars;
 
     public int StarDistanceFromCamera = 10;
-
+    [Export]
     private Array<bool> StarInCorrectPosition = new Array<bool>();
     private bool IsConstellationDone = false;
 
@@ -49,7 +49,7 @@ public partial class Constellation : Node3D
    
     [Export]
     bool Debug = false;
-
+    [Export]
     private Array<Node3D> CorrectStarsInConstellation = new Array<Node3D>();
 
     public override void _Ready()
@@ -110,13 +110,26 @@ public partial class Constellation : Node3D
             {
                 if (Position.DistanceTo(new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, Position.Z)) < StarPlacementLeniancy)
                 {
+                    if(CorrectStarsInConstellation.Contains((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]))
+                    {
+                        int IndexOfStar = CorrectStarsInConstellation.LastIndexOf((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]);
+                        if(IndexOfStar != -1)
+                        {
+                            StarInCorrectPosition[IndexOfStar] = false;
+                            CorrectStarsInConstellation[IndexOfStar] = null;
+                        }
+                    }
                     StarInCorrectPosition[i] = true;
                     CorrectStarsInConstellation[i] = (GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex];
+                    GD.Print("In correct position");
+                   
                 }
                 else
                 {
-                    StarInCorrectPosition[i] = false;
-                    CorrectStarsInConstellation[i] = null;
+                    //GD.Print("Incorrect position");
+                    //StarInCorrectPosition[i] = false;
+                    //CorrectStarsInConstellation[i] = null;
+               
                 }
             }
         }
@@ -129,6 +142,7 @@ public partial class Constellation : Node3D
             }
             
             GameEvents.Instance.EmitConstellationDone(OrderToDrawBetweenStars, CorrectPositions, CorrectStarsInConstellation);
+            IsConstellationDone = true;
         }
 
 
