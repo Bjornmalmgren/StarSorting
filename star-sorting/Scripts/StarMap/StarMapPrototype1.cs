@@ -51,7 +51,7 @@ public partial class StarMapPrototype1 : Node3D
 
     Vector2 MousePositionWhenExiting = new Vector2();
     float MaxZoom = 26f;
-    float MinZoom = 13f;
+    public float MinZoom = 13f;
     [Export]
     bool Lmb = false;
     public override void _Ready()
@@ -122,7 +122,7 @@ public partial class StarMapPrototype1 : Node3D
             }
             StarHolder.Position = GetViewport().GetMousePosition() + new Vector2(50*SideOfScreen, 0);
             //pickup
-            if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null)
+            if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null && !CurrentlyDrawing)
             {
              
                 CurrentlyHeldStar = ConstellationManager.Stars[CurrentHoverinStarIndex];

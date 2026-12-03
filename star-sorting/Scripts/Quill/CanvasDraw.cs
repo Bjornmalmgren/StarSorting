@@ -289,7 +289,10 @@ public partial class CanvasDraw : Node2D
         }
 
 
-        
+        //Vector2 ZoomAmount = new Vector2(Camera.Size / StarMap.MinZoom, Camera.Size / StarMap.MinZoom);
+        //ZoomAmount.X -= 1;
+        //ZoomAmount.Y -= 1;
+        //if (ZoomAmount.X == 0) ZoomAmount.X = 1;
 
         for (int i = 0; i < Lines.Count; i++)
 		{

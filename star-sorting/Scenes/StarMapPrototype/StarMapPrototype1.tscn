@@ -44,7 +44,7 @@ ConstellationManager = NodePath("ConstellationManager")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
 projection = 1
-size = 12.8
+size = 13.0
 far = 4004.65
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D" unique_id=882494382]
