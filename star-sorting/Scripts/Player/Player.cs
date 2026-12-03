@@ -102,7 +102,7 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.MouseLeftJustPressed)
         {
-            if (isReading || isOperatingStarmap)
+            if (isReading || isOperatingStarmap||PauseMenu.Visible)
             {
                 return;
 
@@ -119,7 +119,10 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.InteractPressed)
         {
-            
+            if(PauseMenu.Visible)
+            {
+                return;
+            }
             if(isReading)
             {
               
