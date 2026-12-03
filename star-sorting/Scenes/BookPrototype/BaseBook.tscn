@@ -7,7 +7,7 @@
 size = Vector3(0.2, 0.1, 0.3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_25xp6"]
-size = Vector3(0.4, 0.2, 0.6)
+size = Vector3(0.4, 0.1, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_67vl3"]
 size = Vector3(0.2, 0.1, 0.3)
