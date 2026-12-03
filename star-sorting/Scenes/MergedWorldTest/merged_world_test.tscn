@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
+[ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -23,9 +24,10 @@ tonemap_mode = 3
 
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
 
-[node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("Keyboard") instance=ExtResource("2_67l1d")]
+[node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("Keyboard", "PauseMenu") instance=ExtResource("2_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8864365, 0, 0)
-Keyboard = NodePath("../CanvasLayer")
+Keyboard = NodePath("../PlayerInfoMenu")
+PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.7476034)
@@ -139,16 +141,19 @@ projection = 1
 fov = 122.4
 size = 100.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1405584275]
+[node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
+visible = false
 
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1522452467]
+[node name="PlayerInfoMenu" type="CanvasLayer" parent="." unique_id=1405584275]
+
+[node name="Panel" type="Panel" parent="PlayerInfoMenu" unique_id=1522452467]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerInputs" type="Label" parent="CanvasLayer/Panel" unique_id=1120184987]
+[node name="PlayerInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=1120184987]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -173,7 +178,7 @@ Tab: Open and close this menu
 E: In books goes to next page
 Q: In books goes to previous page"
 
-[node name="StarMapInputs" type="Label" parent="CanvasLayer/Panel" unique_id=877134533]
+[node name="StarMapInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=877134533]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
