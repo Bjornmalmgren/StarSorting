@@ -13,10 +13,9 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [ExportCategory("References")]
     [Export] private CollisionShape3D physicsCollision; 
     [Export] private CollisionShape3D areaCollision;
-
     [Export] private PackedScene bookReaderScene;
-
     [Export] private Node3D modelPivot;
+    [Export] private Area3D interactableArea;
 
     [Export]
     private Label3D interactPrompt;
@@ -181,6 +180,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         Freeze = true;
         CollisionLayer = 0; 
         CollisionMask = 0;
+        interactableArea.CollisionLayer = 0;
+        interactableArea.CollisionMask = 0;
         HidePrompt();
 
         Reparent(holder);
@@ -192,6 +193,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     {
         Reparent(GetTree().CurrentScene);
         Freeze = false;
+        interactableArea.CollisionLayer = 2;
+        interactableArea.CollisionMask = 2;
         CollisionLayer = defaultCollisionLayer;
         CollisionMask = defaultCollisionMask;
     }

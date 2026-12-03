@@ -12,13 +12,14 @@ size = Vector3(0.4, 0.1, 0.6)
 [sub_resource type="BoxMesh" id="BoxMesh_67vl3"]
 size = Vector3(0.2, 0.1, 0.3)
 
-[node name="Book" type="RigidBody3D" unique_id=966136128 node_paths=PackedStringArray("physicsCollision", "areaCollision", "modelPivot", "interactPrompt")]
+[node name="Book" type="RigidBody3D" unique_id=966136128 node_paths=PackedStringArray("physicsCollision", "areaCollision", "modelPivot", "interactableArea", "interactPrompt")]
 mass = 0.016
 script = ExtResource("1_7fvek")
 physicsCollision = NodePath("PhysicsCollider")
 areaCollision = NodePath("Area3D/ClickableArea")
 bookReaderScene = ExtResource("2_qlyl7")
 modelPivot = NodePath("MeshPivot")
+interactableArea = NodePath("Area3D")
 interactPrompt = NodePath("InteractPrompt")
 
 [node name="PhysicsCollider" type="CollisionShape3D" parent="." unique_id=1492086739]

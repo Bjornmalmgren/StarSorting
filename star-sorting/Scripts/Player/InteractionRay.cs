@@ -10,18 +10,7 @@ public partial class InteractionRay : RayCast3D
     public override void _Ready()
 	{
 	}
-    public void Enable()
-    {
-        Enabled = true;
-    }
-
-    public void Disable()
-    {
-        Enabled = false;
-        currentInteractable?.HidePrompt();
-        currentInteractable = null;
-        currentPickable = null;
-    }
+  
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
