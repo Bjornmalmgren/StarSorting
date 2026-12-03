@@ -58,6 +58,9 @@ points = PackedVector3Array(0.16522086, -0.18957695, 0.24153984, 0.08812699, -0.
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6fe6t"]
 points = PackedVector3Array(0.2974221, -0.057429597, 0.14238295, 0.23134196, -0.20060793, 0.09834102, 0.25337154, -0.18957695, 0.076311424, 0.23134196, -0.057429597, 0.09834102, 0.28639868, -0.057429597, 0.065296635, 0.2974221, -0.18957695, 0.120353356, 0.25337154, -0.20060793, 0.14238295, 0.26439497, -0.057429597, 0.15339774, 0.31945172, -0.06843254, 0.09834102, 0.27540115, -0.18957695, 0.076311424, 0.23134196, -0.057429597, 0.120353356, 0.28639868, -0.07944949, 0.15339774, 0.26439497, -0.057429597, 0.065296635, 0.31945172, -0.057429597, 0.120353356, 0.28639868, -0.20060793, 0.09834102, 0.23134196, -0.20060793, 0.120353356, 0.2974221, -0.18957695, 0.09834102, 0.27540115, -0.18957695, 0.14238295, 0.31945172, -0.06843254, 0.120353356, 0.28639868, -0.06843254, 0.065296635, 0.28639868, -0.20060793, 0.120353356, 0.27540115, -0.20060793, 0.08732622, 0.31945172, -0.057429597, 0.09834102, 0.3084283, -0.07944949, 0.13136816, 0.26439497, -0.07944949, 0.15339774, 0.28639868, -0.057429597, 0.15339774, 0.26439497, -0.20060793, 0.14238295, 0.24236538, -0.20060793, 0.08732622)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_67vl3"]
+size = Vector3(0.28287354, 0.05, 0.30787355)
+
 [node name="TableForBooks" type="Node3D" unique_id=1844873348]
 
 [node name="table" type="MeshInstance3D" parent="." unique_id=1495266158]
@@ -66,6 +69,7 @@ material_override = ExtResource("1_6cvax")
 mesh = SubResource("ArrayMesh_uu3j0")
 
 [node name="CollisionBody" type="StaticBody3D" parent="table" unique_id=1685633432]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="table/CollisionBody" unique_id=213202051]
 shape = SubResource("ConvexPolygonShape3D_1hybo")
@@ -84,3 +88,17 @@ shape = SubResource("ConvexPolygonShape3D_6n7g6")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="table/CollisionBody" unique_id=930902565]
 shape = SubResource("ConvexPolygonShape3D_6fe6t")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=524145961]
+transform = Transform3D(2.5904398, 0, -2.3820314, 0, 3.519155, 0, 2.3820314, 0, 2.5904398, -0.45899954, -2.9802322e-08, -0.42418352)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1897111224]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
+shape = SubResource("BoxShape3D_67vl3")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=858521718]
+transform = Transform3D(2.5904398, 0, -2.3820314, 0, 3.519155, 0, 2.3820314, 0, 2.5904398, 0.47519678, 5.9604645e-08, 0.43412375)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=1841021475]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
+shape = SubResource("BoxShape3D_67vl3")
