@@ -31,7 +31,7 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder", "DrawSystem", "ConstellationManager")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder", "DrawSystem", "ConstellationManager", "GridOverlay")]
 script = ExtResource("1_6usu6")
 StarMapGrid = NodePath("StarMapGrid")
 Camera = NodePath("Camera3D")
@@ -40,6 +40,7 @@ HoldingStarLabel = NodePath("CanvasLayer/BesideMouse/StarHoldingLabel")
 StarHolder = NodePath("CanvasLayer/BesideMouse")
 DrawSystem = NodePath("CanvasLayer/CanvasDraw")
 ConstellationManager = NodePath("ConstellationManager")
+GridOverlay = NodePath("GridPositionOverlay")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
@@ -132,7 +133,7 @@ light_volumetric_fog_energy = 0.0
 light_size = 1.0
 area_range = 15.0
 area_attenuation = 0.0
-area_size = Vector2(88, 56)
+area_size = Vector2(114.23535, 56)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508111353]
 
@@ -159,3 +160,6 @@ label_settings = SubResource("LabelSettings_g7wuw")
 position = Vector2(-3, 2)
 Camera = NodePath("../../Camera3D")
 StarMap = NodePath("../..")
+
+[node name="GridPositionOverlay" type="CanvasLayer" parent="." unique_id=1276819852]
+visible = false
