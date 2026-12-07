@@ -10,6 +10,7 @@ public partial class TextureLoader : SubViewport
         if (SharedSkyMaterial != null)
         {
             SharedSkyMaterial.AlbedoTexture = GetTexture();
+            SharedSkyMaterial.SetAlbedo(Color.Color8(255,255, 255,255));
         }
     }
 }
