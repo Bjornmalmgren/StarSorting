@@ -6,26 +6,45 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i5mp3"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "leftPageContainer", "rightPageContainer", "leftPageRect", "rightPageRect", "prevButton", "nextButton")]
+[sub_resource type="ViewportTexture" id="ViewportTexture_67vl3"]
+viewport_path = NodePath("LeftSubviewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_25xp6"]
+viewport_path = NodePath("RightSubviewport")
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "leftPageRect", "rightPageRect", "prevButton", "nextButton")]
 layer = 3
 script = ExtResource("1_rrtj1")
-bookRootControl = NodePath("Control")
-leftPageContainer = NodePath("Control/HBoxContainer/LeftPage")
-rightPageContainer = NodePath("Control/HBoxContainer/RightPage")
-leftPageRect = NodePath("Control/HBoxContainer/LeftPage/LeftTexture")
-rightPageRect = NodePath("Control/HBoxContainer/RightPage/RightTexture")
-prevButton = NodePath("Control/ButtonPrevious")
-nextButton = NodePath("Control/ButtonNext")
+bookRootControl = NodePath("FullscreenOverlay/BookRoot")
+workstationWindowSize = Vector2(800, 571)
+backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
+leftSubViewport = NodePath("LeftSubviewport")
+rightSubViewport = NodePath("RightSubviewport")
+leftPageRect = NodePath("FullscreenOverlay/BookRoot/LeftTexture")
+rightPageRect = NodePath("FullscreenOverlay/BookRoot/RightTexture")
+prevButton = NodePath("FullscreenOverlay/BookRoot/ButtonPrevious")
+nextButton = NodePath("FullscreenOverlay/BookRoot/ButtonNext")
 
-[node name="Control" type="Control" parent="." unique_id=1216389516]
+[node name="LeftSubviewport" type="SubViewport" parent="." unique_id=123509638]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(700, 1000)
+
+[node name="RightSubviewport" type="SubViewport" parent="." unique_id=543469145]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(700, 1000)
+
+[node name="FullscreenOverlay" type="Control" parent="." unique_id=1216389516]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1606358582]
+[node name="ColorRect" type="ColorRect" parent="FullscreenOverlay" unique_id=1606358582]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +53,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5019608)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=27837651]
+[node name="BookRoot" type="Control" parent="FullscreenOverlay" unique_id=1532859775]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -47,63 +66,87 @@ offset_right = 701.0
 offset_bottom = 500.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="LeftTexture" type="TextureRect" parent="FullscreenOverlay/BookRoot" unique_id=1848282559]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+texture = SubResource("PlaceholderTexture2D_ukaml")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightTexture" type="TextureRect" parent="FullscreenOverlay/BookRoot" unique_id=1242510109]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = SubResource("PlaceholderTexture2D_i5mp3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FullscreenOverlay/BookRoot" unique_id=27837651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="LeftPage" type="MarginContainer" parent="Control/HBoxContainer" unique_id=2098525343]
+[node name="LeftPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/HBoxContainer" unique_id=2124691157]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="LeftTexture" type="TextureRect" parent="Control/HBoxContainer/LeftPage" unique_id=1848282559]
-layout_mode = 2
-texture = SubResource("PlaceholderTexture2D_ukaml")
+mouse_filter = 2
+texture = SubResource("ViewportTexture_67vl3")
 expand_mode = 1
+stretch_mode = 5
 
-[node name="RightPage" type="MarginContainer" parent="Control/HBoxContainer" unique_id=1981630499]
+[node name="RightPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/HBoxContainer" unique_id=308756945]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="RightTexture" type="TextureRect" parent="Control/HBoxContainer/RightPage" unique_id=1242510109]
-layout_mode = 2
-texture = SubResource("PlaceholderTexture2D_i5mp3")
+mouse_filter = 2
+texture = SubResource("ViewportTexture_25xp6")
 expand_mode = 1
+stretch_mode = 5
 
-[node name="ButtonPrevious" type="Button" parent="Control" unique_id=832134387]
+[node name="ButtonPrevious" type="Button" parent="FullscreenOverlay/BookRoot" unique_id=832134387]
 z_index = 3
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.135
-anchor_top = 0.037
-anchor_right = 0.864
-anchor_bottom = 0.96300006
-offset_left = 0.7999878
-offset_top = 920.04
-offset_right = -1318.88
-offset_bottom = -0.040039063
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -81.0
+offset_right = 81.0
+offset_bottom = -1.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Previous Page"
 autowrap_mode = 2
 
-[node name="ButtonNext" type="Button" parent="Control" unique_id=1483903677]
+[node name="ButtonNext" type="Button" parent="FullscreenOverlay/BookRoot" unique_id=1483903677]
 z_index = 3
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.135
-anchor_top = 0.038000003
-anchor_right = 0.86500007
-anchor_bottom = 0.96300006
-offset_left = 1320.8
-offset_top = 918.96
-offset_right = -0.8001709
-offset_bottom = -0.040039063
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -82.0
+offset_top = -79.0
+offset_right = -2.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Next page"
 autowrap_mode = 2
 
-[connection signal="pressed" from="Control/ButtonPrevious" to="." method="OnButtonPreviousPressed"]
-[connection signal="pressed" from="Control/ButtonNext" to="." method="OnButtonNextPressed"]
+[connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonPrevious" to="." method="OnButtonPreviousPressed"]
+[connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonNext" to="." method="OnButtonNextPressed"]

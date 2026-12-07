@@ -31,7 +31,7 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder", "DrawSystem", "ConstellationManager", "GridOverlay")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("StarMapGrid", "Camera", "GridLabel", "HoldingStarLabel", "StarHolder", "DrawSystem", "ConstellationManager", "GridOverlay", "StoredBookContainer", "BookButtonContainer")]
 script = ExtResource("1_6usu6")
 StarMapGrid = NodePath("StarMapGrid")
 Camera = NodePath("Camera3D")
@@ -41,6 +41,8 @@ StarHolder = NodePath("CanvasLayer/BesideMouse")
 DrawSystem = NodePath("CanvasLayer/CanvasDraw")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
+StoredBookContainer = NodePath("BooklistLayer/BookListContainer")
+BookButtonContainer = NodePath("BooklistLayer/BookListContainer/VBoxContainer")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
@@ -135,7 +137,32 @@ area_range = 15.0
 area_attenuation = 0.0
 area_size = Vector2(114.23535, 56)
 
+[node name="BooklistLayer" type="CanvasLayer" parent="." unique_id=592756823]
+layer = 5
+
+[node name="BookListContainer" type="Control" parent="BooklistLayer" unique_id=1044074144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BooklistLayer/BookListContainer" unique_id=1982920021]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -234.0
+grow_horizontal = 0
+grow_vertical = 0
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508111353]
+layer = 6
 
 [node name="BesideMouse" type="Sprite2D" parent="CanvasLayer" unique_id=1864029889]
 visible = false

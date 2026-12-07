@@ -120,7 +120,7 @@ public partial class Player : CharacterBody3D
             }
             else if (snapSlot != null)
             {
-                GD.Print($"Success! Aiming at SnapSlot: {snapSlot.Name} while holding an item!");
+               
                 PlaceHeldObject(snapSlot);
             }
             else

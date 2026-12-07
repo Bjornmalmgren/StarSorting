@@ -34,6 +34,14 @@ public partial class StarMapPrototype1 : Node3D
     public ConstellationManager ConstellationManager;
     [Export]
     public CanvasLayer GridOverlay;
+
+    [Export] 
+    WorkTable BookTable;
+    [Export] 
+    Control StoredBookContainer;          
+    [Export] 
+    Container BookButtonContainer;
+
     [ExportCategory("Variables")]
    
     int CurrentHoveringStar = -1;
@@ -70,7 +78,7 @@ public partial class StarMapPrototype1 : Node3D
     {
         RayCast = new RayCast3D();
         AddChild(RayCast);
-
+        
         var NodeArray = FindChildren("*Constellation*");
         
         foreach (var node in NodeArray)
@@ -93,9 +101,20 @@ public partial class StarMapPrototype1 : Node3D
         //sets the labels to show the current grid and star thats held
         GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
         HoldingStarLabel.Text = "";
-       
+
+
+        if (StoredBookContainer != null)
+        {
+            StoredBookContainer.Visible = false;
+        }
+
+        if (BookTable != null)
+        {
+            BookTable.BooksChanged += RefreshBookButtons;
+        }
+
         //sets camera position to middle of the starting grid
-       Camera.GlobalPosition = new Vector3(StarMapGrid.GridSquares[CurrentGrid].BLCorner.X, StarMapGrid.GridSquares[CurrentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
+        Camera.GlobalPosition = new Vector3(StarMapGrid.GridSquares[CurrentGrid].BLCorner.X, StarMapGrid.GridSquares[CurrentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
         GameEvents.Instance.StarmapEnded += StarMapExit;
         GameEvents.Instance.StarmapStarted += StarMapEnter;
         GameEvents.Instance.MouseEnteredStar += MouseEnteredStar;
@@ -107,8 +126,54 @@ public partial class StarMapPrototype1 : Node3D
         }
         CreateOverlay();
     }
-
+    public override void _ExitTree()
+    {
+        if (BookTable != null)
+        {
+            BookTable.BooksChanged -= RefreshBookButtons;
+        }
+    }
+    //BOok overlay implementation
     
+    private void RefreshBookButtons()
+    {
+        if (BookButtonContainer == null || BookTable == null)
+            return;
+
+        // Clear old buttons
+        foreach (Node child in BookButtonContainer.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        
+        foreach (Book book in BookTable.PlacedBooks)
+        {
+           
+            Button btn = new Button
+            {
+                Text = book.data?.Title ?? book.Name
+            };
+
+            
+            btn.Pressed += () => ToggleBook(book);
+            BookButtonContainer.AddChild(btn);
+        }
+    }
+
+    private void ToggleBook(Book book)
+    {
+        if (book.IsReadingOpen)
+        {
+            book.CloseReadingUI();
+        }
+        else
+        {
+            book.OpenInWorkstation();
+        }
+    }
+
+    // End of book overlay Implementation
     public void CreateOverlay()
     {
         //spawn labels at the correct intreval in x and y direction
@@ -349,6 +414,11 @@ public partial class StarMapPrototype1 : Node3D
         CurrentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
+        if (StoredBookContainer != null)
+        {
+            StoredBookContainer.Visible = false;
+        }
+        BookTable?.CloseAllBooks();
         Camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
         
@@ -361,6 +431,12 @@ public partial class StarMapPrototype1 : Node3D
         OperateStarMap = true;
         Camera.Current = true;
         StarHolder.Visible = true;
+        if (StoredBookContainer != null)
+        {
+            StoredBookContainer.Visible = true;
+        }
+
+        RefreshBookButtons();
         GetViewport().WarpMouse(MousePositionWhenExiting);
     }
 

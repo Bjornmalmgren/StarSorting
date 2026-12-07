@@ -34,7 +34,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [ExportToolButton("Refresh Book Visuals")]
     public Callable RefreshVisualsButton => Callable.From(UpdateBookVisuals);
 
-    private BookReader activeBookUI; // to be replaced with bookreader
+    private BookReader activeBookUI;
+    public bool IsReadingOpen => activeBookUI != null;
 
     private uint defaultCollisionLayer;
     private uint defaultCollisionMask;
@@ -246,23 +247,25 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     }
     //----------------------------------------------------------------------------------------
     //IReadable Implementation
-    public void OpenReadingUI(BookOpenMode mode = BookOpenMode.FullScreen, Control customParent = null)
+    public void OpenReadingUI(BookOpenMode mode = BookOpenMode.FullScreen)
     {
         if (activeBookUI != null || bookReaderScene==null|| data == null)
         {
             return;
         }
-        activeBookUI = bookReaderScene.Instantiate<BookReader>(); //replace canvaslayer with bookreader later
-        if (mode == BookOpenMode.WorkstationWindow && customParent != null)
+        activeBookUI = bookReaderScene.Instantiate<BookReader>();
+        GetTree().Root.AddChild(activeBookUI);
+        if (mode == BookOpenMode.WorkstationWindow)
         {
-            
-            customParent.AddChild(activeBookUI);
+           
             activeBookUI.SetWindowMode(true);
+          
         }
         else
         {
-            GetTree().Root.AddChild(activeBookUI);
+            
             activeBookUI.SetWindowMode(false);
+           
         }
         activeBookUI.Initialize(data);
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
@@ -282,8 +285,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
             GameEvents.Instance.ReadingEnded -= CloseReadingUI;
         }
     }
-    public void OpenInWorkstation(Control workstationContainer)
+    public void OpenInWorkstation()
     {
-        OpenReadingUI(BookOpenMode.WorkstationWindow, workstationContainer);
+        OpenReadingUI(BookOpenMode.WorkstationWindow);
     }
 }

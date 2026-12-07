@@ -15,16 +15,13 @@ font_size = 40
 font_color = Color(0, 0, 0, 1)
 
 [node name="CelestialCartographyPages" type="Control" unique_id=24946020]
-custom_minimum_size = Vector2(498, 800)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 498.0
 offset_bottom = 800.0
 
 [node name="Page1" parent="." unique_id=1890375510 instance=ExtResource("1_dlhl3")]
-layout_mode = 1
-offset_right = 571.018
-offset_bottom = 207.19995
+layout_mode = 0
 
 [node name="TextureRect" type="TextureRect" parent="Page1" unique_id=517801359]
 layout_mode = 1
@@ -40,7 +37,7 @@ z_index = 2
 layout_mode = 0
 offset_left = 207.0
 offset_top = 376.0
-offset_right = 297.0
+offset_right = 322.0
 offset_bottom = 402.0
 text = "Thriple Quasar"
 label_settings = SubResource("LabelSettings_p5lo7")
@@ -97,8 +94,6 @@ label_settings = SubResource("LabelSettings_p5lo7")
 [node name="Page2" parent="." unique_id=843439818 instance=ExtResource("1_dlhl3")]
 visible = false
 layout_mode = 1
-offset_right = 571.018
-offset_bottom = 207.19995
 
 [node name="TextureRect" type="TextureRect" parent="Page2" unique_id=1615740756]
 layout_mode = 1

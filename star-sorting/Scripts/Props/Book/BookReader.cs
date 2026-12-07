@@ -11,14 +11,19 @@ public enum BookOpenMode
 
 public partial class BookReader : CanvasLayer
 {
-    [Export] private Control bookRootControl; // The main Control node inside your CanvasLayer
-    [Export] private Vector2 workstationWindowSize = new Vector2(550, 380);
+    [Export] 
+    private Control bookRootControl; 
+    [Export] 
+    private Vector2 workstationWindowSize = new Vector2(550, 380);
 
+    [Export]
+    private ColorRect backgroundDimmer;
+
+    [Export]
+    private SubViewport leftSubViewport;
     [Export] 
-    private Control leftPageContainer;   // Left MarginContainer
-    
-    [Export] 
-    private Control rightPageContainer;  // Right MarginContainer
+    private SubViewport rightSubViewport;
+
     [Export]
     private TextureRect leftPageRect;   // left TextureRect
     [Export] 
@@ -52,10 +57,7 @@ public partial class BookReader : CanvasLayer
         {
             coverPageTexture = data.FrontCoverTexture;
         }
-        if (rightPageContainer != null)
-        {
-            rightPageContainer.PivotOffset = new Vector2(0, rightPageContainer.Size.Y / 2f);
-        }
+       
         pages.Clear();
         if (data.PagesContentScene != null)
         {
@@ -70,9 +72,10 @@ public partial class BookReader : CanvasLayer
             // Even indices (0, 2, 4...) -> Left container | Odd indices (1, 3, 5...) -> Right container
             for (int i = 0; i < pages.Count; i++)
             {
-                Control targetContainer = (i % 2 == 0) ? leftPageContainer : rightPageContainer;
+                SubViewport targetViewport = (i % 2 == 0) ? leftSubViewport : rightSubViewport;
                 pages[i].Owner = null;
-                pages[i].Reparent(targetContainer);
+                pages[i].Reparent(targetViewport);
+
                 pages[i].Visible = false;
             }
 
@@ -82,6 +85,13 @@ public partial class BookReader : CanvasLayer
         
         currentState = data.leftAtPage;
         UpdateBookDisplay();
+    }
+    public override void _Ready()
+    {
+        if (bookRootControl != null)
+        {
+            bookRootControl.GuiInput += OnBookGuiInput;
+        }
     }
     public override void _Process(double delta)
     {
@@ -124,11 +134,15 @@ public partial class BookReader : CanvasLayer
     public void SetWindowMode(bool workstationMode, int layerIndex = 10)
     {
         isWorkstationWindow = workstationMode;
-        Layer = layerIndex; 
-
+        Layer = layerIndex;
+        if (backgroundDimmer != null)
+        {
+            backgroundDimmer.Visible = !workstationMode;
+        }
         if (bookRootControl == null)
+        {
             return;
-
+        }
         if (isWorkstationWindow)
         {
             
@@ -144,13 +158,50 @@ public partial class BookReader : CanvasLayer
         {
             
             bookRootControl.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-            bookRootControl.OffsetLeft = 0;
-            bookRootControl.OffsetTop = 0;
-            bookRootControl.OffsetRight = 0;
-            bookRootControl.OffsetBottom = 0;
+           
         }
     }
+    private void OnBookGuiInput(InputEvent @event)
+    {
+        if (!isWorkstationWindow || bookRootControl == null)
+        {  
+            return; 
+        }
+            
 
+        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
+        {
+            if (mb.Pressed)
+            {
+                isDragging = true;
+                dragOffset = bookRootControl.GetGlobalMousePosition() - bookRootControl.GlobalPosition;
+                Layer = 20; 
+            }
+            else
+            {
+                isDragging = false;
+            }
+        }
+        else if (@event is InputEventMouseMotion && isDragging)
+        {
+            Vector2 targetPos = bookRootControl.GetGlobalMousePosition() - dragOffset;
+            Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
+       
+            // Keep at least 80px of the book visible on any edge so it can never be lost off-screen
+            float minVisibleMargin = 80f;
+       
+            Vector2 minPos = new Vector2(
+                -bookRootControl.Size.X + minVisibleMargin,
+                -bookRootControl.Size.Y + minVisibleMargin
+            );
+            Vector2 maxPos = new Vector2(
+                viewportSize.X - minVisibleMargin,
+                viewportSize.Y - minVisibleMargin
+            );
+       
+            bookRootControl.GlobalPosition = targetPos.Clamp(minPos, maxPos);
+        }
+    }
 
     //Brings the canvaslayer to the front
     private void BringToFront()
