@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dom1gsp42888"]
+
+[ext_resource type="Shader" uid="uid://sxl0xi1or8jf" path="res://Shaders/Diffuse.gdshader" id="1_ocnti"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ocnti")
+shader_parameter/BaseColor = Color(1, 1, 1, 1)
+shader_parameter/UseColorTexture = false

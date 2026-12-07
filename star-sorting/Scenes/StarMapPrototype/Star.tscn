@@ -15,6 +15,7 @@ radius = 0.8328005
 script = ExtResource("1_47l23")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1839808545]
+gi_mode = 0
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="Area3D" type="Area3D" parent="MeshInstance3D" unique_id=1818382060]
