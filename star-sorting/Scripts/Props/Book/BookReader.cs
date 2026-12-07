@@ -3,8 +3,17 @@ using System;
 using System.Collections.Generic;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
+public enum BookOpenMode
+{
+    FullScreen,
+    WorkstationWindow
+}
+
 public partial class BookReader : CanvasLayer
 {
+    [Export] private Control bookRootControl; // The main Control node inside your CanvasLayer
+    [Export] private Vector2 workstationWindowSize = new Vector2(550, 380);
+
     [Export] 
     private Control leftPageContainer;   // Left MarginContainer
     
@@ -20,7 +29,11 @@ public partial class BookReader : CanvasLayer
     private Button prevButton;
     [Export] 
     private Button nextButton;
-    
+
+
+    private bool isWorkstationWindow = false;
+    private bool isDragging = false;
+    private Vector2 dragOffset;
 
     private Texture2D coverPageTexture;
     private List<Control> pages = new();
@@ -72,6 +85,10 @@ public partial class BookReader : CanvasLayer
     }
     public override void _Process(double delta)
     {
+        if (isWorkstationWindow)
+        {
+            return;
+        }
         if (InputManager.Instance.NextPressed)
         {
             InputManager.Instance.NextPressed = false;
@@ -104,6 +121,50 @@ public partial class BookReader : CanvasLayer
 
         UpdateBookDisplay();
     }
+    public void SetWindowMode(bool workstationMode, int layerIndex = 10)
+    {
+        isWorkstationWindow = workstationMode;
+        Layer = layerIndex; 
+
+        if (bookRootControl == null)
+            return;
+
+        if (isWorkstationWindow)
+        {
+            
+            bookRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
+            bookRootControl.Size = workstationWindowSize;
+
+            
+            Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
+            float offset = (float)GD.RandRange(-45.0, 45.0);
+            bookRootControl.Position = (viewportSize - workstationWindowSize) * 0.5f + new Vector2(offset, offset);
+        }
+        else
+        {
+            
+            bookRootControl.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            bookRootControl.OffsetLeft = 0;
+            bookRootControl.OffsetTop = 0;
+            bookRootControl.OffsetRight = 0;
+            bookRootControl.OffsetBottom = 0;
+        }
+    }
+
+
+    //Brings the canvaslayer to the front
+    private void BringToFront()
+    {
+        
+        Layer = 20;
+     
+    }
+
+
+
+
+
+
     private void UpdateBookDisplay()
     {
         bool isClosed = (currentState == 0);

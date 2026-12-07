@@ -177,6 +177,11 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //IPickable implementation
     public void OnPickUp(Node3D holder)
     {
+        if (GetParent() is SnapSlot previousSlot)
+        {
+            previousSlot.ClearSlot();
+        }
+
         Freeze = true;
         CollisionLayer = 0; 
         CollisionMask = 0;
@@ -188,7 +193,24 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         GlobalPosition = holder.GlobalPosition;
         GlobalRotation = holder.GlobalRotation;
     }
+    public void OnPlace(SnapSlot slot)
+    {
+        Freeze = true;
 
+        
+        CollisionLayer = defaultCollisionLayer;
+        CollisionMask = defaultCollisionMask;
+        interactableArea.CollisionLayer = 2;
+        interactableArea.CollisionMask = 2;
+
+
+        slot.PlaceItem(this);
+
+
+        Reparent(slot);
+        GlobalPosition = slot.GlobalPosition;
+        GlobalRotation = slot.GlobalRotation;
+    }
     public void OnDrop()
     {
         Reparent(GetTree().CurrentScene);
@@ -203,9 +225,9 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     public void Interact()
     {
         GameEvents.Instance.EmitReadingStarted();
-        OpenReadingUI();
-       
-      
+        OpenReadingUI(BookOpenMode.FullScreen);
+
+
     }
     
     public void ShowPrompt()
@@ -224,14 +246,24 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     }
     //----------------------------------------------------------------------------------------
     //IReadable Implementation
-    public void OpenReadingUI()
+    public void OpenReadingUI(BookOpenMode mode = BookOpenMode.FullScreen, Control customParent = null)
     {
         if (activeBookUI != null || bookReaderScene==null|| data == null)
         {
             return;
         }
         activeBookUI = bookReaderScene.Instantiate<BookReader>(); //replace canvaslayer with bookreader later
-        GetTree().Root.AddChild(activeBookUI);
+        if (mode == BookOpenMode.WorkstationWindow && customParent != null)
+        {
+            
+            customParent.AddChild(activeBookUI);
+            activeBookUI.SetWindowMode(true);
+        }
+        else
+        {
+            GetTree().Root.AddChild(activeBookUI);
+            activeBookUI.SetWindowMode(false);
+        }
         activeBookUI.Initialize(data);
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
     }
@@ -249,5 +281,9 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         {
             GameEvents.Instance.ReadingEnded -= CloseReadingUI;
         }
+    }
+    public void OpenInWorkstation(Control workstationContainer)
+    {
+        OpenReadingUI(BookOpenMode.WorkstationWindow, workstationContainer);
     }
 }

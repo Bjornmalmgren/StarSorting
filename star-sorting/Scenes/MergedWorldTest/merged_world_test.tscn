@@ -83,24 +83,24 @@ tonemap_mode = 3
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
 
 [node name="table2" type="MeshInstance3D" parent="observatory test scene_v2" unique_id=426400296]
-transform = Transform3D(2.1129324, 0, 2.1296751, 0, 5, 0, -2.1296751, 0, 2.1129324, 2.466645, 0.96723485, 1.8463669)
+transform = Transform3D(1.9016393, 0, 1.9167078, 0, 5, 0, -1.9167078, 0, 1.9016393, 2.6728194, 0.95967126, 1.8463669)
 material_override = ExtResource("2_kxll0")
 mesh = SubResource("ArrayMesh_vs3t6")
 
 [node name="BookSlot" parent="observatory test scene_v2/table2" unique_id=1844873348 instance=ExtResource("6_mcxj7")]
-transform = Transform3D(-0.925506, 0, 2.1278696, 0, 0.20000002, 0, -0.8648025, 0, -2.277232, -0.18918249, -0.00875175, -0.1741699)
+transform = Transform3D(-0.9255061, 0, 2.1278696, 0, 0.2000001, 0, -0.86480236, 0, -2.2772326, -0.18918252, -0.005, -0.17417002)
 
 [node name="BookSlot2" parent="observatory test scene_v2/table2" unique_id=1487140079 instance=ExtResource("6_mcxj7")]
-transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.20000002, 0, -0.86502993, 0, -2.2774758, -0.09622982, -0.00875175, -0.08738643)
+transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.2000001, 0, -0.86502993, 0, -2.2774758, -0.09622982, -0.005, -0.08738637)
 
 [node name="BookSlot3" parent="observatory test scene_v2/table2" unique_id=737765157 instance=ExtResource("6_mcxj7")]
-transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.20000002, 0, -0.86502993, 0, -2.2774758, -0.0021755993, -0.00875175, -0.0014209747)
+transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.2000001, 0, -0.86502993, 0, -2.2774758, -0.0021756291, -0.005, -0.0014209747)
 
 [node name="BookSlot4" parent="observatory test scene_v2/table2" unique_id=181169074 instance=ExtResource("6_mcxj7")]
-transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.20000002, 0, -0.86502993, 0, -2.2774758, 0.090780824, -0.00875175, 0.08587539)
+transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.2000001, 0, -0.86502993, 0, -2.2774758, 0.090780914, -0.005, 0.08587551)
 
 [node name="BookSlot5" parent="observatory test scene_v2/table2" unique_id=1534940659 instance=ExtResource("6_mcxj7")]
-transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.20000005, 0, -0.86502993, 0, -2.2774758, 0.18486962, -0.00875175, 0.17397809)
+transform = Transform3D(-0.92574954, 0, 2.1280966, 0, 0.2000001, 0, -0.86502993, 0, -2.2774758, 0.18486959, -0.005, 0.17397809)
 
 [node name="CollisionBody" type="StaticBody3D" parent="observatory test scene_v2/table2" unique_id=117164392]
 visible = false

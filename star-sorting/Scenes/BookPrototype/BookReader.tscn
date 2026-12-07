@@ -6,17 +6,27 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i5mp3"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("leftPageContainer", "rightPageContainer", "leftPageRect", "rightPageRect", "prevButton", "nextButton")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "leftPageContainer", "rightPageContainer", "leftPageRect", "rightPageRect", "prevButton", "nextButton")]
 layer = 3
 script = ExtResource("1_rrtj1")
-leftPageContainer = NodePath("HBoxContainer/LeftPage")
-rightPageContainer = NodePath("HBoxContainer/RightPage")
-leftPageRect = NodePath("HBoxContainer/LeftPage/LeftTexture")
-rightPageRect = NodePath("HBoxContainer/RightPage/RightTexture")
-prevButton = NodePath("ButtonPrevious")
-nextButton = NodePath("ButtonNext")
+bookRootControl = NodePath("Control")
+leftPageContainer = NodePath("Control/HBoxContainer/LeftPage")
+rightPageContainer = NodePath("Control/HBoxContainer/RightPage")
+leftPageRect = NodePath("Control/HBoxContainer/LeftPage/LeftTexture")
+rightPageRect = NodePath("Control/HBoxContainer/RightPage/RightTexture")
+prevButton = NodePath("Control/ButtonPrevious")
+nextButton = NodePath("Control/ButtonNext")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1606358582]
+[node name="Control" type="Control" parent="." unique_id=1216389516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1606358582]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,7 +34,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5019608)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=27837651]
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=27837651]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -40,25 +51,27 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="LeftPage" type="MarginContainer" parent="HBoxContainer" unique_id=2098525343]
+[node name="LeftPage" type="MarginContainer" parent="Control/HBoxContainer" unique_id=2098525343]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LeftTexture" type="TextureRect" parent="HBoxContainer/LeftPage" unique_id=1848282559]
+[node name="LeftTexture" type="TextureRect" parent="Control/HBoxContainer/LeftPage" unique_id=1848282559]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_ukaml")
 expand_mode = 1
 
-[node name="RightPage" type="MarginContainer" parent="HBoxContainer" unique_id=1981630499]
+[node name="RightPage" type="MarginContainer" parent="Control/HBoxContainer" unique_id=1981630499]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RightTexture" type="TextureRect" parent="HBoxContainer/RightPage" unique_id=1242510109]
+[node name="RightTexture" type="TextureRect" parent="Control/HBoxContainer/RightPage" unique_id=1242510109]
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_i5mp3")
 expand_mode = 1
 
-[node name="ButtonPrevious" type="Button" parent="." unique_id=832134387]
+[node name="ButtonPrevious" type="Button" parent="Control" unique_id=832134387]
+z_index = 3
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.135
 anchor_top = 0.037
@@ -75,22 +88,22 @@ size_flags_vertical = 8
 text = "Previous Page"
 autowrap_mode = 2
 
-[node name="ButtonNext" type="Button" parent="." unique_id=1483903677]
+[node name="ButtonNext" type="Button" parent="Control" unique_id=1483903677]
+z_index = 3
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.135
-anchor_top = 0.041
+anchor_top = 0.038000003
 anchor_right = 0.86500007
 anchor_bottom = 0.96300006
-offset_left = 1321.8
-offset_top = 915.72
-offset_right = 0.1998291
+offset_left = 1320.8
+offset_top = 918.96
+offset_right = -0.8001709
 offset_bottom = -0.040039063
-grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Next page"
 autowrap_mode = 2
 
-[connection signal="pressed" from="ButtonPrevious" to="." method="OnButtonPreviousPressed"]
-[connection signal="pressed" from="ButtonNext" to="." method="OnButtonNextPressed"]
+[connection signal="pressed" from="Control/ButtonPrevious" to="." method="OnButtonPreviousPressed"]
+[connection signal="pressed" from="Control/ButtonNext" to="." method="OnButtonNextPressed"]

@@ -112,10 +112,7 @@ public partial class Player : CharacterBody3D
 
             }
             var snapSlot = playerInteractor.GetSnapSlot();
-            if(snapSlot!=null)
-            {
-                GD.Print("Snapslot exists");
-            }
+         
 
             if (heldItem == null)
             {
@@ -124,7 +121,7 @@ public partial class Player : CharacterBody3D
             else if (snapSlot != null)
             {
                 GD.Print($"Success! Aiming at SnapSlot: {snapSlot.Name} while holding an item!");
-               // PlaceHeldObject();
+                PlaceHeldObject(snapSlot);
             }
             else
             {
@@ -261,11 +258,14 @@ public partial class Player : CharacterBody3D
         }
        
     }
-    public void PlaceHeldObject()
+    public void PlaceHeldObject(SnapSlot slot)
     {
-        if (heldItem == null) return;
+        if (heldItem == null || slot == null)
+        {
+            return;
+        }
 
-      
+        heldItem.OnPlace(slot);
         heldItem = null;
     }
     public void DropHeldObject()

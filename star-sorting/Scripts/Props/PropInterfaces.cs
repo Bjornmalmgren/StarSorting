@@ -14,6 +14,8 @@ public interface IPickable
 {
     bool CanPickUp { get; }
     void OnPickUp(Node3D holder);
+
+    void OnPlace(SnapSlot slot);
     void OnDrop();
 }
 
