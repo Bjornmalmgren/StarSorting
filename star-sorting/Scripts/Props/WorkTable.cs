@@ -13,7 +13,7 @@ public partial class WorkTable : Node3D
     public override void _Ready()
     {
         Node searchRoot = slotsContainer != null ? slotsContainer : this;
-        
+
 
         foreach (Node node in searchRoot.FindChildren("*", recursive: true, owned: false))
         {
@@ -21,18 +21,18 @@ public partial class WorkTable : Node3D
             {
                 slot.ItemPlaced += OnSlotItemPlaced;
                 slot.ItemRemoved += OnSlotItemRemoved;
-                
+
             }
         }
 
-       
+
     }
     private void OnSlotItemPlaced(SnapSlot slot, IPickable item)
     {
-      
+
         if (item is Book book && !placedBooks.Contains(book))
         {
-           
+
             placedBooks.Add(book);
             BooksChanged?.Invoke();
         }
@@ -42,7 +42,7 @@ public partial class WorkTable : Node3D
     {
         if (item is Book book && placedBooks.Remove(book))
         {
-            
+
             book.CloseReadingUI();
             BooksChanged?.Invoke();
         }

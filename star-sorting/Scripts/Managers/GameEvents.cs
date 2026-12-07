@@ -1,6 +1,5 @@
 using Godot;
 using Godot.Collections;
-using System;
 
 public partial class GameEvents : Node
 {
@@ -53,13 +52,13 @@ public partial class GameEvents : Node
 
     public void EmitConstellationDone(string[] OrderToDrawBetweenStars, Vector2[] Positions, Array<Node3D> Stars)
     {
-  
-        EmitSignal(SignalName.ConstellationDone, OrderToDrawBetweenStars,Positions,Stars);
+
+        EmitSignal(SignalName.ConstellationDone, OrderToDrawBetweenStars, Positions, Stars);
     }
 
     public void EmitMouseEnteredStar(int StarIndex, int ConstellationIndex)
     {
-        EmitSignal(SignalName.MouseEnteredStar,StarIndex,ConstellationIndex);
+        EmitSignal(SignalName.MouseEnteredStar, StarIndex, ConstellationIndex);
     }
 
     public void EmitMouseExitedStar(int StarIndex, int ConstellationIndex)

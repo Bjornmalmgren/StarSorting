@@ -2,3 +2,51 @@ root = true
 
 [*]
 charset = utf-8
+
+[*.cs]
+# --- Indentation & Formatting ---
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+insert_final_newline = true
+
+# Allman braces (standard C# / Visual Studio style)
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# --- Symbol Groups ---
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+
+dotnet_naming_symbols.types_and_members.applicable_kinds = class, struct, enum, delegate, namespace, property, method, event
+dotnet_naming_symbols.types_and_members.applicable_accessibilities = *
+
+dotnet_naming_symbols.public_fields.applicable_kinds = field
+dotnet_naming_symbols.public_fields.applicable_accessibilities = public, internal, protected
+
+dotnet_naming_symbols.private_fields_and_locals.applicable_kinds = field, local, parameter
+dotnet_naming_symbols.private_fields_and_locals.applicable_accessibilities = private, local
+
+# --- Naming Styles ---
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_style.camel_case.capitalization = camel_case
+dotnet_naming_style.interface_pascal_case.capitalization = pascal_case
+dotnet_naming_style.interface_pascal_case.required_prefix = I
+
+# --- Rules ---
+dotnet_naming_rule.interfaces_must_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_must_start_with_i.style = interface_pascal_case
+dotnet_naming_rule.interfaces_must_start_with_i.severity = warning
+
+dotnet_naming_rule.types_and_members_must_be_pascal_case.symbols = types_and_members
+dotnet_naming_rule.types_and_members_must_be_pascal_case.style = pascal_case
+dotnet_naming_rule.types_and_members_must_be_pascal_case.severity = warning
+
+dotnet_naming_rule.public_fields_must_be_pascal_case.symbols = public_fields
+dotnet_naming_rule.public_fields_must_be_pascal_case.style = pascal_case
+dotnet_naming_rule.public_fields_must_be_pascal_case.severity = warning
+
+dotnet_naming_rule.private_fields_and_locals_must_be_camel_case.symbols = private_fields_and_locals
+dotnet_naming_rule.private_fields_and_locals_must_be_camel_case.style = camel_case
+dotnet_naming_rule.private_fields_and_locals_must_be_camel_case.severity = warning

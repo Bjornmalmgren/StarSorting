@@ -1,9 +1,7 @@
 using Godot;
 using Godot.Collections;
 using System;
-using System.Diagnostics;
 using System.Linq;
-using static Godot.BaseButton;
 //using System.Numerics;
 
 public partial class GridLabel : Resource
@@ -19,145 +17,145 @@ public partial class StarMapPrototype1 : Node3D
 {
     [ExportCategory("Refrences")]
     [Export]
-    Grid StarMapGrid;
+    Grid starMapGrid;
     [Export]
-    Camera3D Camera;
+    Camera3D camera;
     [Export]
-    Label GridLabel;
+    Label gridLabel;
     [Export]
-    Label HoldingStarLabel;
+    Label holdingStarLabel;
     [Export]
-    Sprite2D StarHolder;
+    Sprite2D starHolder;
     [Export]
-    Node2D DrawSystem;
+    Node2D drawSystem;
     [Export]
     public ConstellationManager ConstellationManager;
     [Export]
     public CanvasLayer GridOverlay;
 
-    [Export] 
-    WorkTable BookTable;
-    [Export] 
-    Control StoredBookContainer;          
-    [Export] 
-    Container BookButtonContainer;
+    [Export]
+    WorkTable bookTable;
+    [Export]
+    Control storedBookContainer;
+    [Export]
+    Container bookButtonContainer;
 
     [ExportCategory("Variables")]
-   
-    int CurrentHoveringStar = -1;
-    bool CurrentlyHoveringStar = false;
+
+    int currentHoveringStar = -1;
+    bool currentlyHoveringStar = false;
     [Export]
     public Node3D CurrentlyHeldStar = null;
-    RayCast3D RayCast;
-    
-    bool MouseCameraMovement = true;
+    RayCast3D rayCast;
+
+    bool mouseCameraMovement = true;
     public bool OperateStarMap = false;
-    bool CurrentlyDrawing = false;
-    int CurrentGrid = 44+7;
-    float CameraSpeed = 0.06f;
-    float CameraSpeedFaster = 0.04f;
+    bool currentlyDrawing = false;
+    int currentGrid = 44 + 7;
+    float cameraSpeed = 0.06f;
+    float cameraSpeedFaster = 0.04f;
 
-    int CurrentHoverinStarIndex = 0;
-    int CurrentHoveringConstellationIndex = 0;
+    int currentHoverinStarIndex = 0;
+    int currentHoveringConstellationIndex = 0;
 
-    Array<GridLabel> GridLabels = new Array<GridLabel>();
+    Array<GridLabel> gridLabels = new Array<GridLabel>();
 
-    Array<Constellation> Constellations = new Array<Constellation>();
-   
-    int SideOfScreen = 1; //1 for right and -1 for left
-    bool DragScreen = false;
+    Array<Constellation> constellations = new Array<Constellation>();
 
-    Vector2 LastFramesMousePos = new Vector2();
+    int sideOfScreen = 1; //1 for right and -1 for left
+    bool dragScreen = false;
 
-    Vector2 MousePositionWhenExiting = new Vector2();
-    float MaxZoom = 26f;
+    Vector2 lastFramesMousePos = new Vector2();
+
+    Vector2 mousePositionWhenExiting = new Vector2();
+    float maxZoom = 26f;
     public float MinZoom = 13f;
     [Export]
-    bool Lmb = false;
+    bool lmb = false;
     public override void _Ready()
     {
-        RayCast = new RayCast3D();
-        AddChild(RayCast);
-        
-        var NodeArray = FindChildren("*Constellation*");
-        
-        foreach (var node in NodeArray)
+        rayCast = new RayCast3D();
+        AddChild(rayCast);
+
+        var nodeArray = FindChildren("*Constellation*");
+
+        foreach (var node in nodeArray)
         {
-            if(node.Name != "ConstellationManager")
+            if (node.Name != "ConstellationManager")
             {
-                Constellations.Add(node as Constellation);
+                constellations.Add(node as Constellation);
             }
-            
+
         }
-        MousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
+        mousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
         //checks if this is the correct start position
- 
-        CurrentGrid = (int)(StarMapGrid.GridSquares.Count() - 1) / 2 + (int)(StarMapGrid.scale.X)/2;
+
+        currentGrid = (int)(starMapGrid.GridSquares.Count() - 1) / 2 + (int)(starMapGrid.Scale.X) / 2;
         //CurrentGrid = TemporaryGrid.GridPosition(CurrentGrid, new Vector2(GetNode<Camera3D>("Camera3D").GlobalPosition.X, GetNode<Camera3D>("Camera3D").GlobalPosition.Y));
-        
+
         //sets the labels to show the current grid and star thats held
-        GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
-        HoldingStarLabel.Text = "";
+        gridLabel.Text = "Grid: " + starMapGrid.GridSquares[currentGrid].Designation;
+        holdingStarLabel.Text = "";
 
 
-        if (StoredBookContainer != null)
+        if (storedBookContainer != null)
         {
-            StoredBookContainer.Visible = false;
+            storedBookContainer.Visible = false;
         }
 
-        if (BookTable != null)
+        if (bookTable != null)
         {
-            BookTable.BooksChanged += RefreshBookButtons;
+            bookTable.BooksChanged += RefreshBookButtons;
         }
 
         //sets camera position to middle of the starting grid
-        Camera.GlobalPosition = new Vector3(StarMapGrid.GridSquares[CurrentGrid].BLCorner.X, StarMapGrid.GridSquares[CurrentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
+        camera.GlobalPosition = new Vector3(starMapGrid.GridSquares[currentGrid].BLCorner.X, starMapGrid.GridSquares[currentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
         GameEvents.Instance.StarmapEnded += StarMapExit;
         GameEvents.Instance.StarmapStarted += StarMapEnter;
         GameEvents.Instance.MouseEnteredStar += MouseEnteredStar;
         GameEvents.Instance.MouseExitedStar += MouseExitedStar;
-        if (MouseCameraMovement)
+        if (mouseCameraMovement)
         {
-            (Camera.GetChild(0) as MeshInstance3D).Visible = false;
-            (Camera.GetChild(1) as MeshInstance3D).Visible = false;
+            (camera.GetChild(0) as MeshInstance3D).Visible = false;
+            (camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
         CreateOverlay();
     }
     public override void _ExitTree()
     {
-        if (BookTable != null)
+        if (bookTable != null)
         {
-            BookTable.BooksChanged -= RefreshBookButtons;
+            bookTable.BooksChanged -= RefreshBookButtons;
         }
     }
     //BOok overlay implementation
-    
+
     private void RefreshBookButtons()
     {
-        if (BookButtonContainer == null || BookTable == null)
+        if (bookButtonContainer == null || bookTable == null)
             return;
 
         // Clear old buttons
-        foreach (Node child in BookButtonContainer.GetChildren())
+        foreach (Node child in bookButtonContainer.GetChildren())
         {
             child.QueueFree();
         }
 
-        
-        foreach (Book book in BookTable.PlacedBooks)
+
+        foreach (Book book in bookTable.PlacedBooks)
         {
-           
+
             Button btn = new Button
             {
-                Text = book.data?.Title ?? book.Name
+                Text = book.Data?.Title ?? book.Name
             };
 
-            
+
             btn.Pressed += () => ToggleBook(book);
-            BookButtonContainer.AddChild(btn);
+            bookButtonContainer.AddChild(btn);
         }
     }
 
@@ -178,33 +176,33 @@ public partial class StarMapPrototype1 : Node3D
     {
         //spawn labels at the correct intreval in x and y direction
         //use controll labels that are anchored to a specific point in 3d space and then move them
-        Vector3 StartingPosition = new Vector3(StarMapGrid.GlobalPosition.X - StarMapGrid.Scale.X * 0.5f, StarMapGrid.GlobalPosition.Y - StarMapGrid.Scale.Y * 0.5f,0);
+        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 0.5f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 0.5f, 0);
         //start with x
-        for (int i = 0; i < StarMapGrid.scale.X; i++) 
+        for (int i = 0; i < starMapGrid.Scale.X; i++)
         {
-            GridLabel Label = new GridLabel();
-            Label.Label = new Label();
-            Label.Label.Text = ((char)(65 + i)).ToString();
+            GridLabel label = new GridLabel();
+            label.Label = new Label();
+            label.Label.Text = ((char)(65 + i)).ToString();
             //Label.Label
             //ANCHOR
-            Label.WorldPosition = StartingPosition+ i * new Vector3(StarMapGrid.GridSize, 0,0);
-            Label.Label.Size = new Vector2(10, 10);
-            Label.Orientation = "X";
-            GridOverlay.AddChild(Label.Label);
-            GridLabels.Add(Label);
+            label.WorldPosition = startingPosition + i * new Vector3(starMapGrid.GridSize, 0, 0);
+            label.Label.Size = new Vector2(10, 10);
+            label.Orientation = "X";
+            GridOverlay.AddChild(label.Label);
+            gridLabels.Add(label);
         }
-        for (int i = 0; i < StarMapGrid.scale.Y; i++)
+        for (int i = 0; i < starMapGrid.Scale.Y; i++)
         {
-            GridLabel Label = new GridLabel();
-            Label.Label = new Label();
-            Label.Label.Text = i.ToString();
+            GridLabel label = new GridLabel();
+            label.Label = new Label();
+            label.Label.Text = i.ToString();
             //Label.Label
             //ANCHOR
-            Label.WorldPosition = StartingPosition + i * new Vector3(0, StarMapGrid.GridSize, 0);
-            Label.Label.Size = new Vector2(10, 10);
-            Label.Orientation = "Y";
-            GridOverlay.AddChild(Label.Label);
-            GridLabels.Add(Label);
+            label.WorldPosition = startingPosition + i * new Vector3(0, starMapGrid.GridSize, 0);
+            label.Label.Size = new Vector2(10, 10);
+            label.Orientation = "Y";
+            GridOverlay.AddChild(label.Label);
+            gridLabels.Add(label);
         }
     }
 
@@ -215,69 +213,70 @@ public partial class StarMapPrototype1 : Node3D
         //move cam according to where mouse is might rework into a diffrent type of mouse movement
         if (!OperateStarMap) return;
 
-        if (OperateStarMap && MouseCameraMovement)
+        if (OperateStarMap && mouseCameraMovement)
         {
             //picking up stars
-            if(GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
+            if (GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
             {
-                SideOfScreen = -1;
-                HoldingStarLabel.Position = new Vector2(-100- HoldingStarLabel.Size.X, 0);
-                GridLabel.Position = new Vector2(-200, 50);
-                StarHolder.FlipH = true;
+                sideOfScreen = -1;
+                holdingStarLabel.Position = new Vector2(-100 - holdingStarLabel.Size.X, 0);
+                gridLabel.Position = new Vector2(-200, 50);
+                starHolder.FlipH = true;
 
-            }else if(GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2)
-            {
-                SideOfScreen = 1;
-                StarHolder.FlipH = false;
-                HoldingStarLabel.Position = new Vector2(100, 0);
-                GridLabel.Position = new Vector2(100, 50);
             }
-            StarHolder.Position = GetViewport().GetMousePosition() + new Vector2(50*SideOfScreen, 0);
+            else if (GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2)
+            {
+                sideOfScreen = 1;
+                starHolder.FlipH = false;
+                holdingStarLabel.Position = new Vector2(100, 0);
+                gridLabel.Position = new Vector2(100, 50);
+            }
+            starHolder.Position = GetViewport().GetMousePosition() + new Vector2(50 * sideOfScreen, 0);
             //pickup
-            if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHoveringStar && CurrentlyHeldStar == null && !CurrentlyDrawing)
+            if (InputManager.Instance.MouseLeftJustPressed && currentlyHoveringStar && CurrentlyHeldStar == null && !currentlyDrawing)
             {
-             
-                CurrentlyHeldStar = ConstellationManager.Stars[CurrentHoverinStarIndex];
-                string[] Parts = ((ConstellationManager.Stars[CurrentHoverinStarIndex] as StarPrototype).TypeOfStar).ToString().Split("_");
-                HoldingStarLabel.Text = "Held star: " + Parts[0] + " " + Parts[1];
+
+                CurrentlyHeldStar = ConstellationManager.Stars[currentHoverinStarIndex];
+                string[] parts = ((ConstellationManager.Stars[currentHoverinStarIndex] as StarPrototype).TypeOfStar).ToString().Split("_");
+                holdingStarLabel.Text = "Held star: " + parts[0] + " " + parts[1];
                 InputManager.Instance.MouseLeftJustPressed = false;
-                
+
 
 
             }
-            else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing)
+            else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !currentlyDrawing)
             {
-                
-                Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
-                CurrentlyHeldStar.GlobalPosition = MouseToStar;
+
+                Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
+                CurrentlyHeldStar.GlobalPosition = mouseToStar;
                 (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
                 CurrentlyHeldStar = null;
                 InputManager.Instance.MouseLeftJustPressed = false;
-                HoldingStarLabel.Text = "";
-                HoldingStarLabel.Size = new Vector2(10, 10);
+                holdingStarLabel.Text = "";
+                holdingStarLabel.Size = new Vector2(10, 10);
             }
-            
+
             //setting held stars ro correct position
-            float ZoomDiff = Camera.Size / MinZoom;
-            if (ZoomDiff == 0) ZoomDiff = 1;
+            float zoomDiff = camera.Size / MinZoom;
+            if (zoomDiff == 0) zoomDiff = 1;
 
             //move grid lables
             if (OperateStarMap)
             {
-                foreach (var GL in GridLabels)
+                foreach (var gL in gridLabels)
                 {
-                    if(GL.Orientation == "X")
+                    if (gL.Orientation == "X")
                     {
 
-                        Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(Camera.GlobalPosition) - Camera.UnprojectPosition(GL.WorldPosition);
-                        UnprojectedPositionChanger.Y = 0;
-                        GL.Label.Position = new Vector2(150 / ZoomDiff, GetViewport().GetVisibleRect().Size.Y * 0.45f) - UnprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
+                        Vector2 unprojectedPositionChanger = camera.UnprojectPosition(camera.GlobalPosition) - camera.UnprojectPosition(gL.WorldPosition);
+                        unprojectedPositionChanger.Y = 0;
+                        gL.Label.Position = new Vector2(150 / zoomDiff, GetViewport().GetVisibleRect().Size.Y * 0.45f) - unprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
                     }
-                    if (GL.Orientation == "Y")
+                    if (gL.Orientation == "Y")
                     {
-                        Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(Camera.GlobalPosition) - Camera.UnprojectPosition(GL.WorldPosition);
-                        UnprojectedPositionChanger.X = 0;
-                        GL.Label.Position = new Vector2( -GetViewport().GetVisibleRect().Size.X * 0.45f, -150 / ZoomDiff) - UnprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
+                        Vector2 unprojectedPositionChanger = camera.UnprojectPosition(camera.GlobalPosition) - camera.UnprojectPosition(gL.WorldPosition);
+                        unprojectedPositionChanger.X = 0;
+                        gL.Label.Position = new Vector2(-GetViewport().GetVisibleRect().Size.X * 0.45f, -150 / zoomDiff) - unprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
                     }
 
 
@@ -286,142 +285,142 @@ public partial class StarMapPrototype1 : Node3D
 
             if (CurrentlyHeldStar != null)
             {
-               
-                Vector3 MouseToStar = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * SideOfScreen * ZoomDiff,-0.15f,0);
-                CurrentlyHeldStar.GlobalPosition = MouseToStar;
+
+                Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * sideOfScreen * zoomDiff, -0.15f, 0);
+                CurrentlyHeldStar.GlobalPosition = mouseToStar;
             }
             //zoom
             if (InputManager.Instance.ScrollWheelUp)
             {
                 InputManager.Instance.ScrollWheelUp = false;
-                if (Camera.Size > MinZoom)
+                if (camera.Size > MinZoom)
                 {
-                    Camera.Size -= 1f;
+                    camera.Size -= 1f;
                 }
             }
             if (InputManager.Instance.ScrollWheelDown)
             {
                 InputManager.Instance.ScrollWheelDown = false;
-                if (Camera.Size < MaxZoom)
+                if (camera.Size < maxZoom)
                 {
-                    Camera.Size += 1f;
+                    camera.Size += 1f;
                 }
             }
 
-            
+
 
             //drag the camera with the mouse and pick up stars
-            if (InputManager.Instance.MouseRightJustPressed && !CurrentlyHoveringStar)
+            if (InputManager.Instance.MouseRightJustPressed && !currentlyHoveringStar)
             {
-                DragScreen = true;
-                LastFramesMousePos = GetViewport().GetMousePosition();
+                dragScreen = true;
+                lastFramesMousePos = GetViewport().GetMousePosition();
             }
             else if (InputManager.Instance.MouseRightReleased)
             {
-                
-                DragScreen = false;
+
+                dragScreen = false;
             }
             //drag the camera
-            if (DragScreen && !CurrentlyDrawing)
+            if (dragScreen && !currentlyDrawing)
             {
-                Vector2 NewFramesMousePos = GetViewport().GetMousePosition();
-                Vector2 Movement = NewFramesMousePos-LastFramesMousePos;
-                LastFramesMousePos = NewFramesMousePos;
-                
-                Camera.GlobalPosition += new Vector3(-Movement.X*0.01f*ZoomDiff, Movement.Y * 0.01f * ZoomDiff, 0);
+                Vector2 newFramesMousePos = GetViewport().GetMousePosition();
+                Vector2 movement = newFramesMousePos - lastFramesMousePos;
+                lastFramesMousePos = newFramesMousePos;
+
+                camera.GlobalPosition += new Vector3(-movement.X * 0.01f * zoomDiff, movement.Y * 0.01f * zoomDiff, 0);
 
             }
-            Vector3 ProjectMouse = Camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
-            CurrentGrid = StarMapGrid.GridPosition(CurrentGrid, new Vector2(ProjectMouse.X, ProjectMouse.Y));
-            GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
+            Vector3 projectMouse = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
+            currentGrid = starMapGrid.GridPosition(currentGrid, new Vector2(projectMouse.X, projectMouse.Y));
+            gridLabel.Text = "Grid: " + starMapGrid.GridSquares[currentGrid].Designation;
         }
 
-            //WASD code
-            if (OperateStarMap && !MouseCameraMovement)
+        //WASD code
+        if (OperateStarMap && !mouseCameraMovement)
         {
             if (InputManager.Instance.MoveFasterPressed)
             {
-                CameraSpeedFaster = 0.04f;
+                cameraSpeedFaster = 0.04f;
             }
 
             if (InputManager.Instance.MoveLeftPressed)
             {
-                Camera.Position -= new Vector3(CameraSpeed + CameraSpeedFaster, 0, 0);
+                camera.Position -= new Vector3(cameraSpeed + cameraSpeedFaster, 0, 0);
             }
             if (InputManager.Instance.MoveForwardPressed)
             {
-                Camera.Position += new Vector3(0, CameraSpeed + CameraSpeedFaster, 0);
+                camera.Position += new Vector3(0, cameraSpeed + cameraSpeedFaster, 0);
             }
             if (InputManager.Instance.MoveRightPressed)
             {
-                Camera.Position += new Vector3(CameraSpeed + CameraSpeedFaster, 0, 0);
+                camera.Position += new Vector3(cameraSpeed + cameraSpeedFaster, 0, 0);
             }
             if (InputManager.Instance.MoveBackwardPressed)
             {
-                Camera.Position -= new Vector3(0, CameraSpeed + CameraSpeedFaster, 0);
+                camera.Position -= new Vector3(0, cameraSpeed + cameraSpeedFaster, 0);
             }
 
-            CurrentGrid = StarMapGrid.GridPosition(CurrentGrid, new Vector2(Camera.GlobalPosition.X, Camera.GlobalPosition.Y));
-            GridLabel.Text = "Grid: " + StarMapGrid.GridSquares[CurrentGrid].Designation;
+            currentGrid = starMapGrid.GridPosition(currentGrid, new Vector2(camera.GlobalPosition.X, camera.GlobalPosition.Y));
+            gridLabel.Text = "Grid: " + starMapGrid.GridSquares[currentGrid].Designation;
         }
-        CameraSpeedFaster = 0;
+        cameraSpeedFaster = 0;
 
         if (InputManager.Instance.ChangeToDrawingModePressed && CurrentlyHeldStar == null)
         {
-            CurrentlyDrawing = !CurrentlyDrawing;
-            StarHolder.Visible = !StarHolder.Visible;
+            currentlyDrawing = !currentlyDrawing;
+            starHolder.Visible = !starHolder.Visible;
         }
 
-        if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !CurrentlyDrawing)
+        if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !currentlyDrawing)
         {
-            
-            RayCast.ForceRaycastUpdate();
-            if (RayCast.IsColliding())
+
+            rayCast.ForceRaycastUpdate();
+            if (rayCast.IsColliding())
             {
                 //GD.Print("picking up");
-                Node3D Parent = ((RayCast.GetCollider() as Area3D).GetParent().GetParent() as Node3D);
+                Node3D parent = ((rayCast.GetCollider() as Area3D).GetParent().GetParent() as Node3D);
 
-                CurrentlyHeldStar = Parent;
-                string[] Parts = ((Parent as StarPrototype).TypeOfStar).ToString().Split("_");
-                HoldingStarLabel.Text = "Held star: " +Parts[0] + " " + Parts[1];
+                CurrentlyHeldStar = parent;
+                string[] parts = ((parent as StarPrototype).TypeOfStar).ToString().Split("_");
+                holdingStarLabel.Text = "Held star: " + parts[0] + " " + parts[1];
 
             }
-            
-            
-            
+
+
+
         }
-        else if(InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !CurrentlyDrawing && !MouseCameraMovement)
+        else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !currentlyDrawing && !mouseCameraMovement)
         {
             (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
             CurrentlyHeldStar = null;
-            HoldingStarLabel.Text = "";
+            holdingStarLabel.Text = "";
 
         }
-        if(CurrentlyHeldStar != null && !CurrentlyDrawing && !MouseCameraMovement)
+        if (CurrentlyHeldStar != null && !currentlyDrawing && !mouseCameraMovement)
         {
-            Vector3 NewPosition = Camera.GlobalPosition;
-            NewPosition.Z = CurrentlyHeldStar.GlobalPosition.Z;
-            CurrentlyHeldStar.GlobalPosition = NewPosition;
+            Vector3 newPosition = camera.GlobalPosition;
+            newPosition.Z = CurrentlyHeldStar.GlobalPosition.Z;
+            CurrentlyHeldStar.GlobalPosition = newPosition;
         }
     }
 
     public void StarMapExit()
     {
-        MousePositionWhenExiting = GetViewport().GetMousePosition();
-        (DrawSystem as CanvasDraw).InDrawMode = false;
-        (DrawSystem as CanvasDraw).Menu.Visible = false;
-        StarHolder.Visible = false;
-        CurrentlyDrawing = false;
+        mousePositionWhenExiting = GetViewport().GetMousePosition();
+        (drawSystem as CanvasDraw).InDrawMode = false;
+        (drawSystem as CanvasDraw).Menu.Visible = false;
+        starHolder.Visible = false;
+        currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
-        if (StoredBookContainer != null)
+        if (storedBookContainer != null)
         {
-            StoredBookContainer.Visible = false;
+            storedBookContainer.Visible = false;
         }
-        BookTable?.CloseAllBooks();
-        Camera.Current = false;
+        bookTable?.CloseAllBooks();
+        camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
-        
+
     }
 
     public void StarMapEnter()
@@ -429,52 +428,52 @@ public partial class StarMapPrototype1 : Node3D
         Input.MouseMode = Input.MouseModeEnum.Confined;
         GridOverlay.Visible = true;
         OperateStarMap = true;
-        Camera.Current = true;
-        StarHolder.Visible = true;
-        if (StoredBookContainer != null)
+        camera.Current = true;
+        starHolder.Visible = true;
+        if (storedBookContainer != null)
         {
-            StoredBookContainer.Visible = true;
+            storedBookContainer.Visible = true;
         }
 
         RefreshBookButtons();
-        GetViewport().WarpMouse(MousePositionWhenExiting);
+        GetViewport().WarpMouse(mousePositionWhenExiting);
     }
 
     public override void _PhysicsProcess(double delta)
     {
-    
+
         base._PhysicsProcess(delta);
-        if (!MouseCameraMovement)
+        if (!mouseCameraMovement)
         {
-            Vector3 Pos1 = new Vector3();
-            Vector3 Pos2 = new Vector3();
-            Pos1 = (Camera.GetChild(0) as MeshInstance3D).GlobalPosition;
-            Pos2 = (Camera.GetChild(1) as MeshInstance3D).GlobalPosition;
-            RayCast.GlobalPosition = Pos1;
-            RayCast.TargetPosition = new Vector3(0, 0, Pos2.Z);
+            Vector3 pos1 = new Vector3();
+            Vector3 pos2 = new Vector3();
+            pos1 = (camera.GetChild(0) as MeshInstance3D).GlobalPosition;
+            pos2 = (camera.GetChild(1) as MeshInstance3D).GlobalPosition;
+            rayCast.GlobalPosition = pos1;
+            rayCast.TargetPosition = new Vector3(0, 0, pos2.Z);
             //RayCast.ExcludeParent = true;
-            RayCast.CollideWithAreas = true;
-            RayCast.DebugShapeCustomColor = new Color(1, 0, 0, 1);
-            RayCast.DebugShapeThickness = 1;
+            rayCast.CollideWithAreas = true;
+            rayCast.DebugShapeCustomColor = new Color(1, 0, 0, 1);
+            rayCast.DebugShapeThickness = 1;
         }
-        
-        
-        
+
+
+
 
     }
 
     public void MouseEnteredStar(int StarIndex, int ConstellationIndex)
     {
-        CurrentlyHoveringStar = true;
-        CurrentHoverinStarIndex = StarIndex;
-        CurrentHoveringConstellationIndex = ConstellationIndex;
+        currentlyHoveringStar = true;
+        currentHoverinStarIndex = StarIndex;
+        currentHoveringConstellationIndex = ConstellationIndex;
     }
 
     public void MouseExitedStar(int StarIndex, int ConstellationIndex)
     {
-        CurrentlyHoveringStar = false;
-        CurrentHoverinStarIndex = 0;
-        CurrentHoveringConstellationIndex = 0;
+        currentlyHoveringStar = false;
+        currentHoverinStarIndex = 0;
+        currentHoveringConstellationIndex = 0;
 
     }
 

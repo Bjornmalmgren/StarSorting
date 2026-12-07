@@ -1,17 +1,16 @@
 using Godot;
-using System;
 
 public partial class Player : CharacterBody3D
 {
-	[ExportCategory("References")]
+    [ExportCategory("References")]
 
     [Export]
-    public Camera3D playerCamera;
+    public Camera3D PlayerCamera;
     [Export]
-    public InteractionRay playerInteractor;
+    public InteractionRay PlayerInteractor;
 
     [Export]
-    public Marker3D carryObjectMarker;
+    public Marker3D CarryObjectMarker;
     [Export]
     public CanvasLayer Keyboard;
 
@@ -27,17 +26,16 @@ public partial class Player : CharacterBody3D
     [Export]
     public float JumpVelocity { get; set; } = 4.5f;
     [Export]
-	public  float mouseSensitivity { get; set; } = 0.002f;
+    public float MouseSensitivity { get; set; } = 0.002f;
+
+
+    private IPickable heldItem = null;
+
+    public bool IsReading = false;
+    public bool IsOperatingStarmap = false;
+    public bool TabMenuOpen = true;
 
    
-	private IPickable heldItem = null;
-
-	public bool isReading = false;
-    public bool isOperatingStarmap = false;
-    public bool tabMenuOpen = true;
-
-
-
     public override void _Ready()
     {
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -54,7 +52,7 @@ public partial class Player : CharacterBody3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        if (isReading||isOperatingStarmap||tabMenuOpen||PauseMenu.Visible)
+        if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
         {
             return;
         }
@@ -91,36 +89,36 @@ public partial class Player : CharacterBody3D
     {
         if (@event is InputEventMouseMotion eventMouseMotion)
         {
-            if (isReading || isOperatingStarmap || tabMenuOpen|| PauseMenu.Visible)
+            if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
             {
-               
+
             }
             else
             {
-                RotateY(-eventMouseMotion.Relative.X * mouseSensitivity);
-                playerCamera.RotateX(-eventMouseMotion.Relative.Y * mouseSensitivity);
-                Vector3 vec = new Vector3(Mathf.Clamp(playerCamera.Rotation.X, -Mathf.DegToRad(80), Mathf.DegToRad(80)), playerCamera.Rotation.Y, playerCamera.Rotation.Z);
-                playerCamera.Rotation = vec;
+                RotateY(-eventMouseMotion.Relative.X * MouseSensitivity);
+                PlayerCamera.RotateX(-eventMouseMotion.Relative.Y * MouseSensitivity);
+                Vector3 vec = new Vector3(Mathf.Clamp(PlayerCamera.Rotation.X, -Mathf.DegToRad(80), Mathf.DegToRad(80)), PlayerCamera.Rotation.Y, PlayerCamera.Rotation.Z);
+                PlayerCamera.Rotation = vec;
             }
-           
+
         }
         if (InputManager.Instance.MouseLeftJustPressed)
         {
-            if (isReading || isOperatingStarmap||PauseMenu.Visible)
+            if (IsReading || IsOperatingStarmap || PauseMenu.Visible)
             {
                 return;
 
             }
-            var snapSlot = playerInteractor.GetSnapSlot();
-         
+            var snapSlot = PlayerInteractor.GetSnapSlot();
+
 
             if (heldItem == null)
             {
-                PickUpObject(playerInteractor.GetPickable());
+                PickUpObject(PlayerInteractor.GetPickable());
             }
             else if (snapSlot != null)
             {
-               
+
                 PlaceHeldObject(snapSlot);
             }
             else
@@ -131,31 +129,31 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.InteractPressed)
         {
-            if(PauseMenu.Visible)
+            if (PauseMenu.Visible)
             {
                 return;
             }
-            if(isReading)
+            if (IsReading)
             {
-              
+
                 StopReading();
-               
+
                 return;
-                
+
             }
-            if (isOperatingStarmap)
+            if (IsOperatingStarmap)
             {
                 StopOperatingStarmap();
                 return;
             }
             if (heldItem == null)
             {
-                playerInteractor.Interact();
-               // GD.Print("tried to interact");
+                PlayerInteractor.Interact();
+                // GD.Print("tried to interact");
             }
             else
             {
-                
+
                 if (heldItem is IInteractable interactable)
                 {
                     interactable.Interact();
@@ -166,18 +164,18 @@ public partial class Player : CharacterBody3D
         }
         if (InputManager.Instance.OpenMenuPressed)
         {
-            if(isReading)
+            if (IsReading)
             {
                 StopReading();
-             
+
                 return;
             }
-            if(isOperatingStarmap)
+            if (IsOperatingStarmap)
             {
                 StopOperatingStarmap();
                 return;
             }
-            if(PauseMenu.Visible)
+            if (PauseMenu.Visible)
             {
                 PauseMenu.Visible = false;
                 Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -189,12 +187,12 @@ public partial class Player : CharacterBody3D
             Input.MouseMode = Input.MouseModeEnum.Visible;
         }
         //show the menu describing inputs
-        if (InputManager.Instance.TabMenuPressed && !isReading && !isOperatingStarmap)
+        if (InputManager.Instance.TabMenuPressed && !IsReading && !IsOperatingStarmap)
         {
             InputManager.Instance.TabMenuPressed = false;
-            tabMenuOpen = !Keyboard.Visible;
+            TabMenuOpen = !Keyboard.Visible;
             Keyboard.Visible = !Keyboard.Visible;
-            
+
         }
 
     }
@@ -203,13 +201,13 @@ public partial class Player : CharacterBody3D
     //----------------------------
     //General interaction code
 
-  
+
     //-----------------------------
     //Starmap code
     public void StartOperatingStarmap()
     {
-        isOperatingStarmap = true;
-        Crosshair.Visible= false; 
+        IsOperatingStarmap = true;
+        Crosshair.Visible = false;
         //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
         //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
         GD.Print("Tried operating starmap");
@@ -218,7 +216,7 @@ public partial class Player : CharacterBody3D
     {
         GameEvents.Instance.EmitStarmapEnded();
         Crosshair.Visible = true;
-        isOperatingStarmap = false;
+        IsOperatingStarmap = false;
         GD.Print("Tried leaving starmap");
 
     }
@@ -229,7 +227,7 @@ public partial class Player : CharacterBody3D
     public void StartReading()
     {
         Crosshair.Visible = false;
-        isReading = true;
+        IsReading = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
@@ -237,26 +235,26 @@ public partial class Player : CharacterBody3D
     {
         GameEvents.Instance.EmitReadingEnded();
         Crosshair.Visible = true;
-        isReading = false;
+        IsReading = false;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
-	//-------------------------
-	//pickup code
+    //-------------------------
+    //pickup code
     public void PickUpObject(IPickable item)
-	{
-		if (item == null)
-		{
-			return;
-		}
+    {
+        if (item == null)
+        {
+            return;
+        }
 
-        
-        item.OnPickUp(carryObjectMarker);
+
+        item.OnPickUp(CarryObjectMarker);
         if (item.CanPickUp)
         {
             heldItem = item;
         }
-       
+
     }
     public void PlaceHeldObject(SnapSlot slot)
     {
@@ -274,7 +272,7 @@ public partial class Player : CharacterBody3D
 
         heldItem.OnDrop();
         heldItem = null;
- 
+
     }
     //---------------
     private void OpenPauseMenu()

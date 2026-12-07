@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using System.Drawing;
 
 public partial class TextureLoader : SubViewport
 {
@@ -11,7 +9,7 @@ public partial class TextureLoader : SubViewport
         if (SharedSkyMaterial != null)
         {
             SharedSkyMaterial.AlbedoTexture = GetTexture();
-            SharedSkyMaterial.SetAlbedo(Godot.Color.Color8(255,255, 255,255));
+            SharedSkyMaterial.SetAlbedo(Godot.Color.Color8(255, 255, 255, 255));
         }
     }
 }

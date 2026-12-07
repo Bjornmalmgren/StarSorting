@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 public partial class TheOrb : MeshInstance3D, IInteractable
@@ -8,27 +6,27 @@ public partial class TheOrb : MeshInstance3D, IInteractable
     [Export]
     private Label3D interactPrompt;
 
-   
+
 
     //add reference to starmap here 
 
-    public string promptMessage => $"The ORB";
-    public bool canInteract { get; set; } = true;
+    public string PromptMessage => $"The ORB";
+    public bool CanInteract { get; set; } = true;
     //IInteractable implementation
     public void Interact()
     {
-        
+
         GameEvents.Instance.EmitStarmapStarted();
 
     }
 
     public void ShowPrompt()
     {
-        if (!canInteract)
+        if (!CanInteract)
         {
             return;
         }
-        interactPrompt.Text = promptMessage;
+        interactPrompt.Text = PromptMessage;
         interactPrompt.Visible = true;
     }
 

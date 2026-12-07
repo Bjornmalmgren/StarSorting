@@ -1,43 +1,41 @@
 using Godot;
 using Godot.Collections;
-using System;
 using System.Linq;
-using static Godot.OpenXRInterface;
 
 [Tool]
 public partial class ConstellationManager : Node3D
 {
-	[Export]
-	Array<Constellation> Constellations = new Array<Constellation>();
-	[Export]
-	Array<Array<Vector2>> ConstellationPositions = new Array<Array<Vector2>>();
+    [Export]
+    Array<Constellation> constellations = new Array<Constellation>();
+    [Export]
+    Array<Array<Vector2>> constellationPositions = new Array<Array<Vector2>>();
 
-    
+
 
     [Export]
-    Array<Array<string>> ConstellationStars = new Array<Array<string>>();
+    Array<Array<string>> constellationStars = new Array<Array<string>>();
     [Export]
-    Array<Array<string>> ConstellationDrawOrder = new Array<Array<string>>();
+    Array<Array<string>> constellationDrawOrder = new Array<Array<string>>();
 
 
-    Array<Array<Vector2>> SafetyConstellationPositions = new Array<Array<Vector2>>();
+    Array<Array<Vector2>> safetyConstellationPositions = new Array<Array<Vector2>>();
 
-    Array<Array<string>> SafetyConstellationStars = new Array<Array<string>>();
+    Array<Array<string>> safetyConstellationStars = new Array<Array<string>>();
 
-    Array<Array<string>> SafetyConstellationDrawOrder = new Array<Array<string>>();
+    Array<Array<string>> safetyConstellationDrawOrder = new Array<Array<string>>();
 
     [ExportToolButton("Refresh Constellations")]
     public Callable RefreshConstellations => Callable.From(GetConstellations);
 
     //choses the position of the stars that are to be created
     [Export]
-    Node3D PositionChoser;
+    Node3D positionChoser;
 
     public Callable GetPositionAndDrawArray
     {
         get => Callable.From(ChangeExistingConstellations);
         set
-        { 
+        {
 
         }
     }
@@ -116,100 +114,100 @@ public partial class ConstellationManager : Node3D
 
 
     [ExportCategory("ConstellationChoice")]
-    private bool _ChangeExistingConstellation = false;
+    private bool changeExistingConstellation = false;
 
-    
+
     [Export]
     public bool ChangeExistingConstellation
     {
-        get => _ChangeExistingConstellation;
+        get => changeExistingConstellation;
         set
         {
-            _ChangeExistingConstellation = value;
-            NotifyPropertyListChanged(); 
+            changeExistingConstellation = value;
+            NotifyPropertyListChanged();
         }
     }
 
-    private bool _CreateNewConstellations = false;
+    private bool createNewConstellations = false;
 
     [Export]
     public bool CreateNewConstellations
     {
-        get => _CreateNewConstellations;
+        get => createNewConstellations;
         set
         {
-            _CreateNewConstellations = value;
+            createNewConstellations = value;
             NotifyPropertyListChanged();
         }
     }
     [ExportCategory("Remove Constellation")]
     [ExportToolButton("Remove")]
     public Callable RemoveConstellationAtIndex => Callable.From(RemoveConstellation);
-  
+
     [Export]
     public int Index = 0;
 
     //changes to existing constellation 
-    private int CurrentConstellation;
+    private int currentConstellation;
 
-    private Array<string> CurrentConstellationsOrder;
-    private string StarName;
-    private Vector2 NewStarPosition;
+    private Array<string> currentConstellationsOrder;
+    private string starName;
+    private Vector2 newStarPosition;
 
     //new constellation
-    private int AmountOfStars;
-    private Array<string> NewConstellationsOrder = new Array<string>();
-    private Array<string> NewConstellationStarNames = new Array<string>();
-    private Array<Vector2> NewConstellationStarPositions = new Array<Vector2>();
+    private int amountOfStars;
+    private Array<string> newConstellationsOrder = new Array<string>();
+    private Array<string> newConstellationStarNames = new Array<string>();
+    private Array<Vector2> newConstellationStarPositions = new Array<Vector2>();
 
-    private string NewConstellationOrderValue = "";
-    private string NewConstellationStarNamesValue = "";
-    private Vector2 NewConstellationStarPositionsValue = new Vector2();
+    private string newConstellationOrderValue = "";
+    private string newConstellationStarNamesValue = "";
+    private Vector2 newConstellationStarPositionsValue = new Vector2();
 
-    private int CurrentIndex = 0;
+    private int currentIndex = 0;
 
-    private int RemoveConstellationIndex = 0;
+    private int removeConstellationIndex = 0;
 
     //varibles for creating the stars
-    int TotalStars = 0;
+    int totalStars = 0;
 
-    Array<int> AmountOfEachStarType = new Array<int>();
+    Array<int> amountOfEachStarType = new Array<int>();
     [ExportCategory("Creating Stars")]
     [Export]
     public Array<Node3D> Stars = new Array<Node3D>();
 
-    int RandomXFloor = 100;
-    int RandomXCeiling = 188;
+    int randomXFloor = 100;
+    int randomXCeiling = 188;
 
-    int RandomYFloor = 0;
-    int RandomYCeiling = 56;
-    float StarScale = 0.5f;
+    int randomYFloor = 0;
+    int randomYCeiling = 56;
+    float starScale = 0.5f;
     int index = 0;
-    string StarPath = "res://Scenes/StarMapPrototype/Star.tscn";
-    static int ConstellationIndex = 0;
+    string starPath = "res://Scenes/StarMapPrototype/Star.tscn";
+    static int constellationIndex = 0;
 
     //contains which of the propertys should be shown when a bool is enabled
     public override Array<Dictionary> _GetPropertyList()
     {
-        Array<Dictionary> Properties = [];
-    
-        if(_ChangeExistingConstellation == true)
+        Array<Dictionary> properties = [];
+
+        if (changeExistingConstellation == true)
         {
-            Properties.Add(new Godot.Collections.Dictionary
+            properties.Add(new Godot.Collections.Dictionary
             {
                 { "name", "NewStar" },
                 { "type", (int)Variant.Type.Nil },
                 { "usage", (int)PropertyUsageFlags.Category }
             });
 
-            Properties.Add(new Godot.Collections.Dictionary
+            properties.Add(new Godot.Collections.Dictionary
             {
                 { "name", "CreateNewStar" },
                 { "type", (int)Variant.Type.Nil },
                 { "usage", (int)PropertyUsageFlags.Group }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "GetPositionAndDrawArray" },
                 {"type", (int)Variant.Type.Callable},
@@ -218,31 +216,31 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "CurrentConstellation" },
                 {"type", (int)Variant.Type.Int}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "StarName" },
                 {"type", (int)Variant.Type.String}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewStarPosition" },
                 {"type", (int)Variant.Type.Vector2}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "CurrentConstellationsOrder" },
                 {"type", (int)Variant.Type.Array}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "CreateStar" },
                 {"type", (int)Variant.Type.Callable},
@@ -251,13 +249,13 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Godot.Collections.Dictionary
+            properties.Add(new Godot.Collections.Dictionary
             {
                 { "name", "FixPositions" },
                 { "type", (int)Variant.Type.Nil },
                 { "usage", (int)PropertyUsageFlags.Group }
             });
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "FixExistingConstellations" },
                 {"type", (int)Variant.Type.Callable},
@@ -266,7 +264,7 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "RevertToOriginal" },
                 {"type", (int)Variant.Type.Callable},
@@ -276,7 +274,7 @@ public partial class ConstellationManager : Node3D
             });
 
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "StoreOldStarValues" },
                 {"type", (int)Variant.Type.Callable},
@@ -287,23 +285,23 @@ public partial class ConstellationManager : Node3D
 
         }
 
-        if (_CreateNewConstellations)
+        if (createNewConstellations)
         {
-            Properties.Add(new Godot.Collections.Dictionary
+            properties.Add(new Godot.Collections.Dictionary
             {
                 { "name", "NewConstellation" },
                 { "type", (int)Variant.Type.Nil },
                 { "usage", (int)PropertyUsageFlags.Category }
             });
 
-            Properties.Add(new Godot.Collections.Dictionary
+            properties.Add(new Godot.Collections.Dictionary
             {
                 { "name", "CreateNewConstellation" },
                 { "type", (int)Variant.Type.Nil },
                 { "usage", (int)PropertyUsageFlags.Group }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "AddConstellation" },
                 {"type", (int)Variant.Type.Callable},
@@ -312,25 +310,25 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationStarPositions" },
                 {"type", (int)Variant.Type.Array}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationsOrder" },
                 {"type", (int)Variant.Type.Array}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationStarNames" },
                 {"type", (int)Variant.Type.Array}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "SetNewConstellationStar" },
                 {"type", (int)Variant.Type.Callable},
@@ -339,30 +337,30 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "AmountOfStars" },
                 {"type", (int)Variant.Type.Int}
             });
 
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationStarNamesValue" },
                 {"type", (int)Variant.Type.String}
             });
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationOrderValue" },
                 {"type", (int)Variant.Type.String}
             });
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "NewConstellationStarPositionsValue" },
                 {"type", (int)Variant.Type.Vector2}
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "AddConstellationStar" },
                 {"type", (int)Variant.Type.Callable},
@@ -371,7 +369,7 @@ public partial class ConstellationManager : Node3D
                 {"usage", (int)PropertyUsageFlags.Editor }
             });
 
-            Properties.Add(new Dictionary()
+            properties.Add(new Dictionary()
             {
                 {"name", "ConstellationIsDone" },
                 {"type", (int)Variant.Type.Callable},
@@ -381,10 +379,10 @@ public partial class ConstellationManager : Node3D
             });
 
         }
-        
-    
-    
-        return Properties;
+
+
+
+        return properties;
     }
 
 
@@ -392,13 +390,13 @@ public partial class ConstellationManager : Node3D
     //stores old values from the arrays
     public void StoreOldValues()
     {
-        SafetyConstellationPositions.Clear();
-        SafetyConstellationDrawOrder.Clear();
-        SafetyConstellationStars.Clear();
+        safetyConstellationPositions.Clear();
+        safetyConstellationDrawOrder.Clear();
+        safetyConstellationStars.Clear();
 
-        SafetyConstellationPositions = ConstellationPositions.Duplicate(true);
-        SafetyConstellationDrawOrder = ConstellationDrawOrder.Duplicate(true);
-        SafetyConstellationStars = ConstellationStars.Duplicate(true);
+        safetyConstellationPositions = constellationPositions.Duplicate(true);
+        safetyConstellationDrawOrder = constellationDrawOrder.Duplicate(true);
+        safetyConstellationStars = constellationStars.Duplicate(true);
     }
 
     public override bool _Set(StringName property, Variant value)
@@ -417,65 +415,65 @@ public partial class ConstellationManager : Node3D
 
     public void ChangeExistingConstellations()
     {
-        NewStarPosition = new Vector2(PositionChoser.GlobalPosition.X, PositionChoser.GlobalPosition.Y);
-        CurrentConstellationsOrder = ConstellationDrawOrder[CurrentConstellation];
+        newStarPosition = new Vector2(positionChoser.GlobalPosition.X, positionChoser.GlobalPosition.Y);
+        currentConstellationsOrder = constellationDrawOrder[currentConstellation];
         string s = "";
-        CurrentConstellationsOrder.Add(s);
+        currentConstellationsOrder.Add(s);
     }
 
     public void AddConstellationNode()
     {
         var path = "res://Scenes/StarMapPrototype/Constellation.tscn";
 
-        PackedScene Scene = GD.Load<PackedScene>(path);
+        PackedScene scene = GD.Load<PackedScene>(path);
 
-        Constellations.Add(Scene.Instantiate() as Constellation);
+        constellations.Add(scene.Instantiate() as Constellation);
 
-       
-        
-        GetParent().AddChild(Constellations.Last<Constellation>() as Node3D);
-        (Constellations.Last<Constellation>() as Node3D).Owner = GetParent();
-        (Constellations.Last<Constellation>() as Node3D).Name = "Constellation " + Constellations.Count;
 
-        NewConstellationStarNames.Resize(AmountOfStars);
-        NewConstellationsOrder.Resize(AmountOfStars);
-        NewConstellationStarPositions.Resize(AmountOfStars);
+
+        GetParent().AddChild(constellations.Last<Constellation>() as Node3D);
+        (constellations.Last<Constellation>() as Node3D).Owner = GetParent();
+        (constellations.Last<Constellation>() as Node3D).Name = "Constellation " + constellations.Count;
+
+        newConstellationStarNames.Resize(amountOfStars);
+        newConstellationsOrder.Resize(amountOfStars);
+        newConstellationStarPositions.Resize(amountOfStars);
     }
 
     public void AddNewConstellationStar()
     {
 
-        if(CurrentIndex == NewConstellationStarNames.Count)
+        if (currentIndex == newConstellationStarNames.Count)
         {
-            AmountOfStars++;
-            NewConstellationStarNames.Add(new string(""));
-            NewConstellationsOrder.Add(new string(""));
-            NewConstellationStarPositions.Add(new Vector2());
+            amountOfStars++;
+            newConstellationStarNames.Add(new string(""));
+            newConstellationsOrder.Add(new string(""));
+            newConstellationStarPositions.Add(new Vector2());
         }
 
-        NewConstellationStarNames[CurrentIndex] = (NewConstellationStarNamesValue);
-        NewConstellationsOrder[CurrentIndex] = (NewConstellationOrderValue);
-        NewConstellationStarPositions[CurrentIndex] = (NewConstellationStarPositionsValue);
+        newConstellationStarNames[currentIndex] = (newConstellationStarNamesValue);
+        newConstellationsOrder[currentIndex] = (newConstellationOrderValue);
+        newConstellationStarPositions[currentIndex] = (newConstellationStarPositionsValue);
 
-        CurrentIndex++;
+        currentIndex++;
     }
 
     public void SetNewStarPosition()
     {
-        NewConstellationStarPositionsValue = new Vector2(PositionChoser.GlobalPosition.X, PositionChoser.GlobalPosition.Y);
+        newConstellationStarPositionsValue = new Vector2(positionChoser.GlobalPosition.X, positionChoser.GlobalPosition.Y);
     }
 
     public void NewConstellationCrated()
     {
-        ConstellationPositions.Add(NewConstellationStarPositions.Duplicate(true));
-        ConstellationDrawOrder.Add(NewConstellationsOrder.Duplicate(true));
-        ConstellationStars.Add(NewConstellationStarNames.Duplicate(true));
+        constellationPositions.Add(newConstellationStarPositions.Duplicate(true));
+        constellationDrawOrder.Add(newConstellationsOrder.Duplicate(true));
+        constellationStars.Add(newConstellationStarNames.Duplicate(true));
 
-        SafetyConstellationPositions.Add(NewConstellationStarPositions.Duplicate(true));
-        SafetyConstellationDrawOrder.Add(NewConstellationsOrder.Duplicate(true));
-        SafetyConstellationStars.Add(NewConstellationStarNames.Duplicate(true));
+        safetyConstellationPositions.Add(newConstellationStarPositions.Duplicate(true));
+        safetyConstellationDrawOrder.Add(newConstellationsOrder.Duplicate(true));
+        safetyConstellationStars.Add(newConstellationStarNames.Duplicate(true));
 
-        Constellations.Last<Constellation>().StarsInConstellation = AmountOfStars;
+        constellations.Last<Constellation>().StarsInConstellation = amountOfStars;
         CreateNewConstellations = false;
     }
 
@@ -483,132 +481,132 @@ public partial class ConstellationManager : Node3D
     {
         StoreOldValues();
 
-        var TempPositions = ConstellationPositions[CurrentConstellation];
-        TempPositions.Add(NewStarPosition);
-        var TempName = ConstellationStars[CurrentConstellation];
-        TempName.Add(StarName);
+        var tempPositions = constellationPositions[currentConstellation];
+        tempPositions.Add(newStarPosition);
+        var tempName = constellationStars[currentConstellation];
+        tempName.Add(starName);
 
         //StoreOldValues();
 
-        ConstellationPositions[CurrentConstellation] = TempPositions;
-        ConstellationDrawOrder[CurrentConstellation] = CurrentConstellationsOrder;
-        ConstellationStars[CurrentConstellation] = TempName;
+        constellationPositions[currentConstellation] = tempPositions;
+        constellationDrawOrder[currentConstellation] = currentConstellationsOrder;
+        constellationStars[currentConstellation] = tempName;
 
         FixExistingConstellations();
     }
 
     public void RevertToOriginalArrays()
     {
-        ConstellationPositions = SafetyConstellationPositions.Duplicate(true);
-        ConstellationDrawOrder = SafetyConstellationDrawOrder.Duplicate(true);
-        ConstellationStars = SafetyConstellationStars.Duplicate(true);
+        constellationPositions = safetyConstellationPositions.Duplicate(true);
+        constellationDrawOrder = safetyConstellationDrawOrder.Duplicate(true);
+        constellationStars = safetyConstellationStars.Duplicate(true);
     }
 
     //fixes existing constellations
     public void FixExistingConstellations()
     {
-        
-        
-        for (int i = 0; i < Constellations.Count; i++)
+
+
+        for (int i = 0; i < constellations.Count; i++)
         {
 
-            
-            Constellations[i].CorrectPositions = new Vector2[ConstellationPositions[i].Count];
+
+            constellations[i].CorrectPositions = new Vector2[constellationPositions[i].Count];
             //Constellations[i].CorrectStars = new string[ConstellationPositions[i].Count];
-            Constellations[i].OrderToDrawBetweenStars = new string[ConstellationPositions[i].Count];
-            Constellations[i].StarsInConstellation = ConstellationPositions[i].Count;
-            
-            for (int j = 0; j < Constellations[i].StarsInConstellation; j++)
+            constellations[i].OrderToDrawBetweenStars = new string[constellationPositions[i].Count];
+            constellations[i].StarsInConstellation = constellationPositions[i].Count;
+
+            for (int j = 0; j < constellations[i].StarsInConstellation; j++)
             {
-                Constellations[i].CorrectPositions[j] = ConstellationPositions[i][j];
+                constellations[i].CorrectPositions[j] = constellationPositions[i][j];
                 //Constellations[i].CorrectStars[j] = ConstellationStars[i][j];
-                Constellations[i].OrderToDrawBetweenStars[j] = ConstellationDrawOrder[i][j];
+                constellations[i].OrderToDrawBetweenStars[j] = constellationDrawOrder[i][j];
             }
-            
+
         }
     }
 
     public void RemoveConstellation()
     {
-        GetParent().RemoveChild(Constellations[Index]);
-        Constellations.RemoveAt(Index);
+        GetParent().RemoveChild(constellations[Index]);
+        constellations.RemoveAt(Index);
 
-        ConstellationDrawOrder.RemoveAt(Index);
-        ConstellationStars.RemoveAt(Index);
-        ConstellationPositions.RemoveAt(Index);
+        constellationDrawOrder.RemoveAt(Index);
+        constellationStars.RemoveAt(Index);
+        constellationPositions.RemoveAt(Index);
 
-        SafetyConstellationDrawOrder.RemoveAt(Index);
-        SafetyConstellationStars.RemoveAt(Index);
-        SafetyConstellationPositions.RemoveAt(Index);
+        safetyConstellationDrawOrder.RemoveAt(Index);
+        safetyConstellationStars.RemoveAt(Index);
+        safetyConstellationPositions.RemoveAt(Index);
 
 
     }
 
     public override void _Ready()
-	{
-		if (Engine.IsEditorHint())
-		{
+    {
+        if (Engine.IsEditorHint())
+        {
 
             GetConstellations();
         }
-		else
-		{
+        else
+        {
             //GameEvents.Instance.SendConstellations += GetConstellations;
             (GetChild(0) as Node3D).Visible = false;
-            
-            AmountOfEachStarType.Add(0);
-            AmountOfEachStarType.Add(0);
-            AmountOfEachStarType.Add(0);
-            AmountOfEachStarType.Add(0);
-            AmountOfEachStarType.Add(0);
-            AmountOfEachStarType.Add(0);
+
+            amountOfEachStarType.Add(0);
+            amountOfEachStarType.Add(0);
+            amountOfEachStarType.Add(0);
+            amountOfEachStarType.Add(0);
+            amountOfEachStarType.Add(0);
+            amountOfEachStarType.Add(0);
             CreateStars();
         }
 
-		
-		
-	}
+
+
+    }
 
     void CreateStars()
     {
         //gets how many stars are needed and of which type
-        foreach (var constellation in Constellations)
+        foreach (var constellation in constellations)
         {
             if (constellation == null) break;
-            AmountOfStars += constellation.StarsInConstellation;
+            amountOfStars += constellation.StarsInConstellation;
             foreach (var startype in constellation.CorrectStars)
             {
-                AmountOfEachStarType[((int)startype)] += 1;
+                amountOfEachStarType[((int)startype)] += 1;
             }
         }
 
-        PackedScene StarScene = GD.Load<PackedScene>(StarPath);
+        PackedScene starScene = GD.Load<PackedScene>(starPath);
         RandomNumberGenerator rand = new RandomNumberGenerator();
-        Node3D Star = StarScene.Instantiate() as Node3D;
-        foreach (var constellation in Constellations)
+        Node3D star = starScene.Instantiate() as Node3D;
+        foreach (var constellation in constellations)
         {
             for (int i = 0; i < constellation.StarsInConstellation; i++)
             {
-                Stars.Add(Star.Duplicate() as Node3D);
+                Stars.Add(star.Duplicate() as Node3D);
                 //Stars[Stars.Count - 1] = Stars.Last<Node3D>().Duplicate() as Node3D;
 
                 AddChild(Stars.Last<Node3D>());
 
 
 
-                Godot.Vector3 Pos = new Godot.Vector3(rand.RandfRange(RandomXFloor, RandomXCeiling), rand.RandfRange(RandomYFloor, RandomYCeiling), constellation.Camera.GlobalPosition.Z - constellation.StarDistanceFromCamera);
-                Stars.Last<Node3D>().GlobalPosition = Pos;
-                Stars.Last<Node3D>().Scale *= StarScale;
+                Godot.Vector3 pos = new Godot.Vector3(rand.RandfRange(randomXFloor, randomXCeiling), rand.RandfRange(randomYFloor, randomYCeiling), constellation.Camera.GlobalPosition.Z - constellation.StarDistanceFromCamera);
+                Stars.Last<Node3D>().GlobalPosition = pos;
+                Stars.Last<Node3D>().Scale *= starScale;
                 (Stars.Last<Node3D>() as StarPrototype).TypeOfStar = constellation.CorrectStars[i];
 
-                (Vector2, Godot.Color) StarInfo = GetStarShape(constellation.CorrectStars[i]);
+                (Vector2, Godot.Color) starInfo = GetStarShape(constellation.CorrectStars[i]);
 
 
 
 
-                (Stars.Last<Node3D>() as StarPrototype).Scale = new Vector3(StarInfo.Item1.X, StarInfo.Item1.Y, StarInfo.Item1.Y);
+                (Stars.Last<Node3D>() as StarPrototype).Scale = new Vector3(starInfo.Item1.X, starInfo.Item1.Y, starInfo.Item1.Y);
 
-                Color c = new Color(StarInfo.Item2.R, StarInfo.Item2.G, StarInfo.Item2.B, 1);
+                Color c = new Color(starInfo.Item2.R, starInfo.Item2.G, starInfo.Item2.B, 1);
                 StandardMaterial3D s = (((Stars.Last<Node3D>().GetChild(0) as MeshInstance3D).Mesh as SphereMesh).Material as StandardMaterial3D).DuplicateDeep() as StandardMaterial3D;
                 s.AlbedoColor = c;
                 (Stars.Last<Node3D>().GetChild(0) as MeshInstance3D).MaterialOverride = s;
@@ -616,54 +614,54 @@ public partial class ConstellationManager : Node3D
 
                 (Stars.Last<Node3D>() as StarPrototype).StarIndex = index;
                 index++;
-                (Stars.Last<Node3D>() as StarPrototype).BelongsToConstellation = ConstellationIndex;
+                (Stars.Last<Node3D>() as StarPrototype).BelongsToConstellation = constellationIndex;
             }
-            ConstellationIndex++;
+            constellationIndex++;
         }
 
 
     }
 
-    (Vector2, Godot.Color) GetStarShape(StarType TypeOfStar)
+    (Vector2, Godot.Color) GetStarShape(StarType typeOfStar)
     {
-        Vector2 StarSize = new Vector2();
-        Godot.Color StarColor = new Godot.Color();
+        Vector2 starSize = new Vector2();
+        Godot.Color starColor = new Godot.Color();
 
-        switch (TypeOfStar)
+        switch (typeOfStar)
         {
             case StarType.Blue_Giant:
-                StarSize = new Vector2(1.1f, 1.1f);
-                StarColor = new Godot.Color(0f, 0f, 1f, 1);
+                starSize = new Vector2(1.1f, 1.1f);
+                starColor = new Godot.Color(0f, 0f, 1f, 1);
                 break;
             case StarType.Blue_HyperGiant:
-                StarSize = new Vector2(1.6f, 1.6f);
-                StarColor = new Godot.Color(0f, 0f, 1f, 1);
+                starSize = new Vector2(1.6f, 1.6f);
+                starColor = new Godot.Color(0f, 0f, 1f, 1);
                 break;
             case StarType.Red_Dwarf:
-                StarColor = new Godot.Color(1f, 0f, 0f,1);
-                StarSize = new Vector2(0.5f, 0.5f);
+                starColor = new Godot.Color(1f, 0f, 0f, 1);
+                starSize = new Vector2(0.5f, 0.5f);
                 break;
             case StarType.Red_Supergiant:
-                StarSize = new Vector2(1.3f, 1.3f);
-                StarColor = new Godot.Color(1f, 0f, 0f, 1);
+                starSize = new Vector2(1.3f, 1.3f);
+                starColor = new Godot.Color(1f, 0f, 0f, 1);
                 break;
             case StarType.Thriple_Quasar:
-                StarSize = new Vector2(1.8f, 1.8f);
-                StarColor = Colors.Yellow;
+                starSize = new Vector2(1.8f, 1.8f);
+                starColor = Colors.Yellow;
                 break;
             case StarType.White_Dwarf:
-                StarSize = new Vector2(0.5f,0.5f);
-                StarColor = Colors.White;
+                starSize = new Vector2(0.5f, 0.5f);
+                starColor = Colors.White;
                 break;
         }
 
-        return (StarSize, StarColor);
+        return (starSize, starColor);
 
     }
 
     public void CheckCorrectPosition(int StarIndex)
     {
-        foreach (var constellation in Constellations)
+        foreach (var constellation in constellations)
         {
             constellation.CheckCorrectPositions((Stars[StarIndex] as StarPrototype).TypeOfStar, Stars[StarIndex].GlobalPosition, StarIndex);
         }
@@ -671,28 +669,28 @@ public partial class ConstellationManager : Node3D
 
 
     public override void _Process(double delta)
-	{
+    {
 
         if (Engine.IsEditorHint())
         {
 
-            
+
         }
         else
         {
-            
+
         }
 
     }
 
-	void GetConstellations()
-	{
-        Constellations.Clear();
-        var NodeArray = GetParent().FindChildren("*Constellation*");
-        foreach (var node in NodeArray)
+    void GetConstellations()
+    {
+        constellations.Clear();
+        var nodeArray = GetParent().FindChildren("*Constellation*");
+        foreach (var node in nodeArray)
         {
-            Constellations.Add(node as Constellation);
+            constellations.Add(node as Constellation);
         }
-       
+
     }
 }

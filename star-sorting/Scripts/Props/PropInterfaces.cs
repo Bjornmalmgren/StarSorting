@@ -1,10 +1,9 @@
 using Godot;
-using System;
 
 public interface IInteractable
 {
-    string promptMessage { get; }
-    bool canInteract { get; }
+    string PromptMessage { get; }
+    bool CanInteract { get; }
     void Interact();
     void ShowPrompt();
     void HidePrompt();

@@ -1,7 +1,5 @@
 using Godot;
 using Godot.Collections;
-using System;
-using System.Linq;
 
 public enum StarType
 {
@@ -22,16 +20,16 @@ public partial class Constellation : Node3D
     [Export]
     public Camera3D Camera;
     [Export]
-    MeshInstance3D StarMapGridMesh;
+    MeshInstance3D starMapGridMesh;
 
-    Grid StarMapGrid;
+    Grid starMapGrid;
     [ExportCategory("Variables and Lists")]
-    string StarPath = "res://Scenes/StarMapPrototype/Star.tscn";
+    string starPath = "res://Scenes/StarMapPrototype/Star.tscn";
 
     [Export]
     public int StarsInConstellation;
     [Export]
-    public Vector2[] CorrectPositions ;
+    public Vector2[] CorrectPositions;
     [Export]
     public string[] GridPositions;
     [Export]
@@ -41,51 +39,51 @@ public partial class Constellation : Node3D
 
     public int StarDistanceFromCamera = 10;
     [Export]
-    private Array<bool> StarInCorrectPosition = new Array<bool>();
-    private bool IsConstellationDone = false;
+    private Array<bool> starInCorrectPosition = new Array<bool>();
+    private bool isConstellationDone = false;
 
-    float StarPlacementLeniancy = 3.0f;
+    float starPlacementLeniancy = 3.0f;
 
-   
+
     [Export]
-    bool Debug = false;
+    bool debug = false;
     [Export]
-    private Array<Node3D> CorrectStarsInConstellation = new Array<Node3D>();
+    private Array<Node3D> correctStarsInConstellation = new Array<Node3D>();
 
     public override void _Ready()
-	{
+    {
         if (Engine.IsEditorHint())
         {
-            
+
             return;
         }
-        StarMapGrid = StarMapGridMesh as Grid;
-        Vector2 Placemnt = new Vector2(StarMapGrid.GlobalPosition.X - StarMapGrid.Scale.X * 0.5f, StarMapGrid.GlobalPosition.Y - StarMapGrid.Scale.Y * 0.5f);
-       
+        starMapGrid = starMapGridMesh as Grid;
+        Vector2 placemnt = new Vector2(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 0.5f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 0.5f);
+
 
         //CreateStars();
         GridPositions = new string[StarsInConstellation];
-        GridPositions = StarMapGrid.PostionsToGrid(CorrectPositions);
+        GridPositions = starMapGrid.PostionsToGrid(CorrectPositions);
 
         for (int i = 0; i < StarsInConstellation; i++)
         {
-            StarInCorrectPosition.Add(false);
-            CorrectStarsInConstellation.Add(null);
+            starInCorrectPosition.Add(false);
+            correctStarsInConstellation.Add(null);
         }
 
 
         //usefull for testing features associtaed with constellations
-        if(Debug)
+        if (debug)
             DebugConstellation();
 
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    // Called every frame. 'delta' is the elapsed time since the previous frame.
+    public override void _Process(double delta)
+    {
+    }
 
-   
+
     //used to test and debug
     void DebugConstellation()
     {
@@ -102,52 +100,52 @@ public partial class Constellation : Node3D
 
     public void CheckCorrectPositions(StarType Type, Vector3 Position, int StarIndex)
     {
-        if (IsConstellationDone) return;
+        if (isConstellationDone) return;
 
-        for(int i = 0; i < StarsInConstellation; i++)
+        for (int i = 0; i < StarsInConstellation; i++)
         {
-            if(Type == CorrectStars[i])
+            if (Type == CorrectStars[i])
             {
-                if (Position.DistanceTo(new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, Position.Z)) < StarPlacementLeniancy)
+                if (Position.DistanceTo(new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, Position.Z)) < starPlacementLeniancy)
                 {
-                    if(CorrectStarsInConstellation.Contains((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]))
+                    if (correctStarsInConstellation.Contains((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]))
                     {
-                        int IndexOfStar = CorrectStarsInConstellation.LastIndexOf((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]);
-                        if(IndexOfStar != -1)
+                        int indexOfStar = correctStarsInConstellation.LastIndexOf((GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex]);
+                        if (indexOfStar != -1)
                         {
-                            StarInCorrectPosition[IndexOfStar] = false;
-                            CorrectStarsInConstellation[IndexOfStar] = null;
+                            starInCorrectPosition[indexOfStar] = false;
+                            correctStarsInConstellation[indexOfStar] = null;
                         }
                     }
-                    StarInCorrectPosition[i] = true;
-                    CorrectStarsInConstellation[i] = (GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex];
+                    starInCorrectPosition[i] = true;
+                    correctStarsInConstellation[i] = (GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex];
                     GD.Print("In correct position");
-                   
+
                 }
                 else
                 {
                     //GD.Print("Incorrect position");
                     //StarInCorrectPosition[i] = false;
                     //CorrectStarsInConstellation[i] = null;
-               
+
                 }
             }
         }
-        if (!StarInCorrectPosition.Contains(false))
+        if (!starInCorrectPosition.Contains(false))
         {
-            for(int i = 0; i < CorrectStarsInConstellation.Count; i++)
+            for (int i = 0; i < correctStarsInConstellation.Count; i++)
             {
-                (CorrectStarsInConstellation[i].GetChild(0).GetChild(0).GetChild(0) as CollisionShape3D).Disabled = true;
-                CorrectStarsInConstellation[i].GlobalPosition = new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, CorrectStarsInConstellation[i].GlobalPosition.Z);
+                (correctStarsInConstellation[i].GetChild(0).GetChild(0).GetChild(0) as CollisionShape3D).Disabled = true;
+                correctStarsInConstellation[i].GlobalPosition = new Vector3(CorrectPositions[i].X, CorrectPositions[i].Y, correctStarsInConstellation[i].GlobalPosition.Z);
             }
-            
-            GameEvents.Instance.EmitConstellationDone(OrderToDrawBetweenStars, CorrectPositions, CorrectStarsInConstellation);
-            IsConstellationDone = true;
+
+            GameEvents.Instance.EmitConstellationDone(OrderToDrawBetweenStars, CorrectPositions, correctStarsInConstellation);
+            isConstellationDone = true;
         }
 
 
         //constellation done lock the stars positions
-        
+
         //for (int i = 0; i < StarsInConstellation; i++)
         //{
         //
@@ -174,8 +172,8 @@ public partial class Constellation : Node3D
         //
         //}
 
-        
-        
-        
+
+
+
     }
 }

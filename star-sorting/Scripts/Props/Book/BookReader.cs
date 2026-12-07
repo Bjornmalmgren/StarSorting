@@ -1,7 +1,5 @@
 using Godot;
-using System;
 using System.Collections.Generic;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public enum BookOpenMode
 {
@@ -11,9 +9,9 @@ public enum BookOpenMode
 
 public partial class BookReader : CanvasLayer
 {
-    [Export] 
-    private Control bookRootControl; 
-    [Export] 
+    [Export]
+    private Control bookRootControl;
+    [Export]
     private Vector2 workstationWindowSize = new Vector2(550, 380);
 
     [Export]
@@ -21,18 +19,18 @@ public partial class BookReader : CanvasLayer
 
     [Export]
     private SubViewport leftSubViewport;
-    [Export] 
+    [Export]
     private SubViewport rightSubViewport;
 
     [Export]
     private TextureRect leftPageRect;   // left TextureRect
-    [Export] 
+    [Export]
     private TextureRect rightPageRect;   // Right TextureRect
 
 
-    [Export] 
+    [Export]
     private Button prevButton;
-    [Export] 
+    [Export]
     private Button nextButton;
 
 
@@ -42,10 +40,10 @@ public partial class BookReader : CanvasLayer
 
     private Texture2D coverPageTexture;
     private List<Control> pages = new();
-    public int currentState = 0; // 0 = Closed cover, 1+ = Open spreads
+    public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     public void Initialize(BookData data)
     {
-        if (data == null) 
+        if (data == null)
         {
             return;
         }
@@ -57,7 +55,7 @@ public partial class BookReader : CanvasLayer
         {
             coverPageTexture = data.FrontCoverTexture;
         }
-       
+
         pages.Clear();
         if (data.PagesContentScene != null)
         {
@@ -82,8 +80,8 @@ public partial class BookReader : CanvasLayer
             contentRoot.QueueFree();
         }
 
-        
-        currentState = data.leftAtPage;
+
+        CurrentState = data.LeftAtPage;
         UpdateBookDisplay();
     }
     public override void _Ready()
@@ -112,22 +110,22 @@ public partial class BookReader : CanvasLayer
     }
     public void OnButtonPreviousPressed()
     {
-        if(currentState<=0)
+        if (CurrentState <= 0)
         {
             return;
         }
-        currentState--;
+        CurrentState--;
 
         UpdateBookDisplay();
     }
     public void OnButtonNextPressed()
     {
         int totalPages = Mathf.CeilToInt(pages.Count / 2f);
-        if (currentState >= totalPages)
+        if (CurrentState >= totalPages)
         {
             return;
         }
-        currentState++;
+        CurrentState++;
 
         UpdateBookDisplay();
     }
@@ -145,29 +143,29 @@ public partial class BookReader : CanvasLayer
         }
         if (isWorkstationWindow)
         {
-            
+
             bookRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
             bookRootControl.Size = workstationWindowSize;
 
-            
+
             Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
             float offset = (float)GD.RandRange(-45.0, 45.0);
             bookRootControl.Position = (viewportSize - workstationWindowSize) * 0.5f + new Vector2(offset, offset);
         }
         else
         {
-            
+
             bookRootControl.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-           
+
         }
     }
     private void OnBookGuiInput(InputEvent @event)
     {
         if (!isWorkstationWindow || bookRootControl == null)
-        {  
-            return; 
+        {
+            return;
         }
-            
+
 
         if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
         {
@@ -175,7 +173,7 @@ public partial class BookReader : CanvasLayer
             {
                 isDragging = true;
                 dragOffset = bookRootControl.GetGlobalMousePosition() - bookRootControl.GlobalPosition;
-                Layer = 20; 
+                Layer = 20;
             }
             else
             {
@@ -186,10 +184,10 @@ public partial class BookReader : CanvasLayer
         {
             Vector2 targetPos = bookRootControl.GetGlobalMousePosition() - dragOffset;
             Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
-       
+
             // Keep at least 80px of the book visible on any edge so it can never be lost off-screen
             float minVisibleMargin = 80f;
-       
+
             Vector2 minPos = new Vector2(
                 -bookRootControl.Size.X + minVisibleMargin,
                 -bookRootControl.Size.Y + minVisibleMargin
@@ -198,7 +196,7 @@ public partial class BookReader : CanvasLayer
                 viewportSize.X - minVisibleMargin,
                 viewportSize.Y - minVisibleMargin
             );
-       
+
             bookRootControl.GlobalPosition = targetPos.Clamp(minPos, maxPos);
         }
     }
@@ -206,9 +204,9 @@ public partial class BookReader : CanvasLayer
     //Brings the canvaslayer to the front
     private void BringToFront()
     {
-        
+
         Layer = 20;
-     
+
     }
 
 
@@ -218,8 +216,8 @@ public partial class BookReader : CanvasLayer
 
     private void UpdateBookDisplay()
     {
-        bool isClosed = (currentState == 0);
-        if(isClosed)
+        bool isClosed = (CurrentState == 0);
+        if (isClosed)
         {
             prevButton.Visible = false;
             leftPageRect.Visible = false;
@@ -234,7 +232,7 @@ public partial class BookReader : CanvasLayer
                 rightPageRect.Visible = false;
             }
         }
-        int leftIndex = (currentState - 1) * 2;
+        int leftIndex = (CurrentState - 1) * 2;
         int rightIndex = leftIndex + 1;
         for (int i = 0; i < pages.Count; i++)
         {
@@ -243,11 +241,11 @@ public partial class BookReader : CanvasLayer
         int totalSpreads = Mathf.CeilToInt(pages.Count / 2f);
         if (prevButton != null)
         {
-            prevButton.Visible = currentState > 0;
+            prevButton.Visible = CurrentState > 0;
         }
         if (nextButton != null)
         {
-            nextButton.Visible = currentState < totalSpreads;
+            nextButton.Visible = CurrentState < totalSpreads;
         }
     }
 

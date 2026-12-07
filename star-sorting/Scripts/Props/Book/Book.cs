@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 [Tool]
 [GlobalClass]
@@ -9,9 +7,9 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
     [ExportCategory("BookData")]
     [Export]
-    public BookData data;
+    public BookData Data;
     [ExportCategory("References")]
-    [Export] private CollisionShape3D physicsCollision; 
+    [Export] private CollisionShape3D physicsCollision;
     [Export] private CollisionShape3D areaCollision;
     [Export] private PackedScene bookReaderScene;
     [Export] private Node3D modelPivot;
@@ -22,15 +20,15 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
     [ExportCategory("Parameters")]
     [Export]
-    public Vector3 modelRotationDegrees { get; set; } = Vector3.Zero;
+    public Vector3 ModelRotationDegrees { get; set; } = Vector3.Zero;
     [Export]
-    public float modelScale { get; set; } = 1.0f;
+    public float ModelScale { get; set; } = 1.0f;
 
-    public bool canInteract { get; set; } = true;
+    public bool CanInteract { get; set; } = true;
     public bool CanPickUp { get; set; } = true;
 
 
-    public string promptMessage => data?.Title ?? "Book";
+    public string PromptMessage => Data?.Title ?? "Book";
     [ExportToolButton("Refresh Book Visuals")]
     public Callable RefreshVisualsButton => Callable.From(UpdateBookVisuals);
 
@@ -45,10 +43,10 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //Book specific implementation
     public override void _Ready()
     {
-        
-       
 
-        if (data != null)
+
+
+        if (Data != null)
         {
             UpdateBookVisuals();
         }
@@ -58,7 +56,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
         defaultCollisionLayer = CollisionLayer;
         defaultCollisionMask = CollisionMask;
-       
+
     }
     public override void _ExitTree()
     {
@@ -74,17 +72,17 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         {
             return;
         }
-        
-        if (data == null)
+
+        if (Data == null)
         {
             return;
         }
-        if (!string.IsNullOrEmpty(data.Title))
+        if (!string.IsNullOrEmpty(Data.Title))
         {
-            Name = data.Title;
+            Name = Data.Title;
         }
 
-        if (data.VisualModelScene != null || data.BookMesh != null)
+        if (Data.VisualModelScene != null || Data.BookMesh != null)
         {
             foreach (Node child in modelPivot.GetChildren())
             {
@@ -93,20 +91,20 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
 
         // 2. Spawn the new visual model
-        if (data.VisualModelScene != null)
+        if (Data.VisualModelScene != null)
         {
-            Node3D model = data.VisualModelScene.Instantiate<Node3D>();
+            Node3D model = Data.VisualModelScene.Instantiate<Node3D>();
             modelPivot.AddChild(model);
-            modelPivot.RotationDegrees =modelRotationDegrees;
-            model.Scale = new Vector3(modelScale,modelScale,modelScale);
+            modelPivot.RotationDegrees = ModelRotationDegrees;
+            model.Scale = new Vector3(ModelScale, ModelScale, ModelScale);
             FitCollisionToModel(model);
         }
-        else if (data.BookMesh != null)
+        else if (Data.BookMesh != null)
         {
-            MeshInstance3D meshInstance = new MeshInstance3D { Mesh = data.BookMesh };
+            MeshInstance3D meshInstance = new MeshInstance3D { Mesh = Data.BookMesh };
             modelPivot.AddChild(meshInstance);
-            modelPivot.RotationDegrees = modelRotationDegrees;
-            meshInstance.Scale = new Vector3(modelScale, modelScale, modelScale);
+            modelPivot.RotationDegrees = ModelRotationDegrees;
+            meshInstance.Scale = new Vector3(ModelScale, ModelScale, ModelScale);
             FitCollisionToModel(meshInstance);
 
 
@@ -117,19 +115,19 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //Dynamic collision resizing
     private void FitCollisionToModel(Node modelRoot)
     {
-        
+
         physicsCollision ??= GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
         areaCollision ??= GetNodeOrNull<CollisionShape3D>("Area3D/CollisionShape3D");
 
         Aabb combinedAabb = new Aabb();
         bool hasAabb = false;
 
-     
+
         CollectMeshAabbs(modelRoot, modelPivot.Transform, ref combinedAabb, ref hasAabb);
 
         if (!hasAabb) return;
 
-      
+
         BoxShape3D box = new BoxShape3D { Size = combinedAabb.Size };
         Vector3 centerOffset = combinedAabb.GetCenter();
 
@@ -184,7 +182,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
 
         Freeze = true;
-        CollisionLayer = 0; 
+        CollisionLayer = 0;
         CollisionMask = 0;
         interactableArea.CollisionLayer = 0;
         interactableArea.CollisionMask = 0;
@@ -198,7 +196,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     {
         Freeze = true;
 
-        
+
         CollisionLayer = defaultCollisionLayer;
         CollisionMask = defaultCollisionMask;
         interactableArea.CollisionLayer = 2;
@@ -230,14 +228,14 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
 
     }
-    
+
     public void ShowPrompt()
     {
-        if (!canInteract)
+        if (!CanInteract)
         {
             return;
         }
-        interactPrompt.Text = promptMessage;
+        interactPrompt.Text = PromptMessage;
         interactPrompt.Visible = true;
     }
 
@@ -249,7 +247,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //IReadable Implementation
     public void OpenReadingUI(BookOpenMode mode = BookOpenMode.FullScreen)
     {
-        if (activeBookUI != null || bookReaderScene==null|| data == null)
+        if (activeBookUI != null || bookReaderScene == null || Data == null)
         {
             return;
         }
@@ -257,26 +255,26 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         GetTree().Root.AddChild(activeBookUI);
         if (mode == BookOpenMode.WorkstationWindow)
         {
-           
+
             activeBookUI.SetWindowMode(true);
-          
+
         }
         else
         {
-            
+
             activeBookUI.SetWindowMode(false);
-           
+
         }
-        activeBookUI.Initialize(data);
+        activeBookUI.Initialize(Data);
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
     }
     public void CloseReadingUI()
     {
-        
+
         if (activeBookUI != null)
         {
             //saves the page the book was on
-            data.leftAtPage = activeBookUI.currentState;
+            Data.LeftAtPage = activeBookUI.CurrentState;
             activeBookUI.QueueFree();
             activeBookUI = null;
         }

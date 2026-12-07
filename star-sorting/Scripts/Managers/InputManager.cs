@@ -1,11 +1,10 @@
 using Godot;
-using System;
 
 public partial class InputManager : Node
 {
     public static InputManager Instance { get; private set; }
 
-    
+
     public bool PickupPressed = false;
     public bool MoveFasterPressed = false;
     public bool NextPressed = false;
@@ -35,14 +34,14 @@ public partial class InputManager : Node
 
     public override void _Process(double delta)
     {
-        
+
     }
 
     public override void _Input(InputEvent @event)
     {
         //space bar
         PickupPressed = Input.IsActionJustPressed("pickup");
-        
+
         //left shift
         MoveFasterPressed = Input.IsActionPressed("move_faster");
         //E
@@ -73,7 +72,7 @@ public partial class InputManager : Node
         //f
         InteractPressed = Input.IsActionJustPressed("interact");
         //escape
-        OpenMenuPressed  = Input.IsActionJustPressed("open_menu");
+        OpenMenuPressed = Input.IsActionJustPressed("open_menu");
 
         //WASD
         MoveForwardPressed = Input.IsActionPressed("move_forward");
@@ -82,5 +81,5 @@ public partial class InputManager : Node
         MoveRightPressed = Input.IsActionPressed("move_right");
     }
 
-    
+
 }

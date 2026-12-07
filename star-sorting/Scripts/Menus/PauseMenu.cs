@@ -1,9 +1,8 @@
 using Godot;
-using System;
 
 public partial class PauseMenu : CanvasLayer
 {
-   
+
     public void OnResumePressed()
     {
         Visible = false;
@@ -14,5 +13,5 @@ public partial class PauseMenu : CanvasLayer
     {
         GetTree().Quit();
     }
-    
+
 }

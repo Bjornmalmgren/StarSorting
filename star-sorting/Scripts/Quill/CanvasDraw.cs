@@ -10,7 +10,7 @@ public partial class Line : Resource
     public Vector3 Color;
     public Vector3 WorldSpaceDrawnIn;
     public float Width;
-   
+
 }
 
 public partial class Circle : Resource
@@ -25,113 +25,113 @@ public partial class Circle : Resource
 public partial class CanvasDraw : Node2D
 {
 
-	public bool InDrawMode = false;
+    public bool InDrawMode = false;
 
     [ExportCategory("Refrences")]
     [Export]
-    Camera3D Camera;
+    Camera3D camera;
     [Export]
     public Control Menu;
     [Export]
-    HSlider Slider;
+    HSlider slider;
     [Export]
-    OptionButton Brush;
+    OptionButton brush;
     [Export]
-    OptionButton Color;
+    OptionButton color;
     [Export]
-    StarMapPrototype1 StarMap;
+    StarMapPrototype1 starMap;
 
 
     [ExportCategory("Variables")]
-    Vector2 LastMousePos;
-    Vector2 CurrentMousePosition;
-    
-    [Export]
-    bool CanDraw = true;
-    Array<Line> Lines;
-    Array<Circle> Circles;
-    [Export]
-    Array<Line> LinesBetweenStars = new Array<Line>();
+    Vector2 lastMousePos;
+    Vector2 currentMousePosition;
 
-    Vector2 CircleIndicatorPosition;
-    float CircleIndicatorRadius;
-    
+    [Export]
+    bool canDraw = true;
+    Array<Line> lines;
+    Array<Circle> circles;
+    [Export]
+    Array<Line> linesBetweenStars = new Array<Line>();
 
-    int SelectedBrush = -1;
-    int SelectedColor = -1;
-    Vector3 BrushColor;
+    Vector2 circleIndicatorPosition;
+    float circleIndicatorRadius;
+
+
+    int selectedBrush = -1;
+    int selectedColor = -1;
+    Vector3 brushColor;
 
 
     public override void _Ready()
-	{
+    {
         GameEvents.Instance.ConstellationDone += AddContellationsToDraw;
-        Lines = new Array<Line>();
-        Circles = new Array<Circle>();
+        lines = new Array<Line>();
+        circles = new Array<Circle>();
         GameEvents.Instance.StarmapEnded += ExitQuill;
 
-        CircleIndicatorPosition = Vector2.Zero;
-        CircleIndicatorRadius = -1;
+        circleIndicatorPosition = Vector2.Zero;
+        circleIndicatorRadius = -1;
         Menu.Visible = false;
     }
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-        if (InputManager.Instance.ChangeToDrawingModePressed && StarMap.CurrentlyHeldStar == null && StarMap.OperateStarMap)
+    // Called every frame. 'delta' is the elapsed time since the previous frame.
+    public override void _Process(double delta)
+    {
+        if (InputManager.Instance.ChangeToDrawingModePressed && starMap.CurrentlyHeldStar == null && starMap.OperateStarMap)
         {
             InDrawMode = !InDrawMode;
             ShowDrawMenu(!Menu.Visible);
             InputManager.Instance.ChangeToDrawingModePressed = false;
         }
-        if(Brush.Selected != SelectedBrush)
+        if (brush.Selected != selectedBrush)
         {
-            SelectedBrush = Brush.Selected;
+            selectedBrush = brush.Selected;
         }
 
-        if (Color.Selected != SelectedColor)
+        if (color.Selected != selectedColor)
         {
-            SelectedColor = Color.Selected;
+            selectedColor = color.Selected;
             ColorPicker();
         }
 
-        LastMousePos = CurrentMousePosition;
-        CurrentMousePosition = GetGlobalMousePosition();
+        lastMousePos = currentMousePosition;
+        currentMousePosition = GetGlobalMousePosition();
         QueueRedraw();
-		
+
     }
 
     void ColorPicker()
     {
         //this is for color test, probably hone in on one color later and remove this
-        switch(SelectedColor)
+        switch (selectedColor)
         {
             case 0:
                 //emerald
-                BrushColor = new Vector3(69, 203, 133);
+                brushColor = new Vector3(69, 203, 133);
                 break;
             case 1:
                 //neon ice
-                BrushColor = new Vector3(87, 226, 229);
+                brushColor = new Vector3(87, 226, 229);
                 break;
             case 2:
                 //cerulean
-                BrushColor = new Vector3(0, 129, 167);
+                brushColor = new Vector3(0, 129, 167);
                 break;
             case 3:
                 //Harvest gold
-                BrushColor = new Vector3(218, 153, 47);
+                brushColor = new Vector3(218, 153, 47);
                 break;
             case 4:
                 //pink mist
-                BrushColor = new Vector3(221, 154, 194);
+                brushColor = new Vector3(221, 154, 194);
                 break;
         }
     }
 
     public void ClearDrawing()
     {
-        Lines.Clear();
-        Circles.Clear();
+        lines.Clear();
+        circles.Clear();
 
     }
 
@@ -139,18 +139,18 @@ public partial class CanvasDraw : Node2D
     {
 
         GD.Print(OrderToDrawBetweenStars.Count());
-        
+
 
         for (int i = 0; i < OrderToDrawBetweenStars.Length; i++)
         {
-      
+
             string[] parts = OrderToDrawBetweenStars[i].Split(',');
-            LinesBetweenStars.Add(new Line());
-            LinesBetweenStars.Last<Line>().StartPosition = Camera.UnprojectPosition(new Vector3(Stars[Convert.ToInt32(parts[0])].GlobalPosition.X, Stars[Convert.ToInt32(parts[0])].GlobalPosition.Y, Stars[Convert.ToInt32(parts[0])].GlobalPosition.Z));
-            LinesBetweenStars.Last<Line>().EndPosition = Camera.UnprojectPosition(new Vector3(Stars[Convert.ToInt32(parts[1])].GlobalPosition.X, Stars[Convert.ToInt32(parts[1])].GlobalPosition.Y, Stars[Convert.ToInt32(parts[1])].GlobalPosition.Z));
-            LinesBetweenStars.Last<Line>().Color = new Vector3(255, 255, 255);
-            LinesBetweenStars.Last<Line>().Width = 2;
-            LinesBetweenStars.Last<Line>().WorldSpaceDrawnIn = Camera.GlobalPosition;
+            linesBetweenStars.Add(new Line());
+            linesBetweenStars.Last<Line>().StartPosition = camera.UnprojectPosition(new Vector3(Stars[Convert.ToInt32(parts[0])].GlobalPosition.X, Stars[Convert.ToInt32(parts[0])].GlobalPosition.Y, Stars[Convert.ToInt32(parts[0])].GlobalPosition.Z));
+            linesBetweenStars.Last<Line>().EndPosition = camera.UnprojectPosition(new Vector3(Stars[Convert.ToInt32(parts[1])].GlobalPosition.X, Stars[Convert.ToInt32(parts[1])].GlobalPosition.Y, Stars[Convert.ToInt32(parts[1])].GlobalPosition.Z));
+            linesBetweenStars.Last<Line>().Color = new Vector3(255, 255, 255);
+            linesBetweenStars.Last<Line>().Width = 2;
+            linesBetweenStars.Last<Line>().WorldSpaceDrawnIn = camera.GlobalPosition;
         }
     }
 
@@ -158,90 +158,90 @@ public partial class CanvasDraw : Node2D
     public void ExitQuill()
     {
         InDrawMode = false;
-        
+
     }
 
     public override void _Draw()
     {
-        if (!StarMap.OperateStarMap)
+        if (!starMap.OperateStarMap)
         {
             return;
         }
 
         DrawSetTransformMatrix(GetGlobalTransform().AffineInverse());
-        
-		if(InDrawMode && CanDraw && InputManager.Instance.MouseLeftPressed)
-		{
-            if(SelectedBrush == 0)
+
+        if (InDrawMode && canDraw && InputManager.Instance.MouseLeftPressed)
+        {
+            if (selectedBrush == 0)
             {
                 //line
-                Lines.Add(new Line());
-                Lines.Last<Line>().StartPosition = LastMousePos;
-                Lines.Last<Line>().EndPosition = CurrentMousePosition;
-                Lines.Last<Line>().Color = BrushColor;
-                Vector3 WorldSpace = Camera.GlobalPosition;
-                Lines.Last<Line>().WorldSpaceDrawnIn = WorldSpace;
-                Lines.Last<Line>().Width = (float)Slider.Value;
+                lines.Add(new Line());
+                lines.Last<Line>().StartPosition = lastMousePos;
+                lines.Last<Line>().EndPosition = currentMousePosition;
+                lines.Last<Line>().Color = brushColor;
+                Vector3 worldSpace = camera.GlobalPosition;
+                lines.Last<Line>().WorldSpaceDrawnIn = worldSpace;
+                lines.Last<Line>().Width = (float)slider.Value;
             }
 
-            if (SelectedBrush == 1)
+            if (selectedBrush == 1)
             {
                 //circle
-                CircleIndicatorRadius = (float)Math.Sqrt(Math.Pow(CurrentMousePosition.X - CircleIndicatorPosition.X, 2) + Math.Pow(CurrentMousePosition.Y - CircleIndicatorPosition.Y, 2));
+                circleIndicatorRadius = (float)Math.Sqrt(Math.Pow(currentMousePosition.X - circleIndicatorPosition.X, 2) + Math.Pow(currentMousePosition.Y - circleIndicatorPosition.Y, 2));
             }
 
-            if (SelectedBrush == 2)
+            if (selectedBrush == 2)
             {
                 //find the nearest line or circle and delete it
                 //needs more research
-                Array<int> LinesToDelete = new Array<int>();
-                Array<int> CirclesToDelete = new Array<int>();
-                
-                Vector3 WorldSpace = Camera.GlobalPosition;
-                Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace);
-                CircleIndicatorPosition = CurrentMousePosition;
-                CircleIndicatorRadius = 20;
-                for (int i = 0; i < Lines.Count; i++) 
+                Array<int> linesToDelete = new Array<int>();
+                Array<int> circlesToDelete = new Array<int>();
+
+                Vector3 worldSpace = camera.GlobalPosition;
+                Vector2 unprojectedPositionChanger = camera.UnprojectPosition(worldSpace);
+                circleIndicatorPosition = currentMousePosition;
+                circleIndicatorRadius = 20;
+                for (int i = 0; i < lines.Count; i++)
                 {
                     //finding where we are erasing in refrence to the cameras position
-                    Vector2 LineUnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace) - Camera.UnprojectPosition(Lines[i].WorldSpaceDrawnIn);
+                    Vector2 lineUnprojectedPositionChanger = camera.UnprojectPosition(worldSpace) - camera.UnprojectPosition(lines[i].WorldSpaceDrawnIn);
                     //we need to manually change it wo half viewport size as it was off by that much
                     //this also gets how far away the eraser is from the line
-                    Vector2 V = (Lines[i].StartPosition - LineUnprojectedPositionChanger) - (CurrentMousePosition - UnprojectedPositionChanger + (GetViewport().GetVisibleRect().Size * 0.5f));
-                    
-                    if (Math.Abs(V.X) < 20 && Math.Abs(V.Y) < 20)
+                    Vector2 v = (lines[i].StartPosition - lineUnprojectedPositionChanger) - (currentMousePosition - unprojectedPositionChanger + (GetViewport().GetVisibleRect().Size * 0.5f));
+
+                    if (Math.Abs(v.X) < 20 && Math.Abs(v.Y) < 20)
                     {
-                        for (int j = i; j < Lines.Count - 1; j++)
+                        for (int j = i; j < lines.Count - 1; j++)
                         {
                             //move everything one forward and pop the end
-                            Lines[j].StartPosition = Lines[j + 1].StartPosition;
-                            Lines[j].EndPosition = Lines[j + 1].EndPosition;
-                            Lines[j].Color = Lines[j + 1].Color;
-                            Lines[j].WorldSpaceDrawnIn = Lines[j + 1].WorldSpaceDrawnIn;
-                            Lines[j].Width = Lines[j + 1].Width;
+                            lines[j].StartPosition = lines[j + 1].StartPosition;
+                            lines[j].EndPosition = lines[j + 1].EndPosition;
+                            lines[j].Color = lines[j + 1].Color;
+                            lines[j].WorldSpaceDrawnIn = lines[j + 1].WorldSpaceDrawnIn;
+                            lines[j].Width = lines[j + 1].Width;
                         }
-                        Lines.RemoveAt(Lines.Count - 1);
+                        lines.RemoveAt(lines.Count - 1);
                     }
                 }
 
                 //same as line
-                for (int i = 0; i < Circles.Count; i++)
+                for (int i = 0; i < circles.Count; i++)
                 {
-                    Vector2 LineUnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace) - Camera.UnprojectPosition(Circles[i].WorldSpaceDrawnIn);
-                    Vector2 V = (Circles[i].Center - LineUnprojectedPositionChanger) - (CurrentMousePosition - UnprojectedPositionChanger + (GetViewport().GetVisibleRect().Size * 0.5f));
+                    Vector2 lineUnprojectedPositionChanger = camera.UnprojectPosition(worldSpace) - camera.UnprojectPosition(circles[i].WorldSpaceDrawnIn);
+                    Vector2 v = (circles[i].Center - lineUnprojectedPositionChanger) - (currentMousePosition - unprojectedPositionChanger + (GetViewport().GetVisibleRect().Size * 0.5f));
                     //except we add the circles radius
-                    if (Math.Abs(V.X) < 20 + Circles[i].Radius && Math.Abs(V.Y) < 20 + Circles[i].Radius)
+                    if (Math.Abs(v.X) < 20 + circles[i].Radius && Math.Abs(v.Y) < 20 + circles[i].Radius)
                     {
-                        for (int j = i; j < Circles.Count - 1; j++)
+                        for (int j = i; j < circles.Count - 1; j++)
                         {
                             //
-                            Circles[j].Center = Circles[j + 1].Center;
-                            Circles[j].Radius = Circles[j + 1].Radius;
-                            Circles[j].Color = Circles[j + 1].Color;
-                            Circles[j].WorldSpaceDrawnIn = Circles[j + 1].WorldSpaceDrawnIn;
-                            Circles[j].Width = Circles[j + 1].Width;
+                            circles[j].Center = circles[j + 1].Center;
+                            circles[j].Radius = circles[j + 1].Radius;
+                            circles[j].Color = circles[j + 1].Color;
+                            circles[j].WorldSpaceDrawnIn = circles[j + 1].WorldSpaceDrawnIn;
+                            circles[j].Width = circles[j + 1].Width;
                         }
-                        Circles.RemoveAt(Circles.Count - 1);
+                        circles.RemoveAt(circles.Count - 1);
                     }
                 }
 
@@ -250,41 +250,41 @@ public partial class CanvasDraw : Node2D
         }
 
         //permanent circle
-        if (InDrawMode && InputManager.Instance.MouseLeftJustPressed && CanDraw)
+        if (InDrawMode && InputManager.Instance.MouseLeftJustPressed && canDraw)
         {
-            if (SelectedBrush == 1)
+            if (selectedBrush == 1)
             {
                 //circle
-                Circles.Add(new Circle());
-                Circles.Last<Circle>().Center = CurrentMousePosition;
-                CircleIndicatorPosition = CurrentMousePosition;
+                circles.Add(new Circle());
+                circles.Last<Circle>().Center = currentMousePosition;
+                circleIndicatorPosition = currentMousePosition;
             }
         }
-        if (InDrawMode && InputManager.Instance.MouseLeftReleased && CanDraw)
+        if (InDrawMode && InputManager.Instance.MouseLeftReleased && canDraw)
         {
-            if (SelectedBrush == 1 && CircleIndicatorPosition != Vector2.Zero)
+            if (selectedBrush == 1 && circleIndicatorPosition != Vector2.Zero)
             {
                 //circle
 
-                if (Circles.Count != 0)
+                if (circles.Count != 0)
                 {
 
-                    float distance = (float)Math.Sqrt(Math.Pow(CurrentMousePosition.X - Circles.Last<Circle>().Center.X, 2) + Math.Pow(CurrentMousePosition.Y - Circles.Last<Circle>().Center.Y, 2));
+                    float distance = (float)Math.Sqrt(Math.Pow(currentMousePosition.X - circles.Last<Circle>().Center.X, 2) + Math.Pow(currentMousePosition.Y - circles.Last<Circle>().Center.Y, 2));
 
-                    Circles.Last<Circle>().Radius = distance;
-                    Circles.Last<Circle>().Color = BrushColor;
-                    CircleIndicatorPosition = Vector2.Zero;
-                    CircleIndicatorRadius = -1;
-                    Vector3 WorldSpace = Camera.GlobalPosition;
-                    Circles.Last<Circle>().WorldSpaceDrawnIn = WorldSpace;
-                    Circles.Last<Circle>().Width = (float)Slider.Value;
+                    circles.Last<Circle>().Radius = distance;
+                    circles.Last<Circle>().Color = brushColor;
+                    circleIndicatorPosition = Vector2.Zero;
+                    circleIndicatorRadius = -1;
+                    Vector3 worldSpace = camera.GlobalPosition;
+                    circles.Last<Circle>().WorldSpaceDrawnIn = worldSpace;
+                    circles.Last<Circle>().Width = (float)slider.Value;
                 }
-                
+
             }
-            if(SelectedBrush == 2)
+            if (selectedBrush == 2)
             {
-                CircleIndicatorPosition = Vector2.Zero;
-                CircleIndicatorRadius = -1;
+                circleIndicatorPosition = Vector2.Zero;
+                circleIndicatorRadius = -1;
             }
         }
 
@@ -294,45 +294,45 @@ public partial class CanvasDraw : Node2D
         //ZoomAmount.Y -= 1;
         //if (ZoomAmount.X == 0) ZoomAmount.X = 1;
 
-        for (int i = 0; i < Lines.Count; i++)
-		{
-            
-            Vector3 WorldSpace = Camera.GlobalPosition;
-            Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace) - Camera.UnprojectPosition(Lines[i].WorldSpaceDrawnIn);
-            DrawDashedLine(Lines[i].StartPosition - UnprojectedPositionChanger, Lines[i].EndPosition - UnprojectedPositionChanger, new Color(Lines[i].Color.X / 255.0f, Lines[i].Color.Y / 255.0f, Lines[i].Color.Z / 255.0f, 1), Lines[i].Width, 2, true, true);
+        for (int i = 0; i < lines.Count; i++)
+        {
+
+            Vector3 worldSpace = camera.GlobalPosition;
+            Vector2 unprojectedPositionChanger = camera.UnprojectPosition(worldSpace) - camera.UnprojectPosition(lines[i].WorldSpaceDrawnIn);
+            DrawDashedLine(lines[i].StartPosition - unprojectedPositionChanger, lines[i].EndPosition - unprojectedPositionChanger, new Color(lines[i].Color.X / 255.0f, lines[i].Color.Y / 255.0f, lines[i].Color.Z / 255.0f, 1), lines[i].Width, 2, true, true);
 
         }
-       
-        for (int i = 0; i < Circles.Count; i++)
+
+        for (int i = 0; i < circles.Count; i++)
         {
-            if(Circles.Last<Circle>().Radius == 0 && i == Circles.Count - 1)
+            if (circles.Last<Circle>().Radius == 0 && i == circles.Count - 1)
             {
                 break;
             }
-            
-            Vector3 WorldSpace = Camera.GlobalPosition;
-            Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace) - Camera.UnprojectPosition(Circles[i].WorldSpaceDrawnIn);
-            DrawCircle(Circles[i].Center - UnprojectedPositionChanger, Circles[i].Radius, new Color(Circles[i].Color.X / 255.0f, Circles[i].Color.Y / 255.0f, Circles[i].Color.Z / 255.0f, 1), false, Circles[i].Width, true);
-            
+
+            Vector3 worldSpace = camera.GlobalPosition;
+            Vector2 unprojectedPositionChanger = camera.UnprojectPosition(worldSpace) - camera.UnprojectPosition(circles[i].WorldSpaceDrawnIn);
+            DrawCircle(circles[i].Center - unprojectedPositionChanger, circles[i].Radius, new Color(circles[i].Color.X / 255.0f, circles[i].Color.Y / 255.0f, circles[i].Color.Z / 255.0f, 1), false, circles[i].Width, true);
+
         }
 
-        for (int i = 0; i < LinesBetweenStars.Count; i++)
+        for (int i = 0; i < linesBetweenStars.Count; i++)
         {
 
-           
-            Vector3 WorldSpace = Camera.GlobalPosition;
-            Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(WorldSpace) - Camera.UnprojectPosition(LinesBetweenStars[i].WorldSpaceDrawnIn);
-            DrawDashedLine(LinesBetweenStars[i].StartPosition - UnprojectedPositionChanger, LinesBetweenStars[i].EndPosition - UnprojectedPositionChanger, new Color(LinesBetweenStars[i].Color.X / 255.0f, LinesBetweenStars[i].Color.Y / 255.0f, LinesBetweenStars[i].Color.Z / 255.0f, 1), LinesBetweenStars[i].Width, 2, true, true);
+
+            Vector3 worldSpace = camera.GlobalPosition;
+            Vector2 unprojectedPositionChanger = camera.UnprojectPosition(worldSpace) - camera.UnprojectPosition(linesBetweenStars[i].WorldSpaceDrawnIn);
+            DrawDashedLine(linesBetweenStars[i].StartPosition - unprojectedPositionChanger, linesBetweenStars[i].EndPosition - unprojectedPositionChanger, new Color(linesBetweenStars[i].Color.X / 255.0f, linesBetweenStars[i].Color.Y / 255.0f, linesBetweenStars[i].Color.Z / 255.0f, 1), linesBetweenStars[i].Width, 2, true, true);
 
         }
 
 
-        if (CircleIndicatorPosition != Vector2.Zero && CircleIndicatorRadius != -1)
+        if (circleIndicatorPosition != Vector2.Zero && circleIndicatorRadius != -1)
         {
-            DrawCircle(CircleIndicatorPosition, CircleIndicatorRadius, new Color(BrushColor.X / 255.0f, BrushColor.Y / 255.0f, BrushColor.Z / 255.0f, 0.5f), false, 1, true);
-            
+            DrawCircle(circleIndicatorPosition, circleIndicatorRadius, new Color(brushColor.X / 255.0f, brushColor.Y / 255.0f, brushColor.Z / 255.0f, 0.5f), false, 1, true);
+
         }
-       
+
     }
 
     public void ShowDrawMenu(bool show)
@@ -342,10 +342,10 @@ public partial class CanvasDraw : Node2D
 
     public void HoveringGUI()
     {
-        CanDraw = false;
+        canDraw = false;
     }
     public void NotHoveringGUI()
     {
-        CanDraw = true;
+        canDraw = true;
     }
 }

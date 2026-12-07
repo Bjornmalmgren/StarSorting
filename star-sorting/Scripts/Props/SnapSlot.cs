@@ -19,10 +19,10 @@ public partial class SnapSlot : Area3D
     public void ClearSlot()
     {
         if (placedItem == null)
-        {  
-            return; 
+        {
+            return;
         }
-          
+
 
         var removedItem = placedItem;
         placedItem = null;

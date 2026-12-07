@@ -8,11 +8,11 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_67vl3"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("playerCamera", "playerInteractor", "carryObjectMarker", "Crosshair")]
+[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("PlayerCamera", "PlayerInteractor", "CarryObjectMarker", "Crosshair")]
 script = ExtResource("1_o3ui7")
-playerCamera = NodePath("Pivot/Camera3D")
-playerInteractor = NodePath("Pivot/Camera3D/InteractionRay")
-carryObjectMarker = NodePath("Pivot/CarryObjectMarker")
+PlayerCamera = NodePath("Pivot/Camera3D")
+PlayerInteractor = NodePath("Pivot/Camera3D/InteractionRay")
+CarryObjectMarker = NodePath("Pivot/CarryObjectMarker")
 Crosshair = NodePath("Pivot/Camera3D/CanvasLayer")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1974041574]

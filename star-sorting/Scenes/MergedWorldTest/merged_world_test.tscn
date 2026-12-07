@@ -35,13 +35,13 @@ PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.7476034)
-data = ExtResource("4_0atyl")
-modelRotationDegrees = Vector3(-90, 90, 0)
-modelScale = 100.0
+Data = ExtResource("4_0atyl")
+ModelRotationDegrees = Vector3(-90, 90, 0)
+ModelScale = 100.0
 
-[node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("BookTable") instance=ExtResource("5_67l1d")]
+[node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("bookTable") instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
-BookTable = NodePath("../observatory test scene_v2/table2")
+bookTable = NodePath("../observatory test scene_v2/table2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078991047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 14, -10)

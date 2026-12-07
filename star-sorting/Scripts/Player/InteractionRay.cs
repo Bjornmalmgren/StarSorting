@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using System.Diagnostics;
 
 public partial class InteractionRay : RayCast3D
 {
@@ -10,9 +8,9 @@ public partial class InteractionRay : RayCast3D
     private SnapSlot currentSnapSlot;
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
-	{
-	}
-  
+    {
+    }
+
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
@@ -28,9 +26,9 @@ public partial class InteractionRay : RayCast3D
         if (IsColliding())
         {
             var collider = GetCollider() as Node;
-            var target = (collider is IInteractable || collider is IPickable || collider is SnapSlot)? collider: collider?.GetParent();
+            var target = (collider is IInteractable || collider is IPickable || collider is SnapSlot) ? collider : collider?.GetParent();
 
-            if (target is IInteractable interactable && interactable.canInteract)
+            if (target is IInteractable interactable && interactable.CanInteract)
             {
                 hitInteractable = interactable;
             }
@@ -58,7 +56,7 @@ public partial class InteractionRay : RayCast3D
 
     public void Interact()
     {
-        if (currentInteractable != null && currentInteractable.canInteract)
+        if (currentInteractable != null && currentInteractable.CanInteract)
         {
             currentInteractable.Interact();
         }
