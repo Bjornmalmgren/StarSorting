@@ -241,9 +241,11 @@ fov = 122.4
 size = 100.0
 
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
+layer = 3
 visible = false
 
 [node name="PlayerInfoMenu" type="CanvasLayer" parent="." unique_id=1405584275]
+layer = 3
 
 [node name="Panel" type="Panel" parent="PlayerInfoMenu" unique_id=1522452467]
 anchors_preset = 15

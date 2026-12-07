@@ -2,16 +2,18 @@
 
 [ext_resource type="Script" uid="uid://df27l77t1dr28" path="res://Scripts/Player/Player.cs" id="1_o3ui7"]
 [ext_resource type="Script" uid="uid://coa0aadpexjqs" path="res://Scripts/Player/InteractionRay.cs" id="2_b7mnp"]
+[ext_resource type="Texture2D" uid="uid://dchtecn7jyomn" path="res://Assets/Crosshair.png" id="3_kbykq"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_67vl3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_67vl3"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("playerCamera", "playerInteractor", "carryObjectMarker")]
+[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("playerCamera", "playerInteractor", "carryObjectMarker", "Crosshair")]
 script = ExtResource("1_o3ui7")
 playerCamera = NodePath("Pivot/Camera3D")
 playerInteractor = NodePath("Pivot/Camera3D/InteractionRay")
 carryObjectMarker = NodePath("Pivot/CarryObjectMarker")
+Crosshair = NodePath("Pivot/Camera3D/CanvasLayer")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1974041574]
 
@@ -22,6 +24,32 @@ mesh = SubResource("CapsuleMesh_67vl3")
 [node name="Camera3D" type="Camera3D" parent="Pivot" unique_id=764962124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -0.14287594)
 current = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Pivot/Camera3D" unique_id=718782476]
+
+[node name="Control" type="Control" parent="Pivot/Camera3D/CanvasLayer" unique_id=2091468208]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Pivot/Camera3D/CanvasLayer/Control" unique_id=935690390]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 96.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_kbykq")
 
 [node name="InteractionRay" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1559127591]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)

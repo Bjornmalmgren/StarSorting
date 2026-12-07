@@ -18,6 +18,9 @@ public partial class Player : CharacterBody3D
     [Export]
     public CanvasLayer PauseMenu;
 
+    [Export]
+    public CanvasLayer Crosshair;
+
     [ExportCategory("Variables")]
     [Export]
     public float Speed { get; set; } = 5.0f;
@@ -32,6 +35,7 @@ public partial class Player : CharacterBody3D
 	public bool isReading = false;
     public bool isOperatingStarmap = false;
     public bool tabMenuOpen = true;
+
 
 
     public override void _Ready()
@@ -208,6 +212,7 @@ public partial class Player : CharacterBody3D
     public void StartOperatingStarmap()
     {
         isOperatingStarmap = true;
+        Crosshair.Visible= false; 
         //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
         //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
         GD.Print("Tried operating starmap");
@@ -215,6 +220,7 @@ public partial class Player : CharacterBody3D
     public void StopOperatingStarmap()
     {
         GameEvents.Instance.EmitStarmapEnded();
+        Crosshair.Visible = true;
         isOperatingStarmap = false;
         GD.Print("Tried leaving starmap");
 
@@ -225,7 +231,7 @@ public partial class Player : CharacterBody3D
     //Reading code
     public void StartReading()
     {
-       
+        Crosshair.Visible = false;
         isReading = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -233,6 +239,7 @@ public partial class Player : CharacterBody3D
     public void StopReading()
     {
         GameEvents.Instance.EmitReadingEnded();
+        Crosshair.Visible = true;
         isReading = false;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;

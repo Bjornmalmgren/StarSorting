@@ -6,6 +6,14 @@ using System.Linq;
 using static Godot.BaseButton;
 //using System.Numerics;
 
+public partial class GridLabel : Resource
+{
+    public Label Label;
+    public Vector3 WorldPosition;
+
+    public string Orientation = "";
+}
+
 
 public partial class StarMapPrototype1 : Node3D
 {
@@ -24,6 +32,8 @@ public partial class StarMapPrototype1 : Node3D
     Node2D DrawSystem;
     [Export]
     public ConstellationManager ConstellationManager;
+    [Export]
+    public CanvasLayer GridOverlay;
     [ExportCategory("Variables")]
    
     int CurrentHoveringStar = -1;
@@ -41,6 +51,8 @@ public partial class StarMapPrototype1 : Node3D
 
     int CurrentHoverinStarIndex = 0;
     int CurrentHoveringConstellationIndex = 0;
+
+    Array<GridLabel> GridLabels = new Array<GridLabel>();
 
     Array<Constellation> Constellations = new Array<Constellation>();
    
@@ -93,9 +105,44 @@ public partial class StarMapPrototype1 : Node3D
             (Camera.GetChild(0) as MeshInstance3D).Visible = false;
             (Camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
+        CreateOverlay();
     }
 
     
+    public void CreateOverlay()
+    {
+        //spawn labels at the correct intreval in x and y direction
+        //use controll labels that are anchored to a specific point in 3d space and then move them
+        Vector3 StartingPosition = new Vector3(StarMapGrid.GlobalPosition.X - StarMapGrid.Scale.X * 0.5f, StarMapGrid.GlobalPosition.Y - StarMapGrid.Scale.Y * 0.5f,0);
+        //start with x
+        for (int i = 0; i < StarMapGrid.scale.X; i++) 
+        {
+            GridLabel Label = new GridLabel();
+            Label.Label = new Label();
+            Label.Label.Text = ((char)(65 + i)).ToString();
+            //Label.Label
+            //ANCHOR
+            Label.WorldPosition = StartingPosition+ i * new Vector3(StarMapGrid.GridSize, 0,0);
+            Label.Label.Size = new Vector2(10, 10);
+            Label.Orientation = "X";
+            GridOverlay.AddChild(Label.Label);
+            GridLabels.Add(Label);
+        }
+        for (int i = 0; i < StarMapGrid.scale.Y; i++)
+        {
+            GridLabel Label = new GridLabel();
+            Label.Label = new Label();
+            Label.Label.Text = i.ToString();
+            //Label.Label
+            //ANCHOR
+            Label.WorldPosition = StartingPosition + i * new Vector3(0, StarMapGrid.GridSize, 0);
+            Label.Label.Size = new Vector2(10, 10);
+            Label.Orientation = "Y";
+            GridOverlay.AddChild(Label.Label);
+            GridLabels.Add(Label);
+        }
+    }
+
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
@@ -148,6 +195,30 @@ public partial class StarMapPrototype1 : Node3D
             //setting held stars ro correct position
             float ZoomDiff = Camera.Size / MinZoom;
             if (ZoomDiff == 0) ZoomDiff = 1;
+
+            //move grid lables
+            if (OperateStarMap)
+            {
+                foreach (var GL in GridLabels)
+                {
+                    if(GL.Orientation == "X")
+                    {
+
+                        Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(Camera.GlobalPosition) - Camera.UnprojectPosition(GL.WorldPosition);
+                        UnprojectedPositionChanger.Y = 0;
+                        GL.Label.Position = new Vector2(150 / ZoomDiff, GetViewport().GetVisibleRect().Size.Y * 0.45f) - UnprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
+                    }
+                    if (GL.Orientation == "Y")
+                    {
+                        Vector2 UnprojectedPositionChanger = Camera.UnprojectPosition(Camera.GlobalPosition) - Camera.UnprojectPosition(GL.WorldPosition);
+                        UnprojectedPositionChanger.X = 0;
+                        GL.Label.Position = new Vector2( -GetViewport().GetVisibleRect().Size.X * 0.45f, -150 / ZoomDiff) - UnprojectedPositionChanger + GetViewport().GetVisibleRect().Size * 0.5f;
+                    }
+
+
+                }
+            }
+
             if (CurrentlyHeldStar != null)
             {
                
@@ -172,6 +243,7 @@ public partial class StarMapPrototype1 : Node3D
                 }
             }
 
+            
 
             //drag the camera with the mouse and pick up stars
             if (InputManager.Instance.MouseRightJustPressed && !CurrentlyHoveringStar)
@@ -275,6 +347,7 @@ public partial class StarMapPrototype1 : Node3D
         (DrawSystem as CanvasDraw).Menu.Visible = false;
         StarHolder.Visible = false;
         CurrentlyDrawing = false;
+        GridOverlay.Visible = false;
         OperateStarMap = false;
         Camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -284,6 +357,7 @@ public partial class StarMapPrototype1 : Node3D
     public void StarMapEnter()
     {
         Input.MouseMode = Input.MouseModeEnum.Confined;
+        GridOverlay.Visible = true;
         OperateStarMap = true;
         Camera.Current = true;
         StarHolder.Visible = true;
