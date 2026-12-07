@@ -33,7 +33,6 @@ public partial class ConstellationManager : Node3D
     [Export]
     Node3D PositionChoser;
 
-
     public Callable GetPositionAndDrawArray
     {
         get => Callable.From(ChangeExistingConstellations);
@@ -573,11 +572,11 @@ public partial class ConstellationManager : Node3D
     void CreateStars()
     {
         //gets how many stars are needed and of which type
-        foreach(var constellation in Constellations)
+        foreach (var constellation in Constellations)
         {
-            if (constellation == null) break;   
+            if (constellation == null) break;
             AmountOfStars += constellation.StarsInConstellation;
-            foreach(var startype in constellation.CorrectStars)
+            foreach (var startype in constellation.CorrectStars)
             {
                 AmountOfEachStarType[((int)startype)] += 1;
             }
@@ -585,23 +584,80 @@ public partial class ConstellationManager : Node3D
 
         PackedScene StarScene = GD.Load<PackedScene>(StarPath);
         RandomNumberGenerator rand = new RandomNumberGenerator();
+        Node3D Star = StarScene.Instantiate() as Node3D;
         foreach (var constellation in Constellations)
         {
-            for(int i = 0; i < constellation.StarsInConstellation; i++)
+            for (int i = 0; i < constellation.StarsInConstellation; i++)
             {
-                Stars.Add(StarScene.Instantiate() as Node3D);
+                Stars.Add(Star.Duplicate() as Node3D);
+                //Stars[Stars.Count - 1] = Stars.Last<Node3D>().Duplicate() as Node3D;
+
                 AddChild(Stars.Last<Node3D>());
+
+
 
                 Godot.Vector3 Pos = new Godot.Vector3(rand.RandfRange(RandomXFloor, RandomXCeiling), rand.RandfRange(RandomYFloor, RandomYCeiling), constellation.Camera.GlobalPosition.Z - constellation.StarDistanceFromCamera);
                 Stars.Last<Node3D>().GlobalPosition = Pos;
                 Stars.Last<Node3D>().Scale *= StarScale;
                 (Stars.Last<Node3D>() as StarPrototype).TypeOfStar = constellation.CorrectStars[i];
+
+                (Vector2, Godot.Color) StarInfo = GetStarShape(constellation.CorrectStars[i]);
+
+
+
+
+                (Stars.Last<Node3D>() as StarPrototype).Scale = new Vector3(StarInfo.Item1.X, StarInfo.Item1.Y, StarInfo.Item1.Y);
+
+                Color c = new Color(StarInfo.Item2.R, StarInfo.Item2.G, StarInfo.Item2.B, 1);
+                StandardMaterial3D s = (((Stars.Last<Node3D>().GetChild(0) as MeshInstance3D).Mesh as SphereMesh).Material as StandardMaterial3D).DuplicateDeep() as StandardMaterial3D;
+                s.AlbedoColor = c;
+                (Stars.Last<Node3D>().GetChild(0) as MeshInstance3D).MaterialOverride = s;
+
+
                 (Stars.Last<Node3D>() as StarPrototype).StarIndex = index;
                 index++;
                 (Stars.Last<Node3D>() as StarPrototype).BelongsToConstellation = ConstellationIndex;
             }
             ConstellationIndex++;
         }
+
+
+    }
+
+    (Vector2, Godot.Color) GetStarShape(StarType TypeOfStar)
+    {
+        Vector2 StarSize = new Vector2();
+        Godot.Color StarColor = new Godot.Color();
+
+        switch (TypeOfStar)
+        {
+            case StarType.Blue_Giant:
+                StarSize = new Vector2(1.1f, 1.1f);
+                StarColor = new Godot.Color(0f, 0f, 1f, 1);
+                break;
+            case StarType.Blue_HyperGiant:
+                StarSize = new Vector2(1.6f, 1.6f);
+                StarColor = new Godot.Color(0f, 0f, 1f, 1);
+                break;
+            case StarType.Red_Dwarf:
+                StarColor = new Godot.Color(1f, 0f, 0f,1);
+                StarSize = new Vector2(0.5f, 0.5f);
+                break;
+            case StarType.Red_Supergiant:
+                StarSize = new Vector2(1.3f, 1.3f);
+                StarColor = new Godot.Color(1f, 0f, 0f, 1);
+                break;
+            case StarType.Thriple_Quasar:
+                StarSize = new Vector2(1.8f, 1.8f);
+                StarColor = Colors.Yellow;
+                break;
+            case StarType.White_Dwarf:
+                StarSize = new Vector2(0.5f,0.5f);
+                StarColor = Colors.White;
+                break;
+        }
+
+        return (StarSize, StarColor);
 
     }
 
