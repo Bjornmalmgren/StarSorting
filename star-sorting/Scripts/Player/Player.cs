@@ -35,7 +35,7 @@ public partial class Player : CharacterBody3D
     public bool IsOperatingStarmap = false;
     public bool TabMenuOpen = true;
 
-   
+
     public override void _Ready()
     {
         Input.MouseMode = Input.MouseModeEnum.Captured;
