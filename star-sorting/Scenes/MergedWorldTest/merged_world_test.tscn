@@ -21,6 +21,12 @@ background_mode = 2
 sky = SubResource("Sky_efgwt")
 tonemap_mode = 3
 
+[sub_resource type="BoxMesh" id="BoxMesh_67vl3"]
+size = Vector3(1, 4.2890778, 3.9429398)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mcxj7"]
+points = PackedVector3Array(0.5, 2.1445389, 1.9714699, -0.5, 2.1445389, 1.9714699, 0.5, -2.1445389, 1.9714699, 0.5, 2.1445389, -1.9714699, -0.5, 2.1445389, -1.9714699, -0.5, -2.1445389, 1.9714699, 0.5, -2.1445389, -1.9714699, -0.5, -2.1445389, -1.9714699)
+
 [node name="MergedWorldTest" type="Node3D" unique_id=2018115536]
 
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
@@ -205,3 +211,14 @@ to move around
 
 Q: Switch to drawing mode
 Left Mouse Button: Hold it to draw"
+
+[node name="WallBlocker" type="Node3D" parent="." unique_id=685622523]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallBlocker" unique_id=1936252563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.506475, 2.0373402, 0.64029884)
+mesh = SubResource("BoxMesh_67vl3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WallBlocker/MeshInstance3D" unique_id=799118476]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallBlocker/MeshInstance3D/StaticBody3D" unique_id=1549912496]
+shape = SubResource("ConvexPolygonShape3D_mcxj7")
