@@ -113,10 +113,9 @@ CorrectPositions = PackedVector2Array(129, 14, 135, 9, 134, 19, 139, 13, 150, 10
 CorrectStars = [0, 3, 5, 1, 2, 3, 4]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0")
 
-[node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser")]
+[node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations")]
 script = ExtResource("5_3ghi2")
 constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
-positionChoser = NodePath("ChosePosition")
 
 [node name="ChosePosition" type="Node3D" parent="ConstellationManager" unique_id=1072206434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.821667, 18.764416, -9.400113)
