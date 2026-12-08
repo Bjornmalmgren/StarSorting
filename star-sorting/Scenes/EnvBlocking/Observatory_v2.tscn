@@ -15,9 +15,12 @@
 [ext_resource type="Material" uid="uid://cbe6q4krqapmm" path="res://Scenes/ShaderTesting/materials/roofBeams.tres" id="11_6fe6t"]
 [ext_resource type="ArrayMesh" uid="uid://c3thd2tvtq81n" path="res://Assets/Floor03.fbx" id="12_mc473"]
 [ext_resource type="ArrayMesh" uid="uid://c1ba4uctkd3c4" path="res://Assets/Bookshelves.fbx" id="13_g5xx3"]
+[ext_resource type="ArrayMesh" uid="uid://pjixsc5qt4xr" path="res://Assets/BusyDesk/SM_BusyDesk.fbx" id="15_bf6ci"]
 [ext_resource type="ArrayMesh" uid="uid://q0ns0g5tuu0r" path="res://Assets/BusyDesk/Model/SM_BusyDesk.fbx" id="16_6e4tp"]
 [ext_resource type="ArrayMesh" uid="uid://cepnhx0h4cpyp" path="res://Assets/BeautyShelves/Model/beauty corner bookshelf.fbx" id="17_fvwcg"]
 [ext_resource type="Material" uid="uid://d1ws5etfcdt8k" path="res://Assets/Materials/BeautyShelves/M_beautyShelves.tres" id="18_pujgf"]
+[ext_resource type="Material" uid="uid://dnnrhwldka2i6" path="res://Materials/M_BusyDesk.tres" id="20_vj6jt"]
+[ext_resource type="Material" uid="uid://bxtapcgjgjexq" path="res://Materials/M_Candles.tres" id="21_e7tq2"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mubur"]
 points = PackedVector3Array(-0.8207884, -0.17243142, -2.8146105, -0.8207884, 0.00352031, -2.8146105, -6.98151, -0.17243142, 0.5290063, 1.8191075, -0.17243142, 2.2889886, -6.8049383, 0.00352031, 0.70485467, 2.3468938, -0.17243142, -1.7585212, -1.8773257, 0.00352031, 2.2889886, -6.8049383, 0.00352031, -0.70243186, 1.6435003, 0.00352031, -2.4624143, -1.8773257, -0.17243142, 2.2889886, -6.8049383, -0.17243142, -0.70243186, 1.8191075, 0.00352031, 2.2889886, 2.8756447, -0.17243142, -0.35073513, 2.3468938, 0.00352031, -1.7585212, 0.76257014, -0.17243142, -2.8146105, 2.6990728, -0.17243142, 1.057051, 2.67843, 0, 0.32803065, -6.8049383, -0.17243142, 0.70485467, 2.3468938, 0.00352031, 1.7609439, 0.76257014, 0.00352031, -2.8146105, -6.98151, 0.00352031, -0.5265835, 1.6435003, -0.17243142, -2.4624143, 2.67843, -1.3877788e-17, -0.34721687, -6.98151, -0.17243142, -0.5265835, -6.98151, 0.00352031, 0.5290063, 2.3468938, -0.17243142, 1.7609439, 2.8756447, -0.17243142, 0.35265833, 2.6990728, -0.17243142, -1.0546281, 1.2913213, 0.00352031, -2.6382625, 1.2913213, -0.17243142, -2.6382625)
@@ -305,3 +308,9 @@ mesh = ExtResource("16_6e4tp")
 transform = Transform3D(99.96167, 2.768074, 1.2099673e-07, 4.4178453e-14, -4.371139e-06, 100, 2.768074, -99.96167, -4.369464e-06, 3.6931129, 0.10944664, -7.501217)
 mesh = ExtResource("17_fvwcg")
 surface_material_override/0 = ExtResource("18_pujgf")
+
+[node name="SmBusyDesk2" type="MeshInstance3D" parent="." index="20" unique_id=1420793837]
+transform = Transform3D(1.195, 0, 0, 0, 1.195, 0, 0, 0, 1.195, 2.726077, 0.0038288832, -5.1377826)
+mesh = ExtResource("15_bf6ci")
+surface_material_override/0 = ExtResource("20_vj6jt")
+surface_material_override/1 = ExtResource("21_e7tq2")
