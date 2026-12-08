@@ -176,7 +176,7 @@ public partial class StarMapPrototype1 : Node3D
     {
         //spawn labels at the correct intreval in x and y direction
         //use controll labels that are anchored to a specific point in 3d space and then move them
-        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 0.5f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 0.5f, 0);
+        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2f, 0);
         //start with x
         for (int i = 0; i < starMapGrid.Scale.X; i++)
         {
