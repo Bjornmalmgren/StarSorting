@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bhm0f6vdn3w2k"]
 
-[ext_resource type="Shader" uid="uid://bvxtdynit7ek7" path="res://Scenes/ShaderTesting/shaders/OmniShader.gdshader" id="1_chric"]
+[ext_resource type="Shader" uid="uid://bvxtdynit7ek7" path="res://Scenes/ShaderTesting/shaders/OLD_OmniShader.gdshader" id="1_chric"]
 [ext_resource type="Texture2D" uid="uid://dpfnbueps6j23" path="res://Scenes/ShaderTesting/models/observatory test scene_v2_image.png" id="2_ernvv"]
 
 [resource]

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://fh8s1s2135gt"]
 
-[ext_resource type="Shader" uid="uid://bvxtdynit7ek7" path="res://Scenes/ShaderTesting/shaders/OmniShader.gdshader" id="1_0nf1g"]
+[ext_resource type="Shader" uid="uid://bvxtdynit7ek7" path="res://Scenes/ShaderTesting/shaders/OLD_OmniShader.gdshader" id="1_0nf1g"]
 
 [resource]
 render_priority = 0
