@@ -51,7 +51,7 @@ void light() {
 	
 	
 	vec3 LightBands = (round(NdotLight * bands) / bands) * LIGHT_COLOR;
-	//vec3 lightbands = (round(Halfdot * bands) / bands) * LIGHT_COLOR;
+	
 	
 	float SpecularHighlight = smoothstep(-1.0, 1.0,dot(reflect(normalize(VIEW) * vec3(-1.0), NORMAL), normalize(LIGHT)));
 	vec3 Specular = pow(SpecularHighlight, 10.0) * ATTENUATION * LIGHT_COLOR * METALLIC * ALBEDO;
