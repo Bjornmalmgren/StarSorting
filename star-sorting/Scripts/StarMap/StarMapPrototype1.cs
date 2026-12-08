@@ -41,7 +41,8 @@ public partial class StarMapPrototype1 : Node3D
     Container bookButtonContainer;
 
     [ExportCategory("Variables")]
-
+    [Export] private Vector2 mapMinBounds = new Vector2(100, 0);
+    [Export] private Vector2 mapMaxBounds = new Vector2(200, 56);
     int currentHoveringStar = -1;
     bool currentlyHoveringStar = false;
     [Export]
@@ -176,7 +177,7 @@ public partial class StarMapPrototype1 : Node3D
     {
         //spawn labels at the correct intreval in x and y direction
         //use controll labels that are anchored to a specific point in 3d space and then move them
-        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2f, 0);
+        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2.0f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2.0f, 0);
         //start with x
         for (int i = 0; i < starMapGrid.Scale.X; i++)
         {
@@ -363,6 +364,10 @@ public partial class StarMapPrototype1 : Node3D
             currentGrid = starMapGrid.GridPosition(currentGrid, new Vector2(camera.GlobalPosition.X, camera.GlobalPosition.Y));
             gridLabel.Text = "Grid: " + starMapGrid.GridSquares[currentGrid].Designation;
         }
+        if (OperateStarMap)
+        {
+            ClampCameraToMap();
+        }
         cameraSpeedFaster = 0;
 
         if (InputManager.Instance.ChangeToDrawingModePressed && CurrentlyHeldStar == null)
@@ -438,7 +443,38 @@ public partial class StarMapPrototype1 : Node3D
         RefreshBookButtons();
         GetViewport().WarpMouse(mousePositionWhenExiting);
     }
+    private void ClampCameraToMap()
+    {
+        if (camera == null)
+        {
+            return;
+        }
+        Vector2 viewportSize = GetViewport().GetVisibleRect().Size;
+        float aspect = viewportSize.Y > 0 ? viewportSize.X / viewportSize.Y : 16f / 9f;
 
+        float halfViewHeight = camera.Size * 0.5f;
+        float halfViewWidth = halfViewHeight * aspect;
+
+        float minX = mapMinBounds.X + halfViewWidth;
+        float maxX = mapMaxBounds.X - halfViewWidth;
+        float minY = mapMinBounds.Y + halfViewHeight;
+        float maxY = mapMaxBounds.Y - halfViewHeight;
+
+
+        if (minX > maxX)
+        {
+            minX = maxX = (mapMinBounds.X + mapMaxBounds.X) * 0.5f;
+        }
+        if (minY > maxY)
+        {
+            minY = maxY = (mapMinBounds.Y + mapMaxBounds.Y) * 0.5f;
+        }
+
+        Vector3 pos = camera.GlobalPosition;
+        pos.X = Mathf.Clamp(pos.X, minX, maxX);
+        pos.Y = Mathf.Clamp(pos.Y, minY, maxY);
+        camera.GlobalPosition = pos;
+    }
     public override void _PhysicsProcess(double delta)
     {
 
