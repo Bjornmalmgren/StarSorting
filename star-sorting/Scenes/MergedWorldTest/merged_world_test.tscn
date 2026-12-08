@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
+[ext_resource type="Material" uid="uid://cuamguiqek0d" path="res://Assets/BusyDesk/Material/M_Candles.tres" id="11_kxll0"]
+[ext_resource type="ArrayMesh" uid="uid://q0ns0g5tuu0r" path="res://Assets/BusyDesk/Model/SM_BusyDesk.fbx" id="11_vs3t6"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -19,7 +21,8 @@ sky_material = ExtResource("7_0atyl")
 [sub_resource type="Environment" id="Environment_tlm5k"]
 background_mode = 2
 sky = SubResource("Sky_efgwt")
-tonemap_mode = 3
+adjustment_enabled = true
+adjustment_saturation = 0.9
 
 [sub_resource type="BoxMesh" id="BoxMesh_67vl3"]
 size = Vector3(1, 4.2890778, 3.9429398)
@@ -41,9 +44,16 @@ PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.7476034)
+<<<<<<< Updated upstream
 Data = ExtResource("4_0atyl")
 ModelRotationDegrees = Vector3(-90, 90, 0)
 ModelScale = 100.0
+=======
+visible = false
+data = ExtResource("4_0atyl")
+modelRotationDegrees = Vector3(-90, 90, 0)
+modelScale = 100.0
+>>>>>>> Stashed changes
 
 [node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("bookTable") instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
@@ -97,16 +107,15 @@ directional_shadow_mode = 0
 [node name="roof light" type="OmniLight3D" parent="Lighting" unique_id=1056057786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33178335, 8.014736, 0.6424949)
 light_color = Color(0.67058825, 0.4509804, 1, 1)
-light_energy = 3.126
+light_energy = 3.005
 light_size = 0.507
 shadow_enabled = true
 omni_range = 17.63487
 
 [node name="table light" type="OmniLight3D" parent="Lighting" unique_id=2123087103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.438919, 2.196204, -5.160622)
-light_color = Color(1, 0.78499997, 0.57, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8587093, 1.0828218, -4.8913183)
+light_color = Color(0.8565985, 0.5197648, 0, 1)
 light_energy = 0.767
-light_size = 0.242
 shadow_enabled = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lighting" unique_id=460340028]
@@ -137,6 +146,18 @@ light_color = Color(0.93333334, 0.4627451, 0, 1)
 light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
+
+[node name="table light2" type="OmniLight3D" parent="Lighting" unique_id=1188889670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8431802, 1.1649598, -5.315242)
+light_color = Color(0.8565985, 0.5197648, 0, 1)
+light_energy = 0.767
+shadow_enabled = true
+
+[node name="table light3" type="OmniLight3D" parent="Lighting" unique_id=989024682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.127824, 2.9310648, -5.5750937)
+light_color = Color(0.8396666, 0.26, 1, 1)
+shadow_enabled = true
+omni_range = 6.4012394
 
 [node name="TextureViewport" type="SubViewport" parent="." unique_id=1412702150]
 transparent_bg = true
@@ -212,6 +233,7 @@ to move around
 Q: Switch to drawing mode
 Left Mouse Button: Hold it to draw"
 
+<<<<<<< Updated upstream
 [node name="WallBlocker" type="Node3D" parent="." unique_id=685622523]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WallBlocker" unique_id=1936252563]
@@ -222,3 +244,13 @@ mesh = SubResource("BoxMesh_67vl3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallBlocker/MeshInstance3D/StaticBody3D" unique_id=1549912496]
 shape = SubResource("ConvexPolygonShape3D_mcxj7")
+=======
+[node name="SmBusyDesk" type="MeshInstance3D" parent="." unique_id=755147494]
+transform = Transform3D(1.3246129, 0, -0.43752217, 0, 1.395, 0, 0.43752217, 0, 1.3246129, 3.7567139, 0.0038286892, -5.0221405)
+mesh = ExtResource("11_vs3t6")
+surface_material_override/1 = ExtResource("11_kxll0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=179746585]
+transform = Transform3D(0.94551843, -0.060168657, 0.31996033, 0, 0.9827741, 0.18481103, -0.32556856, -0.17474224, 0.929231, 4.535378, 1.6333085, -1.4413176)
+fov = 40.8
+>>>>>>> Stashed changes

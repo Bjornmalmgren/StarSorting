@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://da08eh26tgbp2"]
+
+[ext_resource type="Shader" uid="uid://cfawi4je4y6uc" path="res://Shaders/OmniShader.gdshader" id="1_mivjs"]
+[ext_resource type="Texture2D" uid="uid://dreb40bueptu4" path="res://Floor03_0.png" id="2_g4ji6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mivjs")
+shader_parameter/BaseColor = Color(0, 0, 0, 1)
+shader_parameter/BaseColorTexture = ExtResource("2_g4ji6")
+shader_parameter/UseColorTexture = true
+shader_parameter/Metallic = 0.0
+shader_parameter/UseMetallicTexture = false
+shader_parameter/bands = 1.0

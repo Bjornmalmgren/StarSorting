@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bsgcb8dy6oqb3"]
+
+[ext_resource type="Shader" uid="uid://cfawi4je4y6uc" path="res://Shaders/OmniShader.gdshader" id="1_mk8mq"]
+[ext_resource type="Texture2D" uid="uid://k7vtq0alk6wa" path="res://Assets/BusyDesk/Texture/T_BusyDesk_color.png" id="2_l1qic"]
+[ext_resource type="Texture2D" uid="uid://ux3phtjd11fs" path="res://Assets/BusyDesk/Texture/T_BusyDesk_metal.png" id="3_l1qic"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mk8mq")
+shader_parameter/BaseColor = Color(0, 0, 0, 1)
+shader_parameter/BaseColorTexture = ExtResource("2_l1qic")
+shader_parameter/UseColorTexture = true
+shader_parameter/Metallic = 0.0
+shader_parameter/MetallicTexture = ExtResource("3_l1qic")
+shader_parameter/UseMetallicTexture = true
+shader_parameter/bands = 2.0

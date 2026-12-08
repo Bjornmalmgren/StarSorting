@@ -15,6 +15,7 @@ shader_parameter/Roughness = 0.8710000413725
 shader_parameter/UseSpecular = true
 shader_parameter/RoughnessTexture = ExtResource("2_ernvv")
 shader_parameter/UseRoughnessTexture = false
+shader_parameter/emissionStrength = 0.0
 shader_parameter/EdgeColor = Color(0, 0, 0, 1)
 shader_parameter/TopColor = Color(0.061618306, 0.009899997, 0.11, 1)
 shader_parameter/BottomColor = Color(0, 0, 0, 1)

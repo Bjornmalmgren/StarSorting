@@ -12,6 +12,7 @@ shader_parameter/UseMetallicTexture = false
 shader_parameter/Roughness = 0.88029997772841
 shader_parameter/UseSpecular = true
 shader_parameter/UseRoughnessTexture = false
+shader_parameter/emissionStrength = 0.0
 shader_parameter/EdgeColor = Color(0, 0, 0, 1)
 shader_parameter/TopColor = Color(0.17254902, 0.09019608, 0.015686275, 1)
 shader_parameter/BottomColor = Color(0, 0, 0, 1)
