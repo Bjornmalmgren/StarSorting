@@ -114,9 +114,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48591423, -0.046103112, 0.
 transform = Transform3D(0.9990621, 0, 0.043300476, 0, 1, 0, -0.043300476, 0, 0.9990621, 0, 0, 0)
 mesh = SubResource("BoxMesh_25xp6")
 
-[node name="Area3D" type="Area3D" parent="Node3D/WorkArea" unique_id=1091204823]
-transform = Transform3D(0.99999994, 0, -3.7252903e-09, 0, 1, 0, 3.7252903e-09, 0, 0.99999994, 0, 0, 0)
+[node name="Area3D" type="Area3D" parent="Node3D" unique_id=1091204823]
+transform = Transform3D(0.99906206, 0, 0.04330047, 0, 1, 0, -0.04330047, 0, 0.99906206, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/WorkArea/Area3D" unique_id=1940823898]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Area3D" unique_id=1940823898]
 transform = Transform3D(1, 0, -3.9860606e-07, 0, 1, 0, 3.9860606e-07, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_67vl3")
