@@ -69,7 +69,7 @@ public partial class StarMapPrototype1 : Node3D
     Vector2 lastFramesMousePos = new Vector2();
 
     Vector2 mousePositionWhenExiting = new Vector2();
-    float maxZoom = 26f;
+    float maxZoom = 38f;
     public float MinZoom = 13f;
     [Export]
     bool lmb = false;
@@ -177,7 +177,7 @@ public partial class StarMapPrototype1 : Node3D
     {
         //spawn labels at the correct intreval in x and y direction
         //use controll labels that are anchored to a specific point in 3d space and then move them
-        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2.0f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2.0f, 0);
+        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2.0f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2.0f+0.4f, 0);
         //start with x
         for (int i = 0; i < starMapGrid.Scale.X; i++)
         {
