@@ -15,7 +15,7 @@ public partial class WorkArea : Node3D, IInteractable
 
 
     private WorkTable workTable;
-
+    private Notes activeNotesUI;
     public override void _Ready()
     {
         workTable = GetParent() as WorkTable;

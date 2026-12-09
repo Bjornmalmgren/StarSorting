@@ -1,10 +1,10 @@
 using Godot;
 using System.Collections.Generic;
 
-public enum BookOpenMode
+public enum UIMode
 {
     FullScreen,
-    WorkstationWindow
+    PopupWindow
 }
 
 public partial class BookReader : CanvasLayer
