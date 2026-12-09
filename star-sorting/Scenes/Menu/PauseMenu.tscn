@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://druipep488x26" path="res://Scripts/Menus/PauseMenu.cs" id="1_0vmhm"]
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1762634797]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1762634797 node_paths=PackedStringArray("inputPanel")]
 script = ExtResource("1_0vmhm")
+inputPanel = NodePath("Control/Panel")
 
 [node name="Control" type="Control" parent="." unique_id=1578355681]
 layout_mode = 3
@@ -38,6 +39,23 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 39
 text = "Resume Game"
 
+[node name="InputsButton" type="Button" parent="Control" unique_id=223564915]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -140.0
+offset_right = 200.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 39
+text = "Inputs
+"
+
 [node name="CloseButton" type="Button" parent="Control" unique_id=684111502]
 layout_mode = 1
 anchors_preset = 8
@@ -54,5 +72,61 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 text = "Close game"
 
+[node name="Panel" type="Panel" parent="Control" unique_id=1202413128]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerInputs" type="Label" parent="Control/Panel" unique_id=852668675]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -363.0
+offset_top = -145.0
+offset_right = 4.1400146
+offset_bottom = 246.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player Inputs
+W: Move forward
+A: Move Left
+S: Move Backward
+D: Move Right
+
+Left Mouse Button: Pick up objects
+F: Interact with objects
+Tab: Open and close this menu
+E: In books goes to next page
+Q: In books goes to previous page"
+
+[node name="StarMapInputs" type="Label" parent="Control/Panel" unique_id=599845009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -145.0
+offset_right = 369.14
+offset_bottom = 246.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Star Map Inputs
+Left Mouse Button: Picks up stars
+Right Mouse Button: Hold  and drag
+to move around
+
+Q: Switch to drawing mode
+Left Mouse Button: Hold it to draw"
+
 [connection signal="pressed" from="Control/ResumeButton" to="." method="OnResumePressed"]
+[connection signal="pressed" from="Control/InputsButton" to="." method="OnInputsPressed"]
 [connection signal="pressed" from="Control/CloseButton" to="." method="OnClosePressed"]

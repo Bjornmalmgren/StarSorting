@@ -34,9 +34,8 @@ points = PackedVector3Array(0.5, 2.1445389, 1.9714699, -0.5, 2.1445389, 1.971469
 [node name="table2" parent="observatory test scene_v2" unique_id=469433593 instance=ExtResource("2_mcxj7")]
 transform = Transform3D(0.98144186, 0, -0.1917601, 0, 1, 0, 0.1917601, 0, 0.98144186, 2.1828294, 0.99389696, 1.9656153)
 
-[node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("Keyboard", "PauseMenu") instance=ExtResource("2_67l1d")]
+[node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("PauseMenu") instance=ExtResource("2_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8864365, 0, 0)
-Keyboard = NodePath("../PlayerInfoMenu")
 PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
@@ -155,62 +154,6 @@ size = 100.0
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
 layer = 3
 visible = false
-
-[node name="PlayerInfoMenu" type="CanvasLayer" parent="." unique_id=1405584275]
-layer = 3
-
-[node name="Panel" type="Panel" parent="PlayerInfoMenu" unique_id=1522452467]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PlayerInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=1120184987]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -363.0
-offset_top = -145.0
-offset_right = 4.1400146
-offset_bottom = 246.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Player Inputs
-W: Move forward
-A: Move Left
-S: Move Backward
-D: Move Right
-
-Left Mouse Button: Pick up objects
-F: Interact with objects
-Tab: Open and close this menu
-E: In books goes to next page
-Q: In books goes to previous page"
-
-[node name="StarMapInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=877134533]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 2.0
-offset_top = -145.0
-offset_right = 369.14
-offset_bottom = 246.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Star Map Inputs
-Left Mouse Button: Picks up stars
-Right Mouse Button: Hold  and drag
-to move around
-
-Q: Switch to drawing mode
-Left Mouse Button: Hold it to draw"
 
 [node name="WallBlocker" type="Node3D" parent="." unique_id=685622523]
 

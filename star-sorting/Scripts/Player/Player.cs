@@ -11,8 +11,7 @@ public partial class Player : CharacterBody3D
 
     [Export]
     public Marker3D CarryObjectMarker;
-    [Export]
-    public CanvasLayer Keyboard;
+  
 
     [Export]
     public CanvasLayer PauseMenu;
@@ -33,7 +32,7 @@ public partial class Player : CharacterBody3D
 
     public bool IsReading = false;
     public bool IsOperatingStarmap = false;
-    public bool TabMenuOpen = true;
+  
 
 
     public override void _Ready()
@@ -52,7 +51,7 @@ public partial class Player : CharacterBody3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
+        if (IsReading || IsOperatingStarmap || PauseMenu.Visible)
         {
             return;
         }
@@ -89,7 +88,7 @@ public partial class Player : CharacterBody3D
     {
         if (@event is InputEventMouseMotion eventMouseMotion)
         {
-            if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
+            if (IsReading || IsOperatingStarmap || PauseMenu.Visible)
             {
 
             }
@@ -177,8 +176,8 @@ public partial class Player : CharacterBody3D
             }
             if (PauseMenu.Visible)
             {
-                PauseMenu.Visible = false;
-                Input.MouseMode = Input.MouseModeEnum.Captured;
+                var pause = (PauseMenu)PauseMenu;
+                pause.OnResumePressed();
                 return;
 
             }
@@ -187,13 +186,7 @@ public partial class Player : CharacterBody3D
             Input.MouseMode = Input.MouseModeEnum.Visible;
         }
         //show the menu describing inputs
-        if (InputManager.Instance.TabMenuPressed && !IsReading && !IsOperatingStarmap)
-        {
-            InputManager.Instance.TabMenuPressed = false;
-            TabMenuOpen = !Keyboard.Visible;
-            Keyboard.Visible = !Keyboard.Visible;
-
-        }
+      
 
     }
 
