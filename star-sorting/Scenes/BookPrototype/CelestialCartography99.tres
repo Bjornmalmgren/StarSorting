@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BookData" format=3 uid="uid://bt87c1pychol0"]
+
+[ext_resource type="ArrayMesh" uid="uid://cpg5lcxv5xbd2" path="res://Assets/Book.fbx" id="1_undlx"]
+[ext_resource type="Texture2D" uid="uid://cwa555u00e42n" path="res://Assets/BookPrototypeAtlas.tres" id="2_iep1c"]
+[ext_resource type="PackedScene" uid="uid://yfeprihemy72" path="res://Scenes/BookPrototype/CelestialCartography99Pages.tscn" id="3_undlx"]
+[ext_resource type="Script" uid="uid://byghvsccelgsp" path="res://Scripts/Props/Book/BookData.cs" id="4_0agmf"]
+
+[resource]
+script = ExtResource("4_0agmf")
+Title = "Celestial Cartography 99"
+FrontCoverTexture = ExtResource("2_iep1c")
+PagesContentScene = ExtResource("3_undlx")
+RotateCover90Degrees = true
+BookMesh = ExtResource("1_undlx")
+metadata/_custom_type_script = "uid://byghvsccelgsp"
