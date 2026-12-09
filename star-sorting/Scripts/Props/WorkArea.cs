@@ -24,9 +24,52 @@ public partial class WorkArea : Node3D, IInteractable
             GD.PrintErr("WorkArea expects its direct parent to be a WorkTable.");
         }
     }
+
+    public void OpenNotes(UIMode mode = UIMode.FullScreen)
+    {
+        if (activeNotesUI != null || notesScene == null)
+        {
+            return;
+        }
+        activeNotesUI = notesScene.Instantiate<Notes>();
+        GetTree().Root.AddChild(activeNotesUI);
+        if (mode == UIMode.PopupWindow)
+        {
+
+            activeNotesUI.SetWindowMode(true);
+
+        }
+        else
+        {
+
+            activeNotesUI.SetWindowMode(false);
+
+        }
+        
+        GameEvents.Instance.ReadingEnded += CloseReadingUI;
+    }
+    public void CloseReadingUI()
+    {
+
+        if (activeNotesUI != null)
+        {
+            //saves the page the book was on
+            
+            activeNotesUI.QueueFree();
+            activeNotesUI = null;
+        }
+        if (GameEvents.Instance != null)
+        {
+            GameEvents.Instance.ReadingEnded -= CloseReadingUI;
+        }
+    }
+
+    //IInteractable implementation
     public void Interact()
     {
-        GD.Print("Tried taking notes");
+       
+        OpenNotes(UIMode.FullScreen);
+        GameEvents.Instance.EmitReadingStarted();
     }
     public void ShowPrompt()
     {
@@ -42,4 +85,6 @@ public partial class WorkArea : Node3D, IInteractable
     {
         interactPrompt.Visible = false;
     }
+
+
 }
