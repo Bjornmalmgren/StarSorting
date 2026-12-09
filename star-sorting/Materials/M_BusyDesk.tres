@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://kycakphmexyk"]
+
+[ext_resource type="Shader" path="res://Shaders/OmniShader.gdshader" id="1_xd8f6"]
+[ext_resource type="Texture2D" path="res://Assets/BusyDesk/Texture/T_BusyDesk_color.png" id="2_6jnp8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xd8f6")
+shader_parameter/BaseColor = Color(0, 0, 0, 1)
+shader_parameter/BaseColorTexture = ExtResource("2_6jnp8")
+shader_parameter/UseColorTexture = true
