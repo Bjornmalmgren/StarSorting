@@ -11,8 +11,19 @@ public partial class WorkArea : Node3D, IInteractable
 
 
     public string PromptMessage => "Take notes";
-
     public bool CanInteract { get; set; } = true;
+
+
+    private WorkTable workTable;
+
+    public override void _Ready()
+    {
+        workTable = GetParent() as WorkTable;
+        if (workTable == null)
+        {
+            GD.PrintErr("WorkArea expects its direct parent to be a WorkTable.");
+        }
+    }
     public void Interact()
     {
         GD.Print("Tried taking notes");

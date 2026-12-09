@@ -33,12 +33,15 @@ public partial class StarMapPrototype1 : Node3D
     [Export]
     public CanvasLayer GridOverlay;
 
+    //Worktable exports
     [Export]
     WorkTable bookTable;
     [Export]
     Control storedBookContainer;
     [Export]
     Container bookButtonContainer;
+    //
+
 
     [ExportCategory("Variables")]
     [Export] private Vector2 mapMinBounds = new Vector2(100, 0);
