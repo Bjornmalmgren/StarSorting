@@ -3,6 +3,8 @@
 [ext_resource type="Material" uid="uid://fh8s1s2135gt" path="res://Scenes/ShaderTesting/materials/table.tres" id="1_rkodr"]
 [ext_resource type="Script" uid="uid://m8rrw0rb781d" path="res://Scripts/Props/WorkTable.cs" id="2_j2qfn"]
 [ext_resource type="PackedScene" uid="uid://dadhpiym6043w" path="res://Scenes/Props/Snapslot.tscn" id="2_vg5jm"]
+[ext_resource type="Script" uid="uid://cnpxxqr4njo03" path="res://Scripts/Props/WorkArea.cs" id="4_j2qfn"]
+[ext_resource type="PackedScene" uid="uid://bc6b7fy0jn5o" path="res://Scenes/QuillPrototype/notes.tscn" id="5_bsqct"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xxll"]
 resource_name = "table"
@@ -60,6 +62,12 @@ points = PackedVector3Array(0.16522086, -0.18957695, 0.24153984, 0.08812699, -0.
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_og7hk"]
 points = PackedVector3Array(0.2974221, -0.057429597, 0.14238295, 0.23134196, -0.20060793, 0.09834102, 0.25337154, -0.18957695, 0.076311424, 0.23134196, -0.057429597, 0.09834102, 0.28639868, -0.057429597, 0.065296635, 0.2974221, -0.18957695, 0.120353356, 0.25337154, -0.20060793, 0.14238295, 0.26439497, -0.057429597, 0.15339774, 0.31945172, -0.06843254, 0.09834102, 0.27540115, -0.18957695, 0.076311424, 0.23134196, -0.057429597, 0.120353356, 0.28639868, -0.07944949, 0.15339774, 0.26439497, -0.057429597, 0.065296635, 0.31945172, -0.057429597, 0.120353356, 0.28639868, -0.20060793, 0.09834102, 0.23134196, -0.20060793, 0.120353356, 0.2974221, -0.18957695, 0.09834102, 0.27540115, -0.18957695, 0.14238295, 0.31945172, -0.06843254, 0.120353356, 0.28639868, -0.06843254, 0.065296635, 0.28639868, -0.20060793, 0.120353356, 0.27540115, -0.20060793, 0.08732622, 0.31945172, -0.057429597, 0.09834102, 0.3084283, -0.07944949, 0.13136816, 0.26439497, -0.07944949, 0.15339774, 0.28639868, -0.057429597, 0.15339774, 0.26439497, -0.20060793, 0.14238295, 0.24236538, -0.20060793, 0.08732622)
 
+[sub_resource type="BoxMesh" id="BoxMesh_25xp6"]
+size = Vector3(0.6671074, 0.02, 0.8314575)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_67vl3"]
+size = Vector3(0.6841278, 0.024230957, 0.83813477)
+
 [node name="WorkTable" type="Node3D" unique_id=1840593339 node_paths=PackedStringArray("slotsContainer")]
 script = ExtResource("2_j2qfn")
 slotsContainer = NodePath("table2/SnapSlotRoot")
@@ -70,12 +78,6 @@ material_override = ExtResource("1_rkodr")
 mesh = SubResource("ArrayMesh_vs3t6")
 
 [node name="SnapSlotRoot" type="Node3D" parent="table2" unique_id=1494585221]
-
-[node name="BookSlot" parent="table2/SnapSlotRoot" unique_id=1844873348 instance=ExtResource("2_vg5jm")]
-transform = Transform3D(-0.9255061, 0, 2.1278698, 0, 0.20000009, 0, -0.8648024, 0, -2.2772326, -0.18918252, -0.005, -0.17417003)
-
-[node name="BookSlot2" parent="table2/SnapSlotRoot" unique_id=1469988066 instance=ExtResource("2_vg5jm")]
-transform = Transform3D(-0.92574954, 0, 2.1280968, 0, 0.20000009, 0, -0.86503, 0, -2.277476, -0.09622982, -0.005, -0.08738637)
 
 [node name="BookSlot3" parent="table2/SnapSlotRoot" unique_id=1736629127 instance=ExtResource("2_vg5jm")]
 transform = Transform3D(-0.92574954, 0, 2.1280968, 0, 0.20000009, 0, -0.86503, 0, -2.277476, -0.0021756291, -0.005, -0.0014209747)
@@ -106,3 +108,31 @@ shape = SubResource("ConvexPolygonShape3D_kdc6b")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="table2/CollisionBody" unique_id=1446165784]
 shape = SubResource("ConvexPolygonShape3D_og7hk")
+
+[node name="WorkArea" type="Node3D" parent="." unique_id=426016592 node_paths=PackedStringArray("interactPrompt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48591423, -0.046103112, 0.018643707)
+script = ExtResource("4_j2qfn")
+notesScene = ExtResource("5_bsqct")
+interactPrompt = NodePath("InteractPrompt")
+
+[node name="WorkAreaMesh" type="MeshInstance3D" parent="WorkArea" unique_id=1027820627]
+transform = Transform3D(0.9990621, 0, 0.043300476, 0, 1, 0, -0.043300476, 0, 0.9990621, -0.04335189, 0, 0.0018789191)
+mesh = SubResource("BoxMesh_25xp6")
+
+[node name="Area3D" type="Area3D" parent="WorkArea" unique_id=1091204823]
+transform = Transform3D(0.99906206, 0, 0.04330047, 0, 1, 0, -0.04330047, 0, 0.99906206, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorkArea/Area3D" unique_id=1940823898]
+transform = Transform3D(1, 0, -3.9860606e-07, 0, 1, 0, 3.9860606e-07, 0, 1, -0.042137057, 0, -1.4901161e-08)
+shape = SubResource("BoxShape3D_67vl3")
+
+[node name="InteractPrompt" type="Label3D" parent="WorkArea" unique_id=549802229]
+pixel_size = 0.002
+offset = Vector2(0, 80)
+billboard = 1
+no_depth_test = true
+render_priority = 2
+font_size = 17
+outline_size = 8

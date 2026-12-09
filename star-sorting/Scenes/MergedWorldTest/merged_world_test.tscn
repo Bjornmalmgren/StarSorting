@@ -168,7 +168,7 @@ mesh = SubResource("BoxMesh_67vl3")
 shape = SubResource("ConvexPolygonShape3D_mcxj7")
 
 [node name="Celestial Cartography 99" parent="." unique_id=402176296 instance=ExtResource("3_efgwt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.913129, 0.7839783, -5.309956)
+transform = Transform3D(0.044602808, 0, -0.9990048, 0, 1, 0, 0.9990048, 0, 0.044602808, 2.913129, 0.7839783, -5.309956)
 Data = ExtResource("11_kxll0")
-ModelRotationDegrees = Vector3(-90, 0, 0)
+ModelRotationDegrees = Vector3(-90, 90, 0)
 ModelScale = 100.0

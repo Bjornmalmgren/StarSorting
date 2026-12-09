@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bc6b7fy0jn5o"]
+
+[ext_resource type="Script" uid="uid://d13dukw5nu52u" path="res://Scripts/Quill/Notes.cs" id="1_g4gf7"]
+
+[node name="Notes" type="CanvasLayer" unique_id=707418294]
+script = ExtResource("1_g4gf7")
+
+[node name="FullscreenOverlay" type="Control" parent="." unique_id=2085594135]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="FullscreenOverlay" unique_id=1572777657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
