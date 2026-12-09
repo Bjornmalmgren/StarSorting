@@ -1,10 +1,3 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dom1gsp42888"]
 
-[ext_resource type="Shader" uid="uid://cfawi4je4y6uc" path="res://Shaders/OmniShader.gdshader" id="1_ocnti"]
-
 [resource]
-render_priority = 0
-shader = ExtResource("1_ocnti")
-shader_parameter/BaseColor = Color(1, 1, 1, 1)
-shader_parameter/UseColorTexture = false
-shader_parameter/bands = 5.0

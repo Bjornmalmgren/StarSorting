@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://flscfr31xoqa" path="res://Scenes/EnvBlocking/Observatory_v2.tscn" id="1_61tx4"]
 [ext_resource type="PackedScene" uid="uid://cpx6mih7appuk" path="res://Scenes/PlayerScene/player.tscn" id="2_67l1d"]
-[ext_resource type="PackedScene" uid="uid://c14bkq03do54v" path="res://Scenes/Props/WorkTable.tscn" id="2_mcxj7"]
 [ext_resource type="PackedScene" uid="uid://bqudq6kxckdto" path="res://Scenes/BookPrototype/BaseBook.tscn" id="3_efgwt"]
 [ext_resource type="Resource" uid="uid://b7ssgbfk7qrab" path="res://Scenes/BookPrototype/CelestialCartography101.tres" id="4_0atyl"]
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
@@ -10,8 +9,6 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
-[ext_resource type="Material" uid="uid://cuamguiqek0d" path="res://Assets/BusyDesk/Material/M_Candles.tres" id="11_kxll0"]
-[ext_resource type="ArrayMesh" uid="uid://q0ns0g5tuu0r" path="res://Assets/BusyDesk/Model/SM_BusyDesk.fbx" id="11_vs3t6"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -21,77 +18,46 @@ sky_material = ExtResource("7_0atyl")
 [sub_resource type="Environment" id="Environment_tlm5k"]
 background_mode = 2
 sky = SubResource("Sky_efgwt")
-adjustment_enabled = true
-adjustment_saturation = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_67vl3"]
-size = Vector3(1, 4.2890778, 3.9429398)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mcxj7"]
-points = PackedVector3Array(0.5, 2.1445389, 1.9714699, -0.5, 2.1445389, 1.9714699, 0.5, -2.1445389, 1.9714699, 0.5, 2.1445389, -1.9714699, -0.5, 2.1445389, -1.9714699, -0.5, -2.1445389, 1.9714699, 0.5, -2.1445389, -1.9714699, -0.5, -2.1445389, -1.9714699)
+tonemap_mode = 3
 
 [node name="MergedWorldTest" type="Node3D" unique_id=2018115536]
 
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
 
-[node name="table2" parent="observatory test scene_v2" unique_id=469433593 instance=ExtResource("2_mcxj7")]
-transform = Transform3D(0.98144186, 0, -0.1917601, 0, 1, 0, 0.1917601, 0, 0.98144186, 2.1828294, 0.99389696, 1.9656153)
-
 [node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("Keyboard", "PauseMenu") instance=ExtResource("2_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8864365, 0, 0)
-Keyboard = NodePath("../PlayerInfoMenu")
+Keyboard = NodePath("../CanvasLayer")
 PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.719352, 0.8625498, -4.7476034)
-<<<<<<< Updated upstream
 Data = ExtResource("4_0atyl")
-ModelRotationDegrees = Vector3(-90, 90, 0)
-ModelScale = 100.0
-=======
-visible = false
-data = ExtResource("4_0atyl")
-modelRotationDegrees = Vector3(-90, 90, 0)
-modelScale = 100.0
->>>>>>> Stashed changes
 
-[node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("bookTable") instance=ExtResource("5_67l1d")]
+[node name="StarMapPrototype1" parent="." unique_id=1944135883 instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
-bookTable = NodePath("../observatory test scene_v2/table2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078991047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 14, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=632145445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 8, -10)
-visible = false
-mesh = SubResource("SphereMesh_5nfw5")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1659530428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 135, 20, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=799999145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 12, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1073429910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 10, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=153306050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 18, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=950054068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 16, -10)
-visible = false
 mesh = SubResource("SphereMesh_5nfw5")
 
 [node name="Lighting" type="Node3D" parent="." unique_id=521220023]
@@ -107,15 +73,16 @@ directional_shadow_mode = 0
 [node name="roof light" type="OmniLight3D" parent="Lighting" unique_id=1056057786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33178335, 8.014736, 0.6424949)
 light_color = Color(0.67058825, 0.4509804, 1, 1)
-light_energy = 3.005
+light_energy = 3.126
 light_size = 0.507
 shadow_enabled = true
 omni_range = 17.63487
 
 [node name="table light" type="OmniLight3D" parent="Lighting" unique_id=2123087103]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8587093, 1.0828218, -4.8913183)
-light_color = Color(0.8565985, 0.5197648, 0, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.438919, 2.196204, -5.160622)
+light_color = Color(1, 0.78499997, 0.57, 1)
 light_energy = 0.767
+light_size = 0.242
 shadow_enabled = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lighting" unique_id=460340028]
@@ -147,18 +114,6 @@ light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
 
-[node name="table light2" type="OmniLight3D" parent="Lighting" unique_id=1188889670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8431802, 1.1649598, -5.315242)
-light_color = Color(0.8565985, 0.5197648, 0, 1)
-light_energy = 0.767
-shadow_enabled = true
-
-[node name="table light3" type="OmniLight3D" parent="Lighting" unique_id=989024682]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.127824, 2.9310648, -5.5750937)
-light_color = Color(0.8396666, 0.26, 1, 1)
-shadow_enabled = true
-omni_range = 6.4012394
-
 [node name="TextureViewport" type="SubViewport" parent="." unique_id=1412702150]
 transparent_bg = true
 size = Vector2i(2048, 2048)
@@ -173,31 +128,26 @@ projection = 1
 fov = 122.4
 size = 100.0
 
-[node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
-layer = 3
-visible = false
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1294382389]
 
-[node name="PlayerInfoMenu" type="CanvasLayer" parent="." unique_id=1405584275]
-layer = 3
-
-[node name="Panel" type="Panel" parent="PlayerInfoMenu" unique_id=1522452467]
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1589380986]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayerInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=1120184987]
+[node name="PlayerInputs" type="Label" parent="CanvasLayer/Panel" unique_id=431533172]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -363.0
-offset_top = -145.0
-offset_right = 4.1400146
-offset_bottom = 246.0
+offset_left = -269.0
+offset_top = -114.0
+offset_right = -1.0
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Player Inputs
@@ -212,17 +162,17 @@ Tab: Open and close this menu
 E: In books goes to next page
 Q: In books goes to previous page"
 
-[node name="StarMapInputs" type="Label" parent="PlayerInfoMenu/Panel" unique_id=877134533]
+[node name="StarMapInputs" type="Label" parent="CanvasLayer/Panel" unique_id=278427033]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 2.0
-offset_top = -145.0
-offset_right = 369.14
-offset_bottom = 246.0
+offset_left = 22.0
+offset_top = -114.0
+offset_right = 348.0
+offset_bottom = 117.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Star Map Inputs
@@ -233,24 +183,4 @@ to move around
 Q: Switch to drawing mode
 Left Mouse Button: Hold it to draw"
 
-<<<<<<< Updated upstream
-[node name="WallBlocker" type="Node3D" parent="." unique_id=685622523]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WallBlocker" unique_id=1936252563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.506475, 2.0373402, 0.64029884)
-mesh = SubResource("BoxMesh_67vl3")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="WallBlocker/MeshInstance3D" unique_id=799118476]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WallBlocker/MeshInstance3D/StaticBody3D" unique_id=1549912496]
-shape = SubResource("ConvexPolygonShape3D_mcxj7")
-=======
-[node name="SmBusyDesk" type="MeshInstance3D" parent="." unique_id=755147494]
-transform = Transform3D(1.3246129, 0, -0.43752217, 0, 1.395, 0, 0.43752217, 0, 1.3246129, 3.7567139, 0.0038286892, -5.0221405)
-mesh = ExtResource("11_vs3t6")
-surface_material_override/1 = ExtResource("11_kxll0")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=179746585]
-transform = Transform3D(0.94551843, -0.060168657, 0.31996033, 0, 0.9827741, 0.18481103, -0.32556856, -0.17474224, 0.929231, 4.535378, 1.6333085, -1.4413176)
-fov = 40.8
->>>>>>> Stashed changes
+[node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]

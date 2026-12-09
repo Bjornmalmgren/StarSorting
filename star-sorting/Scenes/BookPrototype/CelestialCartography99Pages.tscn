@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://behhbb8mrfgud"]
+
+[ext_resource type="PackedScene" uid="uid://bk3pke0x72hv0" path="res://Scenes/BookPrototype/BookTemplate.tscn" id="1_fty7g"]
+
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_25xp6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_67vl3"]
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5nfw5"]
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p5lo7"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="CelestialCartographyPages" type="Control" unique_id=24946020]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 498.0
+offset_bottom = 800.0
+
+[node name="Page1" parent="." unique_id=1890375510 instance=ExtResource("1_fty7g")]
+visible = false
+layout_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Page1" unique_id=517801359]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("DrawableTexture2D_25xp6")
+
+[node name="PageName" type="Label" parent="Page1" unique_id=1258471309]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 121.0
+offset_right = 527.0
+offset_bottom = 176.0
+text = "Spyscopium"
+label_settings = SubResource("LabelSettings_67vl3")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Page1" unique_id=76480150]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 223.0
+offset_right = 654.0
+offset_bottom = 298.0
+text = "It starts at the north west with a triple threat of a star with a color so vibrant
+ it rivals the sun
+"
+label_settings = SubResource("LabelSettings_5nfw5")
+
+[node name="Label2" type="Label" parent="Page1" unique_id=775455694]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 308.0
+offset_right = 654.0
+offset_bottom = 383.0
+text = "Going south the color mellows out into a cold sector of space with
+ smaller footprint
+
+"
+label_settings = SubResource("LabelSettings_5nfw5")
+
+[node name="Label3" type="Label" parent="Page1" unique_id=556189045]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 393.0
+offset_right = 654.0
+offset_bottom = 494.0
+text = "Continuing north west from there the size shrinks even more to a speck
+ and the region becomes warm"
+label_settings = SubResource("LabelSettings_5nfw5")
+
+[node name="Label4" type="Label" parent="Page1" unique_id=2043625756]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 470.0
+offset_right = 654.0
+offset_bottom = 571.0
+text = "Lastly we go more south west and the color changes back to the mellow 
+color and grows even more in size until it's so big it's unimaginable
+"
+label_settings = SubResource("LabelSettings_5nfw5")
+
+[node name="Page2" parent="." unique_id=843439818 instance=ExtResource("1_fty7g")]
+visible = false
+layout_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="Page2" unique_id=1615740756]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("DrawableTexture2D_25xp6")
+
+[node name="PageName" type="Label" parent="Page2" unique_id=518610526]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 121.0
+offset_right = 527.0
+offset_bottom = 176.0
+text = "Neo Pisces"
+label_settings = SubResource("LabelSettings_67vl3")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Page2" unique_id=1284685680]
+z_index = 2
+layout_mode = 0
+offset_left = 109.99999
+offset_top = 201.99994
+offset_right = 199.99997
+offset_bottom = 227.99994
+rotation = 0.009119408
+text = "Start in the north west corner with a small red star
+
+Go west from there but dont lose altitude, there a big blue
+star should be
+
+Continue  to the south west and add a red star so big it dwarfs
+all previous ones
+
+Now go the most west that this constellation will experience and 
+add a star so bright it shines white while being a grain of sand on
+the map
+
+Now the finale go south west from there and a small red star should
+have its home be there
+"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="Page3" parent="." unique_id=196797660 instance=ExtResource("1_fty7g")]
+layout_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="Page3" unique_id=1199064559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("DrawableTexture2D_25xp6")
+
+[node name="PageName" type="Label" parent="Page3" unique_id=2103332147]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 121.0
+offset_right = 527.0
+offset_bottom = 176.0
+text = "Dave"
+label_settings = SubResource("LabelSettings_67vl3")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Page3" unique_id=1930535621]
+z_index = 2
+layout_mode = 0
+offset_left = 79.0
+offset_top = 219.0
+offset_right = 194.0
+offset_bottom = 245.0
+text = "Let's start with the most west star in the constellation a star
+with the size so gigantic its unimaginable a star that shines
+bright yellow
+
+From there we continue south east to a star so small that
+in comparison with the last it is but a speck of sand in the
+universe,  with the color of a fire.
+
+Then go north past the first star and there a giant so big 
+it feels unreal that shines with a cool blue glow
+
+Now go south east and there another star with the same 
+blue glow should be with a size smaller than the last one
+but still big.
+
+Now go to the far east and there a star which makes the
+last one feel like a dwarf shines with a red hot glow.
+
+Continue north west to the two twins where the top one 
+is of the same glow as the last star with a size so small 
+it feels like a pea.
+
+The last star shines with a white glow so bright it blinds 
+anyone who looks at it with a size so small it could be 
+mistaken for a grain of sand.
+"
+label_settings = SubResource("LabelSettings_p5lo7")
