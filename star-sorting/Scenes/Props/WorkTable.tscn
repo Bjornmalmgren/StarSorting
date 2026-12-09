@@ -3,6 +3,7 @@
 [ext_resource type="Material" uid="uid://fh8s1s2135gt" path="res://Scenes/ShaderTesting/materials/table.tres" id="1_rkodr"]
 [ext_resource type="Script" uid="uid://m8rrw0rb781d" path="res://Scripts/Props/WorkTable.cs" id="2_j2qfn"]
 [ext_resource type="PackedScene" uid="uid://dadhpiym6043w" path="res://Scenes/Props/Snapslot.tscn" id="2_vg5jm"]
+[ext_resource type="Script" uid="uid://cnpxxqr4njo03" path="res://Scripts/Props/WorkArea.cs" id="4_j2qfn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xxll"]
 resource_name = "table"
@@ -107,16 +108,29 @@ shape = SubResource("ConvexPolygonShape3D_kdc6b")
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="table2/CollisionBody" unique_id=1446165784]
 shape = SubResource("ConvexPolygonShape3D_og7hk")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=426016592]
+[node name="WorkArea" type="Node3D" parent="." unique_id=426016592 node_paths=PackedStringArray("interactPrompt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48591423, -0.046103112, 0.018643707)
+script = ExtResource("4_j2qfn")
+interactPrompt = NodePath("InteractPrompt")
 
-[node name="WorkArea" type="MeshInstance3D" parent="Node3D" unique_id=1027820627]
+[node name="WorkAreaMesh" type="MeshInstance3D" parent="WorkArea" unique_id=1027820627]
 transform = Transform3D(0.9990621, 0, 0.043300476, 0, 1, 0, -0.043300476, 0, 0.9990621, 0, 0, 0)
 mesh = SubResource("BoxMesh_25xp6")
 
-[node name="Area3D" type="Area3D" parent="Node3D" unique_id=1091204823]
+[node name="Area3D" type="Area3D" parent="WorkArea" unique_id=1091204823]
 transform = Transform3D(0.99906206, 0, 0.04330047, 0, 1, 0, -0.04330047, 0, 0.99906206, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Area3D" unique_id=1940823898]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorkArea/Area3D" unique_id=1940823898]
 transform = Transform3D(1, 0, -3.9860606e-07, 0, 1, 0, 3.9860606e-07, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_67vl3")
+
+[node name="InteractPrompt" type="Label3D" parent="WorkArea" unique_id=549802229]
+pixel_size = 0.002
+offset = Vector2(0, 80)
+billboard = 1
+no_depth_test = true
+render_priority = 2
+font_size = 17
+outline_size = 8
