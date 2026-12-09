@@ -16,7 +16,6 @@
 [ext_resource type="ArrayMesh" uid="uid://c3thd2tvtq81n" path="res://Assets/Floor03.fbx" id="12_mc473"]
 [ext_resource type="ArrayMesh" uid="uid://c1ba4uctkd3c4" path="res://Assets/Bookshelves.fbx" id="13_g5xx3"]
 [ext_resource type="ArrayMesh" uid="uid://pjixsc5qt4xr" path="res://Assets/BusyDesk/SM_BusyDesk.fbx" id="15_bf6ci"]
-[ext_resource type="ArrayMesh" uid="uid://q0ns0g5tuu0r" path="res://Assets/BusyDesk/Model/SM_BusyDesk.fbx" id="16_6e4tp"]
 [ext_resource type="ArrayMesh" uid="uid://cepnhx0h4cpyp" path="res://Assets/BeautyShelves/Model/beauty corner bookshelf.fbx" id="17_fvwcg"]
 [ext_resource type="Material" uid="uid://d1ws5etfcdt8k" path="res://Assets/Materials/BeautyShelves/M_beautyShelves.tres" id="18_pujgf"]
 [ext_resource type="Material" uid="uid://dnnrhwldka2i6" path="res://Materials/M_BusyDesk.tres" id="20_vj6jt"]
@@ -300,16 +299,12 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.93
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7041693, 3.161728, -0.19726557)
 size = Vector3(24.7052, 20, 26.647827)
 
-[node name="SmBusyDesk" type="MeshInstance3D" parent="." index="18" unique_id=796354813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9893546, 0.0038288084, -3.7118683)
-mesh = ExtResource("16_6e4tp")
-
-[node name="BeautyCornerBookshelf" type="MeshInstance3D" parent="." index="19" unique_id=1418486435]
+[node name="BeautyCornerBookshelf" type="MeshInstance3D" parent="." index="18" unique_id=1418486435]
 transform = Transform3D(99.96167, 2.768074, 1.2099673e-07, 4.4178453e-14, -4.371139e-06, 100, 2.768074, -99.96167, -4.369464e-06, 3.6931129, 0.10944664, -7.501217)
 mesh = ExtResource("17_fvwcg")
 surface_material_override/0 = ExtResource("18_pujgf")
 
-[node name="SmBusyDesk2" type="MeshInstance3D" parent="." index="20" unique_id=1420793837]
+[node name="SmBusyDesk2" type="MeshInstance3D" parent="." index="19" unique_id=1420793837]
 transform = Transform3D(1.195, 0, 0, 0, 1.195, 0, 0, 0, 1.195, 2.726077, 0.0038288832, -5.1377826)
 mesh = ExtResource("15_bf6ci")
 surface_material_override/0 = ExtResource("20_vj6jt")

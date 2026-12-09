@@ -1,9 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://ymbg3owlpkg6"]
 
-[ext_resource type="Shader" uid="uid://duruue4rscmtq" path="res://Shaders/OmniShader.gdshader" id="1_aa3k4"]
+[ext_resource type="Shader" uid="uid://0jr32lkgbg71" path="res://Shaders/OmniShader.gdshader" id="1_aa3k4"]
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_aa3k4")
-shader_parameter/BaseColor = Color(0, 0, 0, 1)
+shader_parameter/BaseColor = Color(0.78099513, 0.51033354, 0.14956391, 1)
 shader_parameter/UseColorTexture = false
+shader_parameter/Metallic = 1.0
+shader_parameter/UseMetallicTexture = false

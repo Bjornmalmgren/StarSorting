@@ -18,7 +18,6 @@ sky_material = ExtResource("7_0atyl")
 [sub_resource type="Environment" id="Environment_tlm5k"]
 background_mode = 2
 sky = SubResource("Sky_efgwt")
-tonemap_mode = 3
 
 [node name="MergedWorldTest" type="Node3D" unique_id=2018115536]
 
@@ -73,7 +72,7 @@ directional_shadow_mode = 0
 [node name="roof light" type="OmniLight3D" parent="Lighting" unique_id=1056057786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33178335, 8.014736, 0.6424949)
 light_color = Color(0.67058825, 0.4509804, 1, 1)
-light_energy = 3.126
+light_energy = 4.262
 light_size = 0.507
 shadow_enabled = true
 omni_range = 17.63487
@@ -113,6 +112,20 @@ light_color = Color(0.93333334, 0.4627451, 0, 1)
 light_size = 0.2
 shadow_enabled = true
 omni_range = 8.19246
+
+[node name="table light2" type="OmniLight3D" parent="Lighting" unique_id=1440315135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9045255, 0.9832159, -5.132188)
+light_color = Color(1, 0.78499997, 0.57, 1)
+light_energy = 0.767
+light_size = 0.242
+shadow_enabled = true
+
+[node name="table light3" type="OmniLight3D" parent="Lighting" unique_id=887874903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.027762, 0.965608, -4.7997913)
+light_color = Color(1, 0.78499997, 0.57, 1)
+light_energy = 0.767
+light_size = 0.242
+shadow_enabled = true
 
 [node name="TextureViewport" type="SubViewport" parent="." unique_id=1412702150]
 transparent_bg = true
