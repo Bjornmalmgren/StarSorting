@@ -24,7 +24,7 @@ public partial class Notes : CanvasLayer
     private WorkTable currentWorkTable;
     private bool isDragging;
     private Vector2 dragOffset;
-    private bool isWorkstationWindow = false;
+    private bool isStarmapWindow = false;
     private Line2D currentStroke;
 
     public override void _Ready()
@@ -60,19 +60,23 @@ public partial class Notes : CanvasLayer
     
 
    
-    public void SetWindowMode(bool workstationMode, int layerIndex = 10)
+    public void SetWindowMode(bool starmapMode, int layerIndex = 10)
     {
-        isWorkstationWindow = workstationMode;
+        isStarmapWindow = starmapMode;
         Layer = layerIndex;
         if (backgroundDimmer != null)
         {
-            backgroundDimmer.Visible = !workstationMode;
+            backgroundDimmer.Visible = !starmapMode;
         }
         if (noteRootControl == null)
         {
             return;
         }
-        if (isWorkstationWindow)
+        if (storedBookContainer != null)
+        {
+            storedBookContainer.Visible = !starmapMode;
+        }
+        if (isStarmapWindow)
         {
 
             noteRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
@@ -131,7 +135,7 @@ public partial class Notes : CanvasLayer
             return;
         }
 
-        if (isWorkstationWindow)
+        if (isStarmapWindow)
         {
             HandleWindowDragging(@event);
         }
