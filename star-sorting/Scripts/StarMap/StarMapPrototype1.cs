@@ -34,14 +34,14 @@ public partial class StarMapPrototype1 : Node3D
     public CanvasLayer GridOverlay;
 
     //Worktable exports
-   //[Export]
-   //WorkTable bookTable;
-   //[Export]
-   //Control storedBookContainer;
-   //[Export]
-   //Container bookButtonContainer;
+    [Export]
+    WorkTable bookTable;
+    //[Export]
+    //Control storedBookContainer;
+    //[Export]
+    //Container bookButtonContainer;
     //
-
+    
 
     [ExportCategory("Variables")]
     [Export] private Vector2 mapMinBounds = new Vector2(100, 0);
@@ -114,6 +114,7 @@ public partial class StarMapPrototype1 : Node3D
         //{
         //    bookTable.BooksChanged += RefreshBookButtons;
         //}
+        
 
         //sets camera position to middle of the starting grid
         camera.GlobalPosition = new Vector3(starMapGrid.GridSquares[currentGrid].BLCorner.X, starMapGrid.GridSquares[currentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
@@ -378,8 +379,14 @@ public partial class StarMapPrototype1 : Node3D
         {
             currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;
-        }
+            
 
+        }
+        if(InputManager.Instance.TabMenuPressed)
+        {
+            bookTable?.workArea?.ToggleStarmapNotes();
+            InputManager.Instance.TabMenuPressed = false;
+        }
         if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !currentlyDrawing)
         {
 
@@ -422,11 +429,13 @@ public partial class StarMapPrototype1 : Node3D
         currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
-       // if (storedBookContainer != null)
-       // {
-       //     storedBookContainer.Visible = false;
-       // }
-       // bookTable?.CloseAllBooks();
+        // if (storedBookContainer != null)
+        // {
+        //     storedBookContainer.Visible = false;
+        // }
+        // bookTable?.CloseAllBooks();
+        bookTable?.workArea?.CloseNotesUI();
+
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -445,6 +454,9 @@ public partial class StarMapPrototype1 : Node3D
         //}
         //
         //RefreshBookButtons();
+       
+       
+
         GetViewport().WarpMouse(mousePositionWhenExiting);
     }
     private void ClampCameraToMap()

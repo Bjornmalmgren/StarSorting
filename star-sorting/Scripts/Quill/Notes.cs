@@ -4,23 +4,35 @@ using System;
 public partial class Notes : CanvasLayer
 {
     [ExportGroup("UI References")]
-    [Export] private Control noteRootControl;
-    [Export] private ColorRect backgroundDimmer;
-    [Export] private Control storedBookContainer;
-    [Export] private Container bookButtonContainer;
+    [Export] 
+    private Control noteRootControl;
+    [Export] 
+    private ColorRect backgroundDimmer;
+    [Export] 
+    private Control storedBookContainer;
+    [Export] 
+    private Container bookButtonContainer;
 
     [ExportGroup("Drawing Setup")]
-    [Export] private SubViewport drawingViewport;
-    [Export] private Node2D strokeContainer;
-    [Export] private Color inkColor = new Color(0.15f, 0.1f, 0.08f);
-    [Export] private float brushSize = 4.0f;
+    [Export] 
+    private SubViewport drawingViewport;
+    [Export]
+    private Button eraseButton;
+    [Export] 
+    private Node2D strokeContainer;
+    [Export] 
+    private Color inkColor = new Color(0.15f, 0.1f, 0.08f);
+    [Export] 
+    private float brushSize = 4.0f;
 
     [ExportGroup("Window Settings")]
-    [Export] private Vector2 windowSize = new Vector2(420, 560);
-    [Export] private float minVisibleMargin = 80f;
+    [Export] 
+    private Vector2 windowSize = new Vector2(420, 560);
+    [Export] 
+    private float minVisibleMargin = 80f;// prevents the entire paper being moves off screen.
 
 
-   // private NotesData notesData;
+    private NoteData noteData;
     private WorkTable currentWorkTable;
     private bool isDragging;
     private Vector2 dragOffset;
@@ -42,21 +54,26 @@ public partial class Notes : CanvasLayer
             currentWorkTable.BooksChanged -= RefreshBookButtons;
         }
     }
-   // public void Initialize(NotesData data, WorkTable table = null)
-   // {
-   //     notesData = data;
-   //     currentWorkTable = table;
-   //
-   //     if (currentWorkTable != null)
-   //     {
-   //         currentWorkTable.BooksChanged += RefreshBookButtons;
-   //         RefreshBookButtons();
-   //     }
-   //
-   //     RebuildStrokesFromData();
-   // }
+    public void Initialize(NoteData data, WorkTable table = null)
+    {
+        noteData = data;
+        currentWorkTable = table;
+   
+        if (currentWorkTable != null)
+        {
+            currentWorkTable.BooksChanged += RefreshBookButtons;
+            RefreshBookButtons();
+        }
+   
+        RebuildStrokesFromData();
+    }
     
-
+    public void OnErasePressed()
+    {
+        noteData.Strokes.Clear();
+        currentStroke = null;
+        RebuildStrokesFromData();
+    }
     
 
    
@@ -76,6 +93,10 @@ public partial class Notes : CanvasLayer
         {
             storedBookContainer.Visible = !starmapMode;
         }
+        if(eraseButton != null)
+        {
+            eraseButton.Visible = !starmapMode;
+        }
         if (isStarmapWindow)
         {
 
@@ -93,6 +114,36 @@ public partial class Notes : CanvasLayer
             noteRootControl.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 
         }
+    }
+    private void RebuildStrokesFromData()
+    {
+        if (strokeContainer == null || noteData == null)
+        {
+            return;
+        }
+
+        foreach (Node child in strokeContainer.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        foreach (Vector2[] points in noteData.Strokes)
+        {
+            Line2D line = CreateStrokeLine();
+            line.Points = points;
+            strokeContainer.AddChild(line);
+        }
+    }
+    private Line2D CreateStrokeLine()
+    {
+        return new Line2D
+        {
+            Width = brushSize,
+            DefaultColor = inkColor,
+            BeginCapMode = Line2D.LineCapMode.Round,
+            EndCapMode = Line2D.LineCapMode.Round,
+            JointMode = Line2D.LineJointMode.Round
+        };
     }
     private void RefreshBookButtons()
     {
@@ -180,19 +231,13 @@ public partial class Notes : CanvasLayer
         {
             if (mb.Pressed)
             {
-                currentStroke = new Line2D
-                {
-                    Width = brushSize,
-                    DefaultColor = inkColor,
-                    BeginCapMode = Line2D.LineCapMode.Round,
-                    EndCapMode = Line2D.LineCapMode.Round,
-                    JointMode = Line2D.LineJointMode.Round
-                };
+                currentStroke = CreateStrokeLine();
                 strokeContainer.AddChild(currentStroke);
                 currentStroke.AddPoint(GetCanvasMousePosition());
             }
-            else
+            else if (currentStroke != null)
             {
+                noteData?.Strokes.Add(currentStroke.Points);
                 currentStroke = null;
             }
         }

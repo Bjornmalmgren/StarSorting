@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 public partial class WorkTable : Node3D
 {
+    public WorkArea workArea { get; private set; }
     public event Action BooksChanged;
     [Export] private Node3D slotsContainer;
 
@@ -13,7 +14,7 @@ public partial class WorkTable : Node3D
     public override void _Ready()
     {
         Node searchRoot = slotsContainer != null ? slotsContainer : this;
-
+        workArea = GetNodeOrNull<WorkArea>("WorkArea");
 
         foreach (Node node in searchRoot.FindChildren("*", recursive: true, owned: false))
         {

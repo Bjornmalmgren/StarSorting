@@ -31,7 +31,7 @@ points = PackedVector3Array(0.5, 2.1445389, 1.9714699, -0.5, 2.1445389, 1.971469
 
 [node name="observatory test scene_v2" parent="." unique_id=1615855448 instance=ExtResource("1_61tx4")]
 
-[node name="table2" parent="observatory test scene_v2" unique_id=469433593 instance=ExtResource("2_mcxj7")]
+[node name="Worktable" parent="observatory test scene_v2" unique_id=469433593 instance=ExtResource("2_mcxj7")]
 transform = Transform3D(0.98144186, 0, -0.1917601, 0, 1, 0, 0.1917601, 0, 0.98144186, 2.1828294, 0.99389696, 1.9656153)
 
 [node name="Player" parent="." unique_id=1506620306 node_paths=PackedStringArray("PauseMenu") instance=ExtResource("2_67l1d")]
@@ -46,7 +46,7 @@ ModelScale = 100.0
 
 [node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("bookTable") instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
-bookTable = NodePath("../observatory test scene_v2/table2")
+bookTable = NodePath("../observatory test scene_v2/Worktable")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1078991047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 14, -10)

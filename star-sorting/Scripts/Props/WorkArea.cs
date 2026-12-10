@@ -8,7 +8,8 @@ public partial class WorkArea : Node3D, IInteractable
     private PackedScene notesScene;
     [Export]
     private Label3D interactPrompt;
-
+    [Export] 
+    private NoteData notesData;
 
     public string PromptMessage => "Take notes";
     public bool CanInteract { get; set; } = true;
@@ -23,6 +24,7 @@ public partial class WorkArea : Node3D, IInteractable
         {
             GD.PrintErr("WorkArea expects its direct parent to be a WorkTable.");
         }
+        notesData ??= new NoteData();
     }
     public override void _ExitTree()
     {
@@ -41,18 +43,27 @@ public partial class WorkArea : Node3D, IInteractable
         GetTree().Root.AddChild(activeNotesUI);
         if (mode == UIMode.PopupWindow)
         {
-
+            activeNotesUI.Initialize(notesData, null);
             activeNotesUI.SetWindowMode(true);
-
+            
         }
         else
         {
-
+            activeNotesUI.Initialize(notesData, workTable);
             activeNotesUI.SetWindowMode(false);
 
         }
         
         GameEvents.Instance.ReadingEnded += CloseNotesUI;
+    }
+    public void ToggleStarmapNotes()
+    {
+        if (activeNotesUI == null)
+        {
+            OpenNotes(UIMode.PopupWindow);
+            return;
+        }
+        activeNotesUI.Visible = !activeNotesUI.Visible;
     }
     public void CloseNotesUI()
     {

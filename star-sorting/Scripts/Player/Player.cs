@@ -203,14 +203,14 @@ public partial class Player : CharacterBody3D
         Crosshair.Visible = false;
         //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
         //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
-        GD.Print("Tried operating starmap");
+      
     }
     public void StopOperatingStarmap()
     {
         GameEvents.Instance.EmitStarmapEnded();
         Crosshair.Visible = true;
         IsOperatingStarmap = false;
-        GD.Print("Tried leaving starmap");
+        
 
     }
 
