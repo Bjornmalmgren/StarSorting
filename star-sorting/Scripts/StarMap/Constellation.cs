@@ -42,7 +42,7 @@ public partial class Constellation : Node3D
     private Array<bool> starInCorrectPosition = new Array<bool>();
     private bool isConstellationDone = false;
 
-    float starPlacementLeniancy = 3.0f;
+    float starPlacementLeniancy = 1.0f;
 
 
     [Export]

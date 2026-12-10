@@ -630,11 +630,11 @@ public partial class ConstellationManager : Node3D
         switch (typeOfStar)
         {
             case StarType.Blue_Giant:
-                starSize = new Vector2(1.1f, 1.1f);
+                starSize = new Vector2(1f, 1f);
                 starColor = new Godot.Color(0f, 0f, 1f, 1);
                 break;
             case StarType.Blue_HyperGiant:
-                starSize = new Vector2(1.6f, 1.6f);
+                starSize = new Vector2(1.4f, 1.4f);
                 starColor = new Godot.Color(0f, 0f, 1f, 1);
                 break;
             case StarType.Red_Dwarf:
@@ -642,11 +642,11 @@ public partial class ConstellationManager : Node3D
                 starSize = new Vector2(0.5f, 0.5f);
                 break;
             case StarType.Red_Supergiant:
-                starSize = new Vector2(1.3f, 1.3f);
+                starSize = new Vector2(1.2f, 1.2f);
                 starColor = new Godot.Color(1f, 0f, 0f, 1);
                 break;
             case StarType.Thriple_Quasar:
-                starSize = new Vector2(1.8f, 1.8f);
+                starSize = new Vector2(1.6f, 1.6f);
                 starColor = Colors.Yellow;
                 break;
             case StarType.White_Dwarf:
