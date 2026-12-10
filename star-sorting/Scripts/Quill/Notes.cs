@@ -3,18 +3,29 @@ using System;
 
 public partial class Notes : CanvasLayer
 {
-    [Export]
-    private Control noteRootControl;
-    [Export] 
-    private TextureRect backgroundDimmer;
-    [Export] 
-    private Vector2 windowSize = new Vector2(420, 560);
-    [Export] 
-    private float minVisibleMargin = 80f;
+    [ExportGroup("UI References")]
+    [Export] private Control noteRootControl;
+    [Export] private ColorRect backgroundDimmer;
+    [Export] private Control storedBookContainer;
+    [Export] private Container bookButtonContainer;
 
+    [ExportGroup("Drawing Setup")]
+    [Export] private SubViewport drawingViewport;
+    [Export] private Node2D strokeContainer;
+    [Export] private Color inkColor = new Color(0.15f, 0.1f, 0.08f);
+    [Export] private float brushSize = 4.0f;
+
+    [ExportGroup("Window Settings")]
+    [Export] private Vector2 windowSize = new Vector2(420, 560);
+    [Export] private float minVisibleMargin = 80f;
+
+
+   // private NotesData notesData;
+    private WorkTable currentWorkTable;
     private bool isDragging;
     private Vector2 dragOffset;
-    private bool isWorkstationWindow = false;
+    private bool isStarmapWindow = false;
+    private Line2D currentStroke;
 
     public override void _Ready()
     {
@@ -24,19 +35,48 @@ public partial class Notes : CanvasLayer
         }
     }
 
-    public void SetWindowMode(bool workstationMode, int layerIndex = 10)
+    public override void _ExitTree()
     {
-        isWorkstationWindow = workstationMode;
+        if (currentWorkTable != null)
+        {
+            currentWorkTable.BooksChanged -= RefreshBookButtons;
+        }
+    }
+   // public void Initialize(NotesData data, WorkTable table = null)
+   // {
+   //     notesData = data;
+   //     currentWorkTable = table;
+   //
+   //     if (currentWorkTable != null)
+   //     {
+   //         currentWorkTable.BooksChanged += RefreshBookButtons;
+   //         RefreshBookButtons();
+   //     }
+   //
+   //     RebuildStrokesFromData();
+   // }
+    
+
+    
+
+   
+    public void SetWindowMode(bool starmapMode, int layerIndex = 10)
+    {
+        isStarmapWindow = starmapMode;
         Layer = layerIndex;
         if (backgroundDimmer != null)
         {
-            backgroundDimmer.Visible = !workstationMode;
+            backgroundDimmer.Visible = !starmapMode;
         }
         if (noteRootControl == null)
         {
             return;
         }
-        if (isWorkstationWindow)
+        if (storedBookContainer != null)
+        {
+            storedBookContainer.Visible = !starmapMode;
+        }
+        if (isStarmapWindow)
         {
 
             noteRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
@@ -54,19 +94,65 @@ public partial class Notes : CanvasLayer
 
         }
     }
-    private void OnNoteGuiInput(InputEvent @event)
+    private void RefreshBookButtons()
     {
-        if (!isWorkstationWindow || noteRootControl == null)
+        if (bookButtonContainer == null || currentWorkTable == null)
         {
             return;
         }
 
+        foreach (Node child in bookButtonContainer.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        foreach (Book book in currentWorkTable.PlacedBooks)
+        {
+            Button btn = new Button
+            {
+                Text = book.Data?.Title ?? book.Name
+            };
+            btn.Pressed += () => ToggleBook(book);
+            bookButtonContainer.AddChild(btn);
+        }
+    }
+
+    private void ToggleBook(Book book)
+    {
+        if (book.IsReadingOpen)
+        {
+            book.CloseReadingUI();
+        }
+        else
+        {
+            book.OpenInWorkstation();
+        }
+    }
+    private void OnNoteGuiInput(InputEvent @event)
+    {
+        if (noteRootControl == null)
+        {
+            return;
+        }
+
+        if (isStarmapWindow)
+        {
+            HandleWindowDragging(@event);
+        }
+        else
+        {
+            HandleDrawing(@event);
+        }
+    }
+    private void HandleWindowDragging(InputEvent @event)
+    {
         if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
         {
             if (mb.Pressed)
             {
                 isDragging = true;
                 dragOffset = noteRootControl.GetGlobalMousePosition() - noteRootControl.GlobalPosition;
+                Layer = 20; 
             }
             else
             {
@@ -82,5 +168,48 @@ public partial class Notes : CanvasLayer
             Vector2 maxPos = viewportSize - new Vector2(minVisibleMargin, minVisibleMargin);
             noteRootControl.GlobalPosition = targetPos.Clamp(minPos, maxPos);
         }
+    }
+    private void HandleDrawing(InputEvent @event)
+    {
+        if (strokeContainer == null || drawingViewport == null)
+        {
+            return;
+        }
+
+        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left)
+        {
+            if (mb.Pressed)
+            {
+                currentStroke = new Line2D
+                {
+                    Width = brushSize,
+                    DefaultColor = inkColor,
+                    BeginCapMode = Line2D.LineCapMode.Round,
+                    EndCapMode = Line2D.LineCapMode.Round,
+                    JointMode = Line2D.LineJointMode.Round
+                };
+                strokeContainer.AddChild(currentStroke);
+                currentStroke.AddPoint(GetCanvasMousePosition());
+            }
+            else
+            {
+                currentStroke = null;
+            }
+        }
+        else if (@event is InputEventMouseMotion && currentStroke != null)
+        {
+            Vector2 pos = GetCanvasMousePosition();
+            if (currentStroke.GetPointCount() == 0 || currentStroke.GetPointPosition(currentStroke.GetPointCount() - 1).DistanceTo(pos) > 2.0f)
+            {
+                currentStroke.AddPoint(pos);
+            }
+        }
+    }
+
+    private Vector2 GetCanvasMousePosition()
+    {
+        Vector2 localPos = noteRootControl.GetLocalMousePosition();
+        Vector2 normalizedPos = localPos / noteRootControl.Size;
+        return normalizedPos * drawingViewport.Size;
     }
 }

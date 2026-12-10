@@ -34,12 +34,12 @@ public partial class StarMapPrototype1 : Node3D
     public CanvasLayer GridOverlay;
 
     //Worktable exports
-    [Export]
-    WorkTable bookTable;
-    [Export]
-    Control storedBookContainer;
-    [Export]
-    Container bookButtonContainer;
+   //[Export]
+   //WorkTable bookTable;
+   //[Export]
+   //Control storedBookContainer;
+   //[Export]
+   //Container bookButtonContainer;
     //
 
 
@@ -105,15 +105,15 @@ public partial class StarMapPrototype1 : Node3D
         holdingStarLabel.Text = "";
 
 
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = false;
-        }
-
-        if (bookTable != null)
-        {
-            bookTable.BooksChanged += RefreshBookButtons;
-        }
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = false;
+        //}
+        //
+        //if (bookTable != null)
+        //{
+        //    bookTable.BooksChanged += RefreshBookButtons;
+        //}
 
         //sets camera position to middle of the starting grid
         camera.GlobalPosition = new Vector3(starMapGrid.GridSquares[currentGrid].BLCorner.X, starMapGrid.GridSquares[currentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
@@ -130,51 +130,51 @@ public partial class StarMapPrototype1 : Node3D
     }
     public override void _ExitTree()
     {
-        if (bookTable != null)
-        {
-            bookTable.BooksChanged -= RefreshBookButtons;
-        }
+        //if (bookTable != null)
+        //{
+        //    bookTable.BooksChanged -= RefreshBookButtons;
+        //}
     }
     //BOok overlay implementation
 
-    private void RefreshBookButtons()
-    {
-        if (bookButtonContainer == null || bookTable == null)
-            return;
-
-        // Clear old buttons
-        foreach (Node child in bookButtonContainer.GetChildren())
-        {
-            child.QueueFree();
-        }
-
-
-        foreach (Book book in bookTable.PlacedBooks)
-        {
-
-            Button btn = new Button
-            {
-                Text = book.Data?.Title ?? book.Name
-            };
-
-
-            btn.Pressed += () => ToggleBook(book);
-            bookButtonContainer.AddChild(btn);
-        }
-    }
-
-    private void ToggleBook(Book book)
-    {
-        if (book.IsReadingOpen)
-        {
-            book.CloseReadingUI();
-        }
-        else
-        {
-            book.OpenInWorkstation();
-        }
-    }
-
+    //private void RefreshBookButtons()
+    //{
+    //    if (bookButtonContainer == null || bookTable == null)
+    //        return;
+    //
+    //    // Clear old buttons
+    //    foreach (Node child in bookButtonContainer.GetChildren())
+    //    {
+    //        child.QueueFree();
+    //    }
+    //
+    //
+    //    foreach (Book book in bookTable.PlacedBooks)
+    //    {
+    //
+    //        Button btn = new Button
+    //        {
+    //            Text = book.Data?.Title ?? book.Name
+    //        };
+    //
+    //
+    //        btn.Pressed += () => ToggleBook(book);
+    //        bookButtonContainer.AddChild(btn);
+    //    }
+    //}
+    //
+    //private void ToggleBook(Book book)
+    //{
+    //    if (book.IsReadingOpen)
+    //    {
+    //        book.CloseReadingUI();
+    //    }
+    //    else
+    //    {
+    //        book.OpenInWorkstation();
+    //    }
+    //}
+    //
     // End of book overlay Implementation
     public void CreateOverlay()
     {
@@ -422,11 +422,11 @@ public partial class StarMapPrototype1 : Node3D
         currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = false;
-        }
-        bookTable?.CloseAllBooks();
+       // if (storedBookContainer != null)
+       // {
+       //     storedBookContainer.Visible = false;
+       // }
+       // bookTable?.CloseAllBooks();
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -439,12 +439,12 @@ public partial class StarMapPrototype1 : Node3D
         OperateStarMap = true;
         camera.Current = true;
         starHolder.Visible = true;
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = true;
-        }
-
-        RefreshBookButtons();
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = true;
+        //}
+        //
+        //RefreshBookButtons();
         GetViewport().WarpMouse(mousePositionWhenExiting);
     }
     private void ClampCameraToMap()
