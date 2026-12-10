@@ -24,7 +24,13 @@ public partial class WorkArea : Node3D, IInteractable
             GD.PrintErr("WorkArea expects its direct parent to be a WorkTable.");
         }
     }
-
+    public override void _ExitTree()
+    {
+        if (!Engine.IsEditorHint() && GameEvents.Instance != null)
+        {
+            GameEvents.Instance.ReadingEnded -= CloseNotesUI;
+        }
+    }
     public void OpenNotes(UIMode mode = UIMode.FullScreen)
     {
         if (activeNotesUI != null || notesScene == null)
@@ -46,21 +52,21 @@ public partial class WorkArea : Node3D, IInteractable
 
         }
         
-        GameEvents.Instance.ReadingEnded += CloseReadingUI;
+        GameEvents.Instance.ReadingEnded += CloseNotesUI;
     }
-    public void CloseReadingUI()
+    public void CloseNotesUI()
     {
 
         if (activeNotesUI != null)
         {
             //saves the page the book was on
-            
+            workTable?.CloseAllBooks();
             activeNotesUI.QueueFree();
             activeNotesUI = null;
         }
         if (GameEvents.Instance != null)
         {
-            GameEvents.Instance.ReadingEnded -= CloseReadingUI;
+            GameEvents.Instance.ReadingEnded -= CloseNotesUI;
         }
     }
 

@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d13dukw5nu52u" path="res://Scripts/Quill/Notes.cs" id="1_g4gf7"]
 
-[node name="Notes" type="CanvasLayer" unique_id=707418294]
+[node name="Notes" type="CanvasLayer" unique_id=707418294 node_paths=PackedStringArray("noteRootControl", "backgroundDimmer", "storedBookContainer", "bookButtonContainer", "drawingViewport", "strokeContainer")]
 script = ExtResource("1_g4gf7")
+noteRootControl = NodePath("FullscreenOverlay/NotesRoot")
+backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
+storedBookContainer = NodePath("FullscreenOverlay/BookListContainer")
+bookButtonContainer = NodePath("FullscreenOverlay/BookListContainer/VBoxContainer")
+drawingViewport = NodePath("FullscreenOverlay/NotesRoot/SubViewportContainer/DrawingViewport")
+strokeContainer = NodePath("FullscreenOverlay/NotesRoot/SubViewportContainer/DrawingViewport/StrokeContainer")
 
 [node name="FullscreenOverlay" type="Control" parent="." unique_id=2085594135]
 layout_mode = 3
@@ -22,3 +28,84 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5019608)
+
+[node name="NotesRoot" type="Control" parent="FullscreenOverlay" unique_id=1737478744]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PaperBackground" type="TextureRect" parent="FullscreenOverlay/NotesRoot" unique_id=554126481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="FullscreenOverlay/NotesRoot" unique_id=1070043079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="DrawingViewport" type="SubViewport" parent="FullscreenOverlay/NotesRoot/SubViewportContainer" unique_id=1149048485]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1000, 1000)
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="StrokeContainer" type="Node2D" parent="FullscreenOverlay/NotesRoot/SubViewportContainer/DrawingViewport" unique_id=152252420]
+
+[node name="BookListContainer" type="Control" parent="FullscreenOverlay" unique_id=1991223418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="FullscreenOverlay/BookListContainer" unique_id=1390860609]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -141.0
+offset_top = -257.0
+offset_right = -70.0
+offset_bottom = -234.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 23
+text = "Booklist"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FullscreenOverlay/BookListContainer" unique_id=232699446]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -234.0
+grow_horizontal = 0
+grow_vertical = 0
