@@ -1,4 +1,6 @@
 using Godot;
+using Godot.Collections;
+//using static System.Runtime.InteropServices.JavaScript.JSType;
 
 [Tool]
 [GlobalClass]
@@ -56,6 +58,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
         defaultCollisionLayer = CollisionLayer;
         defaultCollisionMask = CollisionMask;
+        
 
     }
     public override void _ExitTree()
@@ -111,6 +114,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
 
     }
+
 
     //Dynamic collision resizing
     private void FitCollisionToModel(Node modelRoot)
@@ -266,6 +270,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
         }
         activeBookUI.Initialize(Data);
+        
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
     }
     public void CloseReadingUI()

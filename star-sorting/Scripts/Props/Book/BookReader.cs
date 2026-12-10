@@ -39,8 +39,10 @@ public partial class BookReader : CanvasLayer
     private Vector2 dragOffset;
 
     private Texture2D coverPageTexture;
-    private List<Control> pages = new();
+    
+    public List<Control> pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
+    private int currentConstellation = 0;
     public void Initialize(BookData data)
     {
         if (data == null)
@@ -75,6 +77,20 @@ public partial class BookReader : CanvasLayer
                 pages[i].Reparent(targetViewport);
 
                 pages[i].Visible = false;
+                //get the blackouts in each page and make the correct ones visible
+                //currently only works if each books has the same amount of pages as constellations and unlocks every book
+                //will need redesign later
+                foreach(var child in pages[i].GetChildren())
+                {
+                    //its going to be hardcoded for now
+                    if(child.Name == "PageBlackout" && i == currentConstellation)
+                    {
+                        (child as TextureRect).Visible = false;
+                    }else if(currentConstellation == 1 && i == 2 && child.Name == "PageBlackout")
+                    {
+                        (child as TextureRect).Visible = false;
+                    }
+                }
             }
 
             contentRoot.QueueFree();
@@ -84,12 +100,20 @@ public partial class BookReader : CanvasLayer
         CurrentState = data.LeftAtPage;
         UpdateBookDisplay();
     }
+    public void UnlockNextConstellationPage(int nextConstellation)
+    {
+        currentConstellation = nextConstellation;
+    }
+
+
     public override void _Ready()
     {
         if (bookRootControl != null)
         {
             bookRootControl.GuiInput += OnBookGuiInput;
+            GameProgression.Instance.NewConstellationUnlocked += UnlockNextConstellationPage;
         }
+        currentConstellation = GameProgression.Instance.GetCurrentConstellation();
     }
     public override void _Process(double delta)
     {

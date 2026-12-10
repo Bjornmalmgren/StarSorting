@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
-[ext_resource type="Resource" uid="uid://bt87c1pychol0" path="res://Scenes/BookPrototype/CelestialCartography99.tres" id="11_kxll0"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -166,9 +165,3 @@ mesh = SubResource("BoxMesh_67vl3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WallBlocker/MeshInstance3D/StaticBody3D" unique_id=1549912496]
 shape = SubResource("ConvexPolygonShape3D_mcxj7")
-
-[node name="Celestial Cartography 99" parent="." unique_id=402176296 instance=ExtResource("3_efgwt")]
-transform = Transform3D(0.044602808, 0, -0.9990048, 0, 1, 0, 0.9990048, 0, 0.044602808, 2.913129, 0.7839783, -5.309956)
-Data = ExtResource("11_kxll0")
-ModelRotationDegrees = Vector3(-90, 90, 0)
-ModelScale = 100.0

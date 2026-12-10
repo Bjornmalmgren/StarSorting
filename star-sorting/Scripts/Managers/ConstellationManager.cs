@@ -661,10 +661,9 @@ public partial class ConstellationManager : Node3D
 
     public void CheckCorrectPosition(int StarIndex)
     {
-        foreach (var constellation in constellations)
-        {
-            constellation.CheckCorrectPositions((Stars[StarIndex] as StarPrototype).TypeOfStar, Stars[StarIndex].GlobalPosition, StarIndex);
-        }
+
+        constellations[GameProgression.Instance.GetCurrentConstellation()].CheckCorrectPositions((Stars[StarIndex] as StarPrototype).TypeOfStar, Stars[StarIndex].GlobalPosition, StarIndex);
+        
     }
 
 

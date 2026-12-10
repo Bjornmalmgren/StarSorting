@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://tkjepy7yldrw"]
 
-[ext_resource type="Texture2D" uid="uid://cbmmearrvebwc" path="res://Scenes/ImagePrototype/Constellation1.png" id="1_bpodr"]
 [ext_resource type="PackedScene" uid="uid://bk3pke0x72hv0" path="res://Scenes/BookPrototype/BookTemplate.tscn" id="1_dlhl3"]
-[ext_resource type="Texture2D" uid="uid://b05n72nybgr7u" path="res://Scenes/ImagePrototype/Constellation2.png" id="2_bpodr"]
-[ext_resource type="Texture2D" uid="uid://ccbcaxaftpogh" path="res://Scenes/ImagePrototype/Constellation3.png" id="3_bpodr"]
+[ext_resource type="Texture2D" uid="uid://dc2h4l0yl1l4h" path="res://Images/CompleteConstellation1.png" id="2_n6d7a"]
+[ext_resource type="Texture2D" uid="uid://c81q7kvxpmag4" path="res://Images/CompleteConstellation2.png" id="3_ccsj3"]
+[ext_resource type="Texture2D" uid="uid://cpbb6gi80qkvs" path="res://Images/RightConstellation2.png" id="4_syqce"]
+[ext_resource type="Texture2D" uid="uid://7uhtsadyjaaw" path="res://Images/CompleteConstellation3.png" id="5_cbcoe"]
 
 [sub_resource type="DrawableTexture2D" id="DrawableTexture2D_25xp6"]
 
@@ -14,7 +15,14 @@ font_color = Color(0, 0, 0, 1)
 font_size = 40
 font_color = Color(0, 0, 0, 1)
 
-[node name="CelestialCartographyPages" type="Control" unique_id=24946020]
+[sub_resource type="Gradient" id="Gradient_n1k6e"]
+offsets = PackedFloat32Array(0.8614458, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dlhl3"]
+gradient = SubResource("Gradient_n1k6e")
+
+[node name="CelestialCartographyPages2" type="Control" unique_id=24946020]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 498.0
@@ -33,13 +41,12 @@ grow_vertical = 2
 texture = SubResource("DrawableTexture2D_25xp6")
 
 [node name="Label2" type="Label" parent="Page1" unique_id=2027400310]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 207.0
-offset_top = 376.0
-offset_right = 322.0
-offset_bottom = 402.0
+offset_left = 204.0
+offset_top = 356.0
+offset_right = 319.0
+offset_bottom = 382.0
 text = "Thriple Quasar"
 label_settings = SubResource("LabelSettings_p5lo7")
 
@@ -59,41 +66,45 @@ offset_left = 126.0
 offset_top = 327.0
 offset_right = 577.0
 offset_bottom = 727.0
-texture = ExtResource("1_bpodr")
+texture = ExtResource("2_n6d7a")
 expand_mode = 1
 
 [node name="Label3" type="Label" parent="Page1" unique_id=1959730]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 352.0
-offset_top = 420.0
-offset_right = 442.0
-offset_bottom = 446.0
+offset_left = 404.0
+offset_top = 441.0
+offset_right = 494.0
+offset_bottom = 467.0
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label4" type="Label" parent="Page1" unique_id=170484866]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 209.0
-offset_top = 636.0
-offset_right = 299.0
-offset_bottom = 662.0
+offset_left = 218.0
+offset_top = 603.0
+offset_right = 308.0
+offset_bottom = 629.0
 text = "Blue Giant"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label5" type="Label" parent="Page1" unique_id=686929254]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 392.0
-offset_top = 639.0
-offset_right = 517.0
-offset_bottom = 665.0
+offset_left = 489.0
+offset_top = 612.0
+offset_right = 614.0
+offset_bottom = 638.0
 text = "Blue Hypergiant"
 label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="PageBlackout" type="TextureRect" parent="Page1" unique_id=2094526556]
+visible = false
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_dlhl3")
 
 [node name="Page2" parent="." unique_id=843439818 instance=ExtResource("1_dlhl3")]
 visible = false
@@ -124,30 +135,28 @@ offset_left = 126.0
 offset_top = 327.0
 offset_right = 577.0
 offset_bottom = 727.0
-texture = ExtResource("2_bpodr")
+texture = ExtResource("3_ccsj3")
 expand_mode = 1
 
 [node name="Label2" type="Label" parent="Page2" unique_id=1284685680]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 180.00002
-offset_top = 419.99997
-offset_right = 270.0
-offset_bottom = 445.99997
+offset_left = 185.0
+offset_top = 394.99997
+offset_right = 275.0
+offset_bottom = 420.99997
 rotation = 0.009119408
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label3" type="Label" parent="Page2" unique_id=916917013]
-visible = false
 z_index = 2
 layout_mode = 0
-offset_left = 454.0
-offset_top = 374.0
-offset_right = 544.0
-offset_bottom = 400.0
-text = "Blue Giant"
+offset_left = 228.0
+offset_top = 747.0
+offset_right = 473.0
+offset_bottom = 773.0
+text = "Press Q in the Star Map to draw"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label4" type="Label" parent="Page2" unique_id=2063259914]
@@ -163,6 +172,99 @@ text = "Red SuperGiant"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label5" type="Label" parent="Page2" unique_id=333985313]
+z_index = 2
+layout_mode = 0
+offset_left = 114.999985
+offset_top = 535.0
+offset_right = 211.99998
+offset_bottom = 561.0
+rotation = 0.009119408
+text = "White Dwarf"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="Label6" type="Label" parent="Page2" unique_id=43340520]
+z_index = 2
+layout_mode = 0
+offset_left = 262.99997
+offset_top = 632.99994
+offset_right = 352.99997
+offset_bottom = 658.99994
+rotation = 0.009119408
+text = "Red Dwarf"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="PageBlackout" type="TextureRect" parent="Page2" unique_id=513816008]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_dlhl3")
+
+[node name="Page3" parent="." unique_id=1132565589 instance=ExtResource("1_dlhl3")]
+visible = false
+layout_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="Page3" unique_id=2121174565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("DrawableTexture2D_25xp6")
+
+[node name="Label" type="Label" parent="Page3" unique_id=916694379]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 121.0
+offset_right = 527.0
+offset_bottom = 176.0
+text = "Neo Pisces"
+label_settings = SubResource("LabelSettings_67vl3")
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Page3" unique_id=522743132]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 327.0
+offset_right = 577.0
+offset_bottom = 727.0
+texture = ExtResource("4_syqce")
+expand_mode = 1
+
+[node name="Label2" type="Label" parent="Page3" unique_id=1488233451]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 180.00002
+offset_top = 419.99997
+offset_right = 270.0
+offset_bottom = 445.99997
+rotation = 0.009119408
+text = "Red Dwarf"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="Label3" type="Label" parent="Page3" unique_id=1017422338]
+z_index = 2
+layout_mode = 0
+offset_left = 421.0
+offset_top = 320.0
+offset_right = 511.0
+offset_bottom = 346.0
+text = "Blue Giant"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="Label4" type="Label" parent="Page3" unique_id=2127476484]
+z_index = 2
+layout_mode = 0
+offset_left = 509.99997
+offset_top = 493.99994
+offset_right = 631.0
+offset_bottom = 519.99994
+rotation = 0.009119408
+text = "Red SuperGiant"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="Label5" type="Label" parent="Page3" unique_id=605803231]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -174,7 +276,7 @@ rotation = 0.009119408
 text = "White Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label6" type="Label" parent="Page2" unique_id=43340520]
+[node name="Label6" type="Label" parent="Page3" unique_id=1835714076]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -186,11 +288,27 @@ rotation = 0.009119408
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Page3" parent="." unique_id=196797660 instance=ExtResource("1_dlhl3")]
+[node name="Label7" type="Label" parent="Page3" unique_id=839402848]
+z_index = 2
+layout_mode = 0
+offset_left = 228.0
+offset_top = 747.0
+offset_right = 473.0
+offset_bottom = 773.0
+text = "Press Q in the Star Map to draw"
+label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="PageBlackout" type="TextureRect" parent="Page3" unique_id=982562361]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_dlhl3")
+
+[node name="Page4" parent="." unique_id=196797660 instance=ExtResource("1_dlhl3")]
 visible = false
 layout_mode = 1
 
-[node name="TextureRect" type="TextureRect" parent="Page3" unique_id=1199064559]
+[node name="TextureRect" type="TextureRect" parent="Page4" unique_id=1199064559]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -199,7 +317,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("DrawableTexture2D_25xp6")
 
-[node name="Label" type="Label" parent="Page3" unique_id=2103332147]
+[node name="Label" type="Label" parent="Page4" unique_id=2103332147]
 layout_mode = 0
 offset_left = 180.0
 offset_top = 121.0
@@ -209,27 +327,41 @@ text = "Dave"
 label_settings = SubResource("LabelSettings_67vl3")
 horizontal_alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="Page3" unique_id=416487930]
+[node name="TextureRect2" type="TextureRect" parent="Page4" unique_id=416487930]
 layout_mode = 0
-offset_left = 126.0
-offset_top = 327.0
-offset_right = 577.0
-offset_bottom = 727.0
-texture = ExtResource("3_bpodr")
+offset_left = 116.0
+offset_top = 200.0
+offset_right = 567.0
+offset_bottom = 600.0
+texture = ExtResource("5_cbcoe")
 expand_mode = 1
 
-[node name="Label2" type="Label" parent="Page3" unique_id=1930535621]
-visible = false
+[node name="Label2" type="Label" parent="Page4" unique_id=1930535621]
 z_index = 2
 layout_mode = 0
-offset_left = 142.0
-offset_top = 477.0
-offset_right = 232.0
-offset_bottom = 503.0
-text = "Thriple Quasar"
+offset_left = 109.0
+offset_top = 611.0
+offset_right = 224.0
+offset_bottom = 637.0
+text = "Let's start with the most west star in the constellation a star
+with the size so gigantic its unimaginable a star that shines
+bright yellow
+
+From there we continue south east to a star so small that
+in comparison with the last it is but a speck of sand in the
+universe,  with the color of a fire.
+
+Then go north past the first star and there a giant so big 
+it feels unreal that shines with a cool blue glow
+
+Now go south east and there another star with the same 
+blue glow should be with a size smaller than the last one
+but still big.
+
+"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label3" type="Label" parent="Page3" unique_id=803649782]
+[node name="Label3" type="Label" parent="Page4" unique_id=803649782]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -240,7 +372,7 @@ offset_bottom = 609.0
 text = "Blue Giant"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label4" type="Label" parent="Page3" unique_id=102315511]
+[node name="Label4" type="Label" parent="Page4" unique_id=102315511]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -251,7 +383,7 @@ offset_bottom = 521.0
 text = "White Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label5" type="Label" parent="Page3" unique_id=615909993]
+[node name="Label5" type="Label" parent="Page4" unique_id=615909993]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -262,7 +394,7 @@ offset_bottom = 406.0
 text = "Blue Hypergiant"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label6" type="Label" parent="Page3" unique_id=179672304]
+[node name="Label6" type="Label" parent="Page4" unique_id=179672304]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -273,7 +405,7 @@ offset_bottom = 707.0
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label7" type="Label" parent="Page3" unique_id=1664106029]
+[node name="Label7" type="Label" parent="Page4" unique_id=1664106029]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -284,7 +416,7 @@ offset_bottom = 417.0
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
-[node name="Label8" type="Label" parent="Page3" unique_id=24318807]
+[node name="Label8" type="Label" parent="Page4" unique_id=24318807]
 visible = false
 z_index = 2
 layout_mode = 0
@@ -294,3 +426,9 @@ offset_right = 574.0
 offset_bottom = 676.0
 text = "Red SuperGiant"
 label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="PageBlackout" type="TextureRect" parent="Page4" unique_id=1269661352]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_dlhl3")

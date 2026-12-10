@@ -141,6 +141,7 @@ public partial class Constellation : Node3D
 
             GameEvents.Instance.EmitConstellationDone(OrderToDrawBetweenStars, CorrectPositions, correctStarsInConstellation);
             isConstellationDone = true;
+            GameProgression.Instance.NextConstellation();
         }
 
 

@@ -253,6 +253,7 @@ public partial class StarMapPrototype1 : Node3D
 
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
+    
                 (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
                 CurrentlyHeldStar = null;
                 InputManager.Instance.MouseLeftJustPressed = false;

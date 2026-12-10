@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameEvents="*uid://dlaqp67hbw4ad"
 InputManager="*uid://bmhav3lf5adx1"
+GameProgression="*uid://dqrhky1g1j1ky"
 
 [display]
 
@@ -26,6 +27,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
