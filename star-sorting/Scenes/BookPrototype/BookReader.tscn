@@ -12,7 +12,7 @@ viewport_path = NodePath("LeftSubviewport")
 [sub_resource type="ViewportTexture" id="ViewportTexture_25xp6"]
 viewport_path = NodePath("RightSubviewport")
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "leftPageRect", "rightPageRect", "prevButton", "nextButton", "pinPage")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "leftPageRect", "rightPageRect", "prevButton", "nextButton", "pinPageLeft", "pinPageRight")]
 layer = 3
 script = ExtResource("1_rrtj1")
 bookRootControl = NodePath("FullscreenOverlay/BookRoot")
@@ -24,7 +24,8 @@ leftPageRect = NodePath("FullscreenOverlay/BookRoot/LeftTexture")
 rightPageRect = NodePath("FullscreenOverlay/BookRoot/RightTexture")
 prevButton = NodePath("FullscreenOverlay/BookRoot/ButtonPrevious")
 nextButton = NodePath("FullscreenOverlay/BookRoot/ButtonNext")
-pinPage = NodePath("FullscreenOverlay/BookRoot/PinPageLeft")
+pinPageLeft = NodePath("FullscreenOverlay/BookRoot/PinPageLeft")
+pinPageRight = NodePath("FullscreenOverlay/BookRoot/PinPageRight")
 
 [node name="LeftSubviewport" type="SubViewport" parent="." unique_id=123509638]
 disable_3d = true

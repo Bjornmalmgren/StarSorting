@@ -11,7 +11,7 @@ public partial class WorkArea : Node3D, IInteractable
     [Export] 
     private NoteData notesData;
 
-    public string PromptMessage => "Take notes";
+    public string PromptMessage => "Scratchpad";
     public bool CanInteract { get; set; } = true;
 
 

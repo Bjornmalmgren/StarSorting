@@ -17,7 +17,12 @@ public partial class Player : CharacterBody3D
     public CanvasLayer PauseMenu;
 
     [Export]
-    public CanvasLayer Crosshair;
+    public CanvasLayer PlayerUI;
+
+    [Export]
+    public RichTextLabel PlayerInteractLabel;
+    [Export]
+    public RichTextLabel PlayerPickupLabel;
 
     [ExportCategory("Variables")]
     [Export]
@@ -82,6 +87,30 @@ public partial class Player : CharacterBody3D
 
         Velocity = velocity;
         MoveAndSlide();
+        string interactText = null;
+        string pickupText = null;
+        if (heldItem != null)
+        {
+            interactText = "Press F to interact with held item";
+            pickupText = PlayerInteractor.CurrentSnapSlot != null? "Press LMB to place held item": "Press LMB to drop held item";
+        }
+        else
+        {
+            if (PlayerInteractor.CurrentInteractable != null)
+            {
+                interactText = "Press F to interact with item";
+            }
+
+            if (PlayerInteractor.CurrentPickable != null)
+            {
+                pickupText = "Press LMB to pick up item";
+            }
+        }
+        PlayerInteractLabel.Text = interactText ?? "";
+        PlayerInteractLabel.Visible = interactText != null;
+
+        PlayerPickupLabel.Text = pickupText ?? "";
+        PlayerPickupLabel.Visible = pickupText != null;
     }
 
     public override void _Input(InputEvent @event)
@@ -200,7 +229,7 @@ public partial class Player : CharacterBody3D
     public void StartOperatingStarmap()
     {
         IsOperatingStarmap = true;
-        Crosshair.Visible = false;
+        PlayerUI.Visible = false;
         //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
         //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
       
@@ -208,7 +237,7 @@ public partial class Player : CharacterBody3D
     public void StopOperatingStarmap()
     {
         GameEvents.Instance.EmitStarmapEnded();
-        Crosshair.Visible = true;
+        PlayerUI.Visible = true;
         IsOperatingStarmap = false;
         
 
@@ -219,7 +248,7 @@ public partial class Player : CharacterBody3D
     //Reading code
     public void StartReading()
     {
-        Crosshair.Visible = false;
+        PlayerUI.Visible = false;
         IsReading = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -227,7 +256,7 @@ public partial class Player : CharacterBody3D
     public void StopReading()
     {
         GameEvents.Instance.EmitReadingEnded();
-        Crosshair.Visible = true;
+        PlayerUI.Visible = true;
         IsReading = false;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
