@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System.Collections.Generic;
 
 public enum UIMode
@@ -77,23 +78,22 @@ public partial class BookReader : CanvasLayer
                 pages[i].Reparent(targetViewport);
 
                 pages[i].Visible = false;
-                //get the blackouts in each page and make the correct ones visible
-                //currently only works if each books has the same amount of pages as constellations and unlocks every book
-                //will need redesign later
-                foreach(var child in pages[i].GetChildren())
+
+
+                
+            }
+            //handles the blackout of pages
+            for (int i = 0; i < GameProgression.Instance.ConstellationsPages.Count; i++)
+            {
+                if (GameProgression.Instance.ConstellationsPages[i].X == currentConstellation || GameProgression.Instance.ConstellationsPages[i].X < currentConstellation)
                 {
-                    //its going to be hardcoded for now
-                    if(child.Name == "PageBlackout" && i == currentConstellation)
-                    {
-                        (child as TextureRect).Visible = false;
-                    }else if(currentConstellation == 1 && i == 2 && child.Name == "PageBlackout")
-                    {
-                        (child as TextureRect).Visible = false;
-                    }
+
+                    var blackoutChild = pages[i].FindChild("PageBlackout");
+                    (blackoutChild as TextureRect).Visible = false;
                 }
             }
 
-            contentRoot.QueueFree();
+                contentRoot.QueueFree();
         }
 
 

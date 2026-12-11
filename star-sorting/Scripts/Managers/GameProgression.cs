@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 public partial class GameProgression : Node
@@ -7,12 +8,21 @@ public partial class GameProgression : Node
 
     [Signal]
     public delegate void NewConstellationUnlockedEventHandler(int nextConstellation);
+
+    //key is const
+    public Array<Vector2> ConstellationsPages = new Array<Vector2>();
     int currentConstellation = 0;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
         Instance = this;
+
+        //hardcoded for now
+        ConstellationsPages.Add(new Vector2(0, 0));
+        ConstellationsPages.Add(new Vector2(1, 1));
+        ConstellationsPages.Add(new Vector2(1, 2));
+        ConstellationsPages.Add(new Vector2(2, 3));
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
