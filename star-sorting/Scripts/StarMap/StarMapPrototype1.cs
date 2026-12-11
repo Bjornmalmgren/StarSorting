@@ -32,6 +32,8 @@ public partial class StarMapPrototype1 : Node3D
     public ConstellationManager ConstellationManager;
     [Export]
     public CanvasLayer GridOverlay;
+    [Export]
+    public CanvasLayer StarmapUI;
 
     //Worktable exports
     [Export]
@@ -489,7 +491,7 @@ public partial class StarMapPrototype1 : Node3D
         //}
         bookTable?.CloseAllBooks();
         bookTable?.workArea?.CloseNotesUI();
-
+        StarmapUI.Visible = false;
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -506,9 +508,9 @@ public partial class StarMapPrototype1 : Node3D
         //{
         //    storedBookContainer.Visible = true;
         //}
-        
+
         //RefreshBookButtons();
-       
+        StarmapUI.Visible = true;
        
 
         GetViewport().WarpMouse(mousePositionWhenExiting);

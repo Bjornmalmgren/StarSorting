@@ -31,18 +31,17 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay", "storedBookContainer", "bookButtonContainer")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay", "StarmapUI")]
 script = ExtResource("1_6usu6")
 starMapGrid = NodePath("StarMapGrid")
 camera = NodePath("Camera3D")
-gridLabel = NodePath("CanvasLayer/BesideMouse/GridLabel")
-holdingStarLabel = NodePath("CanvasLayer/BesideMouse/StarHoldingLabel")
-starHolder = NodePath("CanvasLayer/BesideMouse")
-drawSystem = NodePath("CanvasLayer/CanvasDraw")
+gridLabel = NodePath("StarmapUI/BesideMouse/GridLabel")
+holdingStarLabel = NodePath("StarmapUI/BesideMouse/StarHoldingLabel")
+starHolder = NodePath("StarmapUI/BesideMouse")
+drawSystem = NodePath("StarmapUI/CanvasDraw")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
-storedBookContainer = NodePath("BooklistLayer/BookListContainer")
-bookButtonContainer = NodePath("BooklistLayer/BookListContainer/VBoxContainer")
+StarmapUI = NodePath("StarmapUI")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
@@ -134,32 +133,49 @@ area_range = 15.0
 area_attenuation = 0.0
 area_size = Vector2(114.23535, 56)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=508111353]
+[node name="StarmapUI" type="CanvasLayer" parent="." unique_id=508111353]
 layer = 6
+visible = false
 
-[node name="BesideMouse" type="Sprite2D" parent="CanvasLayer" unique_id=1864029889]
+[node name="BesideMouse" type="Sprite2D" parent="StarmapUI" unique_id=1864029889]
 visible = false
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_1k2ha")
 
-[node name="GridLabel" type="Label" parent="CanvasLayer/BesideMouse" unique_id=1515303695]
+[node name="GridLabel" type="Label" parent="StarmapUI/BesideMouse" unique_id=1515303695]
 offset_left = 102.66667
 offset_top = -34.666668
 offset_right = 142.66667
 offset_bottom = -11.666668
 label_settings = SubResource("LabelSettings_1k2ha")
 
-[node name="StarHoldingLabel" type="Label" parent="CanvasLayer/BesideMouse" unique_id=1001955539]
+[node name="StarHoldingLabel" type="Label" parent="StarmapUI/BesideMouse" unique_id=1001955539]
 offset_left = 100.0
 offset_top = -13.333333
 offset_right = 140.0
 offset_bottom = 20.666668
 label_settings = SubResource("LabelSettings_g7wuw")
 
-[node name="CanvasDraw" parent="CanvasLayer" unique_id=2129074521 node_paths=PackedStringArray("camera", "starMap") instance=ExtResource("4_3ghi2")]
+[node name="CanvasDraw" parent="StarmapUI" unique_id=2129074521 node_paths=PackedStringArray("camera", "starMap") instance=ExtResource("4_3ghi2")]
 position = Vector2(-3, 2)
 camera = NodePath("../../Camera3D")
 starMap = NodePath("../..")
+
+[node name="QuillLabel" type="Label" parent="StarmapUI" unique_id=234525325]
+z_index = 2
+offset_left = 18.0
+offset_top = 63.0
+offset_right = 235.0
+offset_bottom = 109.0
+text = "Press Q to toggle quill mode"
+
+[node name="NoteLabel" type="Label" parent="StarmapUI" unique_id=850653421]
+z_index = 2
+offset_left = 17.0
+offset_top = 297.0
+offset_right = 230.0
+offset_bottom = 343.0
+text = "Press TAB to toggle notes"
 
 [node name="GridPositionOverlay" type="CanvasLayer" parent="." unique_id=1276819852]
 visible = false
