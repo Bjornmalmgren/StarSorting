@@ -31,7 +31,7 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay", "storedBookContainer", "bookButtonContainer")]
 script = ExtResource("1_6usu6")
 starMapGrid = NodePath("StarMapGrid")
 camera = NodePath("Camera3D")
@@ -41,6 +41,8 @@ starHolder = NodePath("CanvasLayer/BesideMouse")
 drawSystem = NodePath("CanvasLayer/CanvasDraw")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
+storedBookContainer = NodePath("BooklistLayer/BookListContainer")
+bookButtonContainer = NodePath("BooklistLayer/BookListContainer/VBoxContainer")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
@@ -161,3 +163,46 @@ starMap = NodePath("../..")
 
 [node name="GridPositionOverlay" type="CanvasLayer" parent="." unique_id=1276819852]
 visible = false
+
+[node name="BookListLayer" type="CanvasLayer" parent="." unique_id=1153995302]
+
+[node name="BooklistLayer" type="CanvasLayer" parent="." unique_id=592756823]
+layer = 5
+visible = false
+
+[node name="BookListContainer" type="Control" parent="BooklistLayer" unique_id=1044074144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="BooklistLayer/BookListContainer" unique_id=1647939957]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -141.0
+offset_top = -257.0
+offset_right = -70.0
+offset_bottom = -234.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 23
+text = "Booklist"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BooklistLayer/BookListContainer" unique_id=1982920021]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -234.0
+grow_horizontal = 0
+grow_vertical = 0

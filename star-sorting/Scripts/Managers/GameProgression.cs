@@ -9,7 +9,7 @@ public partial class GameProgression : Node
     [Signal]
     public delegate void NewConstellationUnlockedEventHandler(int nextConstellation);
 
-    //key is const
+    //first number is constellation and second is page number
     public Array<Vector2> ConstellationsPages = new Array<Vector2>();
     int currentConstellation = 0;
 

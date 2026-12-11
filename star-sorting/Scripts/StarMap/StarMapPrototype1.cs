@@ -167,18 +167,18 @@ public partial class StarMapPrototype1 : Node3D
     //        bookButtonContainer.AddChild(btn);
     //    }
     //}
-    //
-    //private void ToggleBook(Book book)
-    //{
-    //    if (book.IsReadingOpen)
-    //    {
-    //        book.CloseReadingUI();
-    //    }
-    //    else
-    //    {
-    //        book.OpenInWorkstation();
-    //    }
-    //}
+    
+    private void ToggleBook(Book book)
+    {
+        if (book.IsReadingOpen)
+        {
+            book.CloseReadingUI();
+        }
+        else
+        {
+            book.OpenInWorkstation();
+        }
+    }
     //
     // End of book overlay Implementation
     public void CreateOverlay()
@@ -373,7 +373,7 @@ public partial class StarMapPrototype1 : Node3D
                 dragScreen = false;
             }
             //drag the camera
-            if (dragScreen && !currentlyDrawing)
+            if (dragScreen)
             {
                 Vector2 newFramesMousePos = GetViewport().GetMousePosition();
                 Vector2 movement = newFramesMousePos - lastFramesMousePos;
@@ -430,8 +430,11 @@ public partial class StarMapPrototype1 : Node3D
         {
             currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;
-            
-
+            //open book
+            foreach (Book book in bookTable.PlacedBooks)
+            {
+                ToggleBook(book);
+            }
         }
         if(InputManager.Instance.TabMenuPressed)
         {
@@ -480,11 +483,11 @@ public partial class StarMapPrototype1 : Node3D
         currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
-        // if (storedBookContainer != null)
-        // {
-        //     storedBookContainer.Visible = false;
-        // }
-        // bookTable?.CloseAllBooks();
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = false;
+        //}
+        bookTable?.CloseAllBooks();
         bookTable?.workArea?.CloseNotesUI();
 
         camera.Current = false;
@@ -503,7 +506,7 @@ public partial class StarMapPrototype1 : Node3D
         //{
         //    storedBookContainer.Visible = true;
         //}
-        //
+        
         //RefreshBookButtons();
        
        
