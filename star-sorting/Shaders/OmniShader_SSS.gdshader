@@ -11,6 +11,12 @@ uniform sampler2D MetallicTexture;
 uniform bool UseMetallicTexture;
 uniform float bands;
 
+//FUNCTIONS
+float banding(float input){
+	float lightbands = (round(input * bands) / bands);
+	return lightbands;
+}
+
 void vertex() {
 	// Called for every vertex the material is visible on.
 }
@@ -49,13 +55,19 @@ void light() {
 	vec3 NdotLight = LightFactor * LIGHT_COLOR;
 	vec3 Halfdot = SSS_LightFactor * LIGHT_COLOR * GlowColor;
 	
+	vec3 Lightbands = banding(LightFactor) * LIGHT_COLOR;
+	vec3 SSS_Lightbands = banding(SSS_LightFactor) * LIGHT_COLOR * GlowColor;
+	
 	vec3 CombinedLight = NdotLight + (Halfdot * (1.0 - METALLIC));
-	vec3 LightBands = (round(CombinedLight * bands) / bands) * LIGHT_COLOR;
+	vec3 CombinedBands = Lightbands + (SSS_Lightbands * (1.0 - METALLIC));
+	
+	//vec3 CombinedLight = NdotLight + (Halfdot * (1.0 - METALLIC));
+	//vec3 LightBands = (round(CombinedLight * bands) / bands) * LIGHT_COLOR;
 	
 	float SpecularHighlight = smoothstep(-1.0, 1.0,dot(reflect(normalize(VIEW) * vec3(-1.0), NORMAL), normalize(LIGHT)));
 	vec3 Specular = pow(SpecularHighlight, 10.0) * ATTENUATION * LIGHT_COLOR * METALLIC * ALBEDO;
 	Specular = mix(Specular, step(0.15, Specular), 0.1);
 	
-	DIFFUSE_LIGHT += mix(CombinedLight, LightBands, 0.5);
+	DIFFUSE_LIGHT += mix(CombinedLight, CombinedBands, 0.5);
 	SPECULAR_LIGHT += Specular;
 }

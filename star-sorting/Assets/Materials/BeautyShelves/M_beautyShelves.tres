@@ -1,17 +1,16 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://d1ws5etfcdt8k"]
 
-[ext_resource type="Shader" uid="uid://b0js6a1ni5g0e" path="res://Shaders/OmniShader_SSS.gdshader" id="1_lgtcw"]
+[ext_resource type="Shader" uid="uid://0jr32lkgbg71" path="res://Shaders/OmniShader.gdshader" id="1_fhxl3"]
 [ext_resource type="Texture2D" uid="uid://bfkl4wkbjccnt" path="res://Assets/Textures/BeautyShelves/T_beautyShelves_color.png" id="2_28wwk"]
 [ext_resource type="Texture2D" uid="uid://rdmtqc4tihn6" path="res://Assets/Textures/BeautyShelves/DefaultMaterial_Base_metalness_Raw.png" id="3_2juo3"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_lgtcw")
+shader = ExtResource("1_fhxl3")
 shader_parameter/BaseColor = Color(0, 0, 0, 1)
-shader_parameter/GlowColor = Color(0, 0, 0, 1)
 shader_parameter/BaseColorTexture = ExtResource("2_28wwk")
 shader_parameter/UseColorTexture = true
 shader_parameter/Metallic = 0.0
 shader_parameter/MetallicTexture = ExtResource("3_2juo3")
-shader_parameter/UseMetallicTexture = true
-shader_parameter/bands = 1.0
+shader_parameter/UseMetallicTexture = false
+shader_parameter/bands = 3.91
