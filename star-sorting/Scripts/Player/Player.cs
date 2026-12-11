@@ -87,49 +87,30 @@ public partial class Player : CharacterBody3D
 
         Velocity = velocity;
         MoveAndSlide();
-        if (PlayerInteractor.IsLookingAtSomething||heldItem!=null)
+        string interactText = null;
+        string pickupText = null;
+        if (heldItem != null)
         {
-            if (heldItem != null)
-            {
-                PlayerInteractLabel.Visible = true;
-                PlayerInteractLabel.Text = "Press F to interact with held item";
-                PlayerPickupLabel.Visible = true;
-                if (PlayerInteractor.CurrentSnapSlot != null)
-                {
-                    PlayerPickupLabel.Text = "Press LMB to place held item";
-                }
-                else
-                {
-                    PlayerPickupLabel.Text = "Press LMB to drop held item";
-                   
-                }
-               
-                
-            }
-            else
-            {
-                PlayerInteractLabel.Visible = false;
-                PlayerPickupLabel.Visible = false;
-            }
-
-            if(heldItem==null&&PlayerInteractor.CurrentInteractable!=null)
-            {
-                PlayerInteractLabel.Visible = true;
-                PlayerInteractLabel.Text = "Press F to interact with item";
-            }
-
-            if (heldItem == null && PlayerInteractor.CurrentPickable != null)
-            {
-                PlayerPickupLabel.Visible = true;
-                PlayerPickupLabel.Text = "Press LMB to pick up item";
-            }
-
+            interactText = "Press F to interact with held item";
+            pickupText = PlayerInteractor.CurrentSnapSlot != null? "Press LMB to place held item": "Press LMB to drop held item";
         }
         else
         {
-            PlayerInteractLabel.Visible = false;
-            PlayerPickupLabel.Visible = false;
+            if (PlayerInteractor.CurrentInteractable != null)
+            {
+                interactText = "Press F to interact with item";
+            }
+
+            if (PlayerInteractor.CurrentPickable != null)
+            {
+                pickupText = "Press LMB to pick up item";
+            }
         }
+        PlayerInteractLabel.Text = interactText ?? "";
+        PlayerInteractLabel.Visible = interactText != null;
+
+        PlayerPickupLabel.Text = pickupText ?? "";
+        PlayerPickupLabel.Visible = pickupText != null;
     }
 
     public override void _Input(InputEvent @event)
