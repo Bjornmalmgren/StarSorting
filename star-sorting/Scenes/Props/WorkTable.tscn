@@ -80,7 +80,7 @@ mesh = SubResource("ArrayMesh_vs3t6")
 [node name="SnapSlotRoot" type="Node3D" parent="table2" unique_id=1494585221]
 
 [node name="BookSlot4" parent="table2/SnapSlotRoot" unique_id=1103354323 instance=ExtResource("2_vg5jm")]
-transform = Transform3D(-0.92574954, 0, 2.1280968, 0, 0.20000009, 0, -0.86503, 0, -2.277476, 0.09078091, -0.005, 0.08587551)
+transform = Transform3D(-2.7034519, 0, 2.1280966, 0, 0.2, 0, -2.5261333, 0, -2.2774756, 0.09078091, -0.005, 0.08587551)
 
 [node name="CollisionBody" type="StaticBody3D" parent="table2" unique_id=1115403995]
 visible = false
