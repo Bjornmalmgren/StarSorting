@@ -18,6 +18,8 @@ public partial class Notes : CanvasLayer
     private SubViewport drawingViewport;
     [Export]
     private Button eraseButton;
+    [Export]
+    private Button drawButton;
     [Export] 
     private Node2D strokeContainer;
     [Export] 
@@ -38,6 +40,7 @@ public partial class Notes : CanvasLayer
     private Vector2 dragOffset;
     private bool isStarmapWindow = false;
     private Line2D currentStroke;
+    private bool isDrawing = false;
 
     public override void _Ready()
     {
@@ -63,9 +66,16 @@ public partial class Notes : CanvasLayer
         {
             currentWorkTable.BooksChanged += RefreshBookButtons;
             RefreshBookButtons();
+            foreach (Book book in currentWorkTable.PlacedBooks)
+            {
+                book.Data.LeftAtPage = 1;
+                ToggleBook(book);
+
+            }
         }
    
         RebuildStrokesFromData();
+        
     }
     
     public void OnErasePressed()
@@ -75,7 +85,24 @@ public partial class Notes : CanvasLayer
         RebuildStrokesFromData();
     }
     
+    public void SwitchDrawMode()
+    {
+        foreach (Book book in currentWorkTable.PlacedBooks)
+        {
 
+            if (isDrawing)
+            {
+                isDrawing = false;
+                book.activeBookUI.Layer = 20;
+            }
+            else if (!isDrawing)
+            {
+                isDrawing = true;
+                book.activeBookUI.Layer = 10;
+            }
+
+        }
+    }
    
     public void SetWindowMode(bool starmapMode, int layerIndex = 10)
     {
@@ -96,6 +123,10 @@ public partial class Notes : CanvasLayer
         if(eraseButton != null)
         {
             eraseButton.Visible = !starmapMode;
+        }
+        if (drawButton != null)
+        {
+            drawButton.Visible = !starmapMode;
         }
         if (isStarmapWindow)
         {
@@ -176,6 +207,7 @@ public partial class Notes : CanvasLayer
         }
         else
         {
+            
             book.OpenInWorkstation();
         }
     }
@@ -190,7 +222,7 @@ public partial class Notes : CanvasLayer
         {
             HandleWindowDragging(@event);
         }
-        else
+        else if(isDrawing)
         {
             HandleDrawing(@event);
         }

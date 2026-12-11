@@ -33,6 +33,10 @@ public partial class BookReader : CanvasLayer
     private Button prevButton;
     [Export]
     private Button nextButton;
+    [Export]
+    public Button pinPageLeft;
+    [Export]
+    public Button pinPageRight;
 
 
     private bool isWorkstationWindow = false;

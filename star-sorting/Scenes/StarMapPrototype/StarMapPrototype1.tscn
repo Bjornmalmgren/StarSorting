@@ -31,7 +31,7 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay", "storedBookContainer", "bookButtonContainer")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "drawSystem", "ConstellationManager", "GridOverlay")]
 script = ExtResource("1_6usu6")
 starMapGrid = NodePath("StarMapGrid")
 camera = NodePath("Camera3D")
@@ -41,8 +41,6 @@ starHolder = NodePath("CanvasLayer/BesideMouse")
 drawSystem = NodePath("CanvasLayer/CanvasDraw")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
-storedBookContainer = NodePath("BooklistLayer/BookListContainer")
-bookButtonContainer = NodePath("BooklistLayer/BookListContainer/VBoxContainer")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1029458608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 7, 0)
@@ -108,10 +106,10 @@ OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 63.984)
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
-StarsInConstellation = 7
-CorrectPositions = PackedVector2Array(129, 14, 135, 9, 134, 19, 139, 13, 150, 10, 145, 18, 145, 15)
-CorrectStars = [0, 3, 5, 1, 2, 3, 4]
-OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,0")
+StarsInConstellation = 4
+CorrectPositions = PackedVector2Array(129, 14, 135, 9, 134, 19, 139, 13)
+CorrectStars = [0, 3, 5, 1]
+OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser")]
 script = ExtResource("5_3ghi2")

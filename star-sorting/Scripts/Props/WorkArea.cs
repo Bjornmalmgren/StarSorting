@@ -41,23 +41,25 @@ public partial class WorkArea : Node3D, IInteractable
         }
         activeNotesUI = notesScene.Instantiate<Notes>();
         GetTree().Root.AddChild(activeNotesUI);
+        
         if (mode == UIMode.PopupWindow)
         {
             activeNotesUI.Initialize(notesData, null);
-            activeNotesUI.SetWindowMode(true);
+            activeNotesUI.SetWindowMode(true, 11);
             
         }
         else
         {
             activeNotesUI.Initialize(notesData, workTable);
-            activeNotesUI.SetWindowMode(false);
+            activeNotesUI.SetWindowMode(false, 11);
 
         }
         
-        GameEvents.Instance.ReadingEnded += CloseNotesUI;
+        
     }
     public void ToggleStarmapNotes()
     {
+       
         if (activeNotesUI == null)
         {
             OpenNotes(UIMode.PopupWindow);
@@ -77,17 +79,47 @@ public partial class WorkArea : Node3D, IInteractable
         }
         if (GameEvents.Instance != null)
         {
-            GameEvents.Instance.ReadingEnded -= CloseNotesUI;
+            //GameEvents.Instance.ReadingEnded -= workTable.PlacedBooks[0].CloseReadingUI;
         }
     }
 
     //IInteractable implementation
     public void Interact()
     {
-       
-        OpenNotes(UIMode.FullScreen);
-        GameEvents.Instance.EmitReadingStarted();
+        if (workTable.PlacedBooks[0].activeBookUI != null) return;
+        //OpenNotes(UIMode.FullScreen);
+        if(workTable.PlacedBooks.Count > 0)
+        {
+           
+            workTable.PlacedBooks[0].OpenReadingUI(UIMode.FullScreen);
+
+            workTable.PlacedBooks[0].activeBookUI.pinPageLeft.Pressed += PinPageNumberLeft;
+            workTable.PlacedBooks[0].activeBookUI.pinPageRight.Pressed += PinPageNumberRight;
+
+            workTable.PlacedBooks[0].activeBookUI.pinPageLeft.Visible = true;
+            workTable.PlacedBooks[0].activeBookUI.pinPageRight.Visible = true;
+
+
+            GameEvents.Instance.EmitReadingStarted();
+        }
+        
+        
     }
+
+    public void PinPageNumberLeft()
+    {
+        GD.Print("pin page");
+        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
+        
+    }
+
+    public void PinPageNumberRight()
+    {
+        GD.Print("pin page");
+        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
+        int rightIndex = leftIndex + 1;
+    }
+
     public void ShowPrompt()
     {
         if (!CanInteract)

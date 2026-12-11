@@ -34,7 +34,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [ExportToolButton("Refresh Book Visuals")]
     public Callable RefreshVisualsButton => Callable.From(UpdateBookVisuals);
 
-    private BookReader activeBookUI;
+    public BookReader activeBookUI;
     public bool IsReadingOpen => activeBookUI != null;
 
     private uint defaultCollisionLayer;
@@ -275,7 +275,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     }
     public void CloseReadingUI()
     {
-
+        GD.Print("close book");
         if (activeBookUI != null)
         {
             //saves the page the book was on

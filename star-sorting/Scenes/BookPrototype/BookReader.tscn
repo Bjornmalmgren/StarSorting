@@ -12,7 +12,7 @@ viewport_path = NodePath("LeftSubviewport")
 [sub_resource type="ViewportTexture" id="ViewportTexture_25xp6"]
 viewport_path = NodePath("RightSubviewport")
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "leftPageRect", "rightPageRect", "prevButton", "nextButton")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "leftPageRect", "rightPageRect", "prevButton", "nextButton", "pinPage")]
 layer = 3
 script = ExtResource("1_rrtj1")
 bookRootControl = NodePath("FullscreenOverlay/BookRoot")
@@ -24,6 +24,7 @@ leftPageRect = NodePath("FullscreenOverlay/BookRoot/LeftTexture")
 rightPageRect = NodePath("FullscreenOverlay/BookRoot/RightTexture")
 prevButton = NodePath("FullscreenOverlay/BookRoot/ButtonPrevious")
 nextButton = NodePath("FullscreenOverlay/BookRoot/ButtonNext")
+pinPage = NodePath("FullscreenOverlay/BookRoot/PinPageLeft")
 
 [node name="LeftSubviewport" type="SubViewport" parent="." unique_id=123509638]
 disable_3d = true
@@ -146,6 +147,46 @@ grow_vertical = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Next page"
+autowrap_mode = 2
+
+[node name="PinPageLeft" type="Button" parent="FullscreenOverlay/BookRoot" unique_id=1970704379]
+visible = false
+z_index = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1401.0
+offset_top = -997.0
+offset_right = -1321.0
+offset_bottom = -917.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Pin Page"
+autowrap_mode = 2
+
+[node name="PinPageRight" type="Button" parent="FullscreenOverlay/BookRoot" unique_id=1599341789]
+visible = false
+z_index = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -82.0
+offset_top = -997.0
+offset_right = -2.0
+offset_bottom = -917.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Pin Page"
 autowrap_mode = 2
 
 [connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonPrevious" to="." method="OnButtonPreviousPressed"]

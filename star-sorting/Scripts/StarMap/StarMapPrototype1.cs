@@ -438,7 +438,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         if(InputManager.Instance.TabMenuPressed)
         {
-            bookTable?.workArea?.ToggleStarmapNotes();
+            //bookTable?.workArea?.ToggleStarmapNotes();
             InputManager.Instance.TabMenuPressed = false;
         }
         if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !currentlyDrawing)

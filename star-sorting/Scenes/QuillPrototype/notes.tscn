@@ -7,7 +7,7 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_x1wvh"]
 viewport_path = NodePath("FullscreenOverlay/NotesRoot/DrawingViewport")
 
-[node name="Notes" type="CanvasLayer" unique_id=707418294 node_paths=PackedStringArray("noteRootControl", "backgroundDimmer", "storedBookContainer", "bookButtonContainer", "drawingViewport", "eraseButton", "strokeContainer")]
+[node name="Notes" type="CanvasLayer" unique_id=707418294 node_paths=PackedStringArray("noteRootControl", "backgroundDimmer", "storedBookContainer", "bookButtonContainer", "drawingViewport", "eraseButton", "drawButton", "strokeContainer")]
 script = ExtResource("1_g4gf7")
 noteRootControl = NodePath("FullscreenOverlay/NotesRoot")
 backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
@@ -15,6 +15,7 @@ storedBookContainer = NodePath("FullscreenOverlay/BookListContainer")
 bookButtonContainer = NodePath("FullscreenOverlay/BookListContainer/VBoxContainer")
 drawingViewport = NodePath("FullscreenOverlay/NotesRoot/DrawingViewport")
 eraseButton = NodePath("FullscreenOverlay/EraseButton")
+drawButton = NodePath("FullscreenOverlay/DrawButton")
 strokeContainer = NodePath("FullscreenOverlay/NotesRoot/DrawingViewport/StrokeContainer")
 inkColor = Color(0.21416259, 1.9175686, 0.2549139, 1)
 
@@ -52,6 +53,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PaperBackground" type="TextureRect" parent="FullscreenOverlay/NotesRoot" unique_id=554126481]
+self_modulate = Color(1, 1, 1, 0.43137255)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -127,4 +129,14 @@ offset_right = 1901.0
 offset_bottom = 771.0
 text = "Erase Notes"
 
+[node name="DrawButton" type="Button" parent="FullscreenOverlay" unique_id=2055813146]
+z_index = 4
+layout_mode = 0
+offset_left = 17.0
+offset_top = 431.0
+offset_right = 442.0
+offset_bottom = 570.0
+text = "Draw"
+
 [connection signal="pressed" from="FullscreenOverlay/EraseButton" to="." method="OnErasePressed"]
+[connection signal="pressed" from="FullscreenOverlay/DrawButton" to="." method="SwitchDrawMode"]
