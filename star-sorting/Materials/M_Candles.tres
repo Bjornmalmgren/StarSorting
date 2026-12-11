@@ -7,7 +7,7 @@
 render_priority = 0
 shader = ExtResource("1_b853q")
 shader_parameter/BaseColor = Color(0, 0, 0, 1)
-shader_parameter/GlowColor = Color(0.60009176, 0.25804287, 0.033839192, 1)
+shader_parameter/GlowColor = Color(0.58746946, 0.24030867, 0.1268329, 1)
 shader_parameter/BaseColorTexture = ExtResource("2_uj16l")
 shader_parameter/UseColorTexture = true
 shader_parameter/Metallic = 0.0

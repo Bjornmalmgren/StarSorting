@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://4rwj5p4sn4qo"]
+
+[ext_resource type="Shader" uid="uid://bi87timmiawyx" path="res://Shaders/Refract.gdshader" id="1_4sgrc"]
+[ext_resource type="Texture2D" uid="uid://c6rf578q05x3x" path="res://Assets/ArmillerySphere/T_ArmillarySphere_mask.png" id="2_nuu3y"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4sgrc")
+shader_parameter/BaseColor = Color(0.63285935, 0.86753213, 1, 1)
+shader_parameter/MaskTexture = ExtResource("2_nuu3y")
+shader_parameter/bands = 0.0
+shader_parameter/RefractionStrength = 0.08

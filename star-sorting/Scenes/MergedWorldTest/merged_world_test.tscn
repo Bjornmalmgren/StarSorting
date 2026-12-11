@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
+[ext_resource type="PackedScene" uid="uid://dsbw8ex6ul3cs" path="res://Assets/ArmillerySphere/armillery_sphere_BC.tscn" id="10_mcxj7"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_5nfw5"]
 
@@ -73,10 +74,10 @@ directional_shadow_mode = 0
 [node name="roof light" type="OmniLight3D" parent="Lighting" unique_id=1056057786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33178335, 8.014736, 0.6424949)
 light_color = Color(0.67058825, 0.4509804, 1, 1)
-light_energy = 3.126
+light_energy = 5.587
 light_size = 0.507
 shadow_enabled = true
-omni_range = 17.63487
+omni_range = 20.095875
 
 [node name="table light" type="OmniLight3D" parent="Lighting" unique_id=2123087103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.438919, 2.196204, -5.160622)
@@ -184,3 +185,6 @@ Q: Switch to drawing mode
 Left Mouse Button: Hold it to draw"
 
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
+
+[node name="armillery sphere" parent="." unique_id=52983572 instance=ExtResource("10_mcxj7")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45821786, 0.0056746006, -5.0423293)

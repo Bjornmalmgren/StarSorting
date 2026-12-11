@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dsbw8ex6ul3cs"]
+
+[ext_resource type="PackedScene" uid="uid://dc7wucx5ph4hw" path="res://Assets/ArmillerySphere/armillery sphere.fbx" id="1_xmcwa"]
+[ext_resource type="Material" uid="uid://b817acbwiuga0" path="res://Assets/Materials/M_ArmillerySphere.tres" id="2_0djod"]
+[ext_resource type="Material" uid="uid://4rwj5p4sn4qo" path="res://Materials/M_Armillarylens.tres" id="3_rdei7"]
+
+[node name="armillery sphere" unique_id=52983572 instance=ExtResource("1_xmcwa")]
+
+[node name="BézierCircle" parent="." index="0" unique_id=1234343156]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="BézierCircle_001" parent="." index="1" unique_id=1012746285]
+surface_material_override/0 = ExtResource("3_rdei7")
+
+[node name="BézierCircle_003" parent="." index="2" unique_id=1259404344]
+surface_material_override/0 = ExtResource("3_rdei7")
+
+[node name="BézierCircle_002" parent="BézierCircle_003" index="0" unique_id=127901594]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="BézierCircle_004" parent="BézierCircle_003" index="1" unique_id=1126739793]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="BézierCircle_005" parent="BézierCircle_003" index="2" unique_id=2062160944]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle" parent="." index="3" unique_id=328451460]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle_001" parent="." index="4" unique_id=1938180988]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle_002" parent="." index="5" unique_id=1893517798]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle_003" parent="." index="6" unique_id=624635501]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle_004" parent="." index="7" unique_id=205809197]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Circle_005" parent="." index="8" unique_id=543728590]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder" parent="." index="9" unique_id=749215285]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_001" parent="." index="10" unique_id=825777358]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_002" parent="." index="11" unique_id=1864883542]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_003" parent="." index="12" unique_id=760690190]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_004" parent="." index="13" unique_id=2091900423]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_005" parent="." index="14" unique_id=638433350]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_006" parent="." index="15" unique_id=335138574]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_007" parent="." index="16" unique_id=1415288585]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_008" parent="." index="17" unique_id=1404622363]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_009" parent="." index="18" unique_id=577431334]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_010" parent="." index="19" unique_id=734668992]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_011" parent="." index="20" unique_id=2088086410]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_012" parent="." index="21" unique_id=249210511]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Cylinder_013" parent="." index="22" unique_id=1715863583]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Plane_001" parent="." index="23" unique_id=645645537]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Plane_002" parent="." index="24" unique_id=1651555647]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Plane_003" parent="." index="25" unique_id=1230560256]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Sphere_001" parent="." index="26" unique_id=12008179]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Sphere_002" parent="." index="27" unique_id=548199704]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Sphere_003" parent="." index="28" unique_id=273618806]
+surface_material_override/0 = ExtResource("2_0djod")
+
+[node name="Sphere_004" parent="." index="29" unique_id=1558361354]
+surface_material_override/0 = ExtResource("2_0djod")

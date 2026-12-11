@@ -310,7 +310,7 @@ mesh = ExtResource("17_fvwcg")
 surface_material_override/0 = ExtResource("18_pujgf")
 
 [node name="SmBusyDesk2" type="MeshInstance3D" parent="." index="20" unique_id=1420793837]
-transform = Transform3D(1.195, 0, 0, 0, 1.195, 0, 0, 0, 1.195, 2.726077, 0.0038288832, -5.1377826)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 2.726077, 0.0038288832, -5.1377826)
 mesh = ExtResource("15_bf6ci")
 surface_material_override/0 = ExtResource("20_vj6jt")
 surface_material_override/1 = ExtResource("21_e7tq2")

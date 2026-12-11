@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b817acbwiuga0"]
+
+[ext_resource type="Shader" uid="uid://0jr32lkgbg71" path="res://Shaders/OmniShader.gdshader" id="1_4478n"]
+[ext_resource type="Texture2D" uid="uid://geerrgfnw34q" path="res://Assets/ArmillerySphere/T_ArmillarySphere_color.png" id="2_jpsst"]
+[ext_resource type="Texture2D" uid="uid://c6rf578q05x3x" path="res://Assets/ArmillerySphere/T_ArmillarySphere_mask.png" id="3_blhux"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4478n")
+shader_parameter/BaseColor = Color(0, 0, 0, 1)
+shader_parameter/BaseColorTexture = ExtResource("2_jpsst")
+shader_parameter/UseColorTexture = true
+shader_parameter/Metallic = 0.0
+shader_parameter/MetallicTexture = ExtResource("3_blhux")
+shader_parameter/UseMetallicTexture = true
+shader_parameter/bands = 3.0

@@ -11,4 +11,4 @@ shader_parameter/BaseColorTexture = ExtResource("2_g4ji6")
 shader_parameter/UseColorTexture = true
 shader_parameter/Metallic = 0.0
 shader_parameter/UseMetallicTexture = false
-shader_parameter/bands = 1.0
+shader_parameter/bands = 4.26
