@@ -302,7 +302,8 @@ public partial class BookReader : CanvasLayer
         if (nextButton != null)
         {
             nextButton.Visible = CurrentState < totalSpreads;
-            pinPageRight.Visible = CurrentState < totalSpreads;
+            if(!isClosed)
+                pinPageRight.Visible = CurrentState < totalSpreads;
         }
         if(page != -1)
         {
