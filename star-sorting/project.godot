@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameEvents="*uid://dlaqp67hbw4ad"
 InputManager="*uid://bmhav3lf5adx1"
+GameProgression="*uid://dqrhky1g1j1ky"
 
 [display]
 

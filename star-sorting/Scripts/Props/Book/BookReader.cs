@@ -1,10 +1,11 @@
 using Godot;
+using Godot.Collections;
 using System.Collections.Generic;
 
-public enum BookOpenMode
+public enum UIMode
 {
     FullScreen,
-    WorkstationWindow
+    PopupWindow
 }
 
 public partial class BookReader : CanvasLayer
@@ -23,25 +24,31 @@ public partial class BookReader : CanvasLayer
     private SubViewport rightSubViewport;
 
     [Export]
-    private TextureRect leftPageRect;   // left TextureRect
+    public TextureRect leftPageRect;   // left TextureRect
     [Export]
-    private TextureRect rightPageRect;   // Right TextureRect
+    public TextureRect rightPageRect;   // Right TextureRect
 
 
     [Export]
-    private Button prevButton;
+    public Button prevButton;
     [Export]
-    private Button nextButton;
+    public Button nextButton;
+    [Export]
+    public Button pinPageLeft;
+    [Export]
+    public Button pinPageRight;
 
 
     private bool isWorkstationWindow = false;
     private bool isDragging = false;
     private Vector2 dragOffset;
 
-    private Texture2D coverPageTexture;
-    private List<Control> pages = new();
+    public Texture2D coverPageTexture;
+    
+    public List<Control> pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
-    public void Initialize(BookData data)
+    private int currentConstellation = 0;
+    public void Initialize(BookData data, int page = -1)
     {
         if (data == null)
         {
@@ -75,21 +82,42 @@ public partial class BookReader : CanvasLayer
                 pages[i].Reparent(targetViewport);
 
                 pages[i].Visible = false;
+
+
+                
+            }
+            //handles the blackout of pages
+            for (int i = 0; i < GameProgression.Instance.ConstellationsPages.Count; i++)
+            {
+                if (GameProgression.Instance.ConstellationsPages[i].X == currentConstellation || GameProgression.Instance.ConstellationsPages[i].X < currentConstellation)
+                {
+
+                    var blackoutChild = pages[i].FindChild("PageBlackout");
+                    (blackoutChild as TextureRect).Visible = false;
+                }
             }
 
-            contentRoot.QueueFree();
+                contentRoot.QueueFree();
         }
 
 
         CurrentState = data.LeftAtPage;
-        UpdateBookDisplay();
+        UpdateBookDisplay(page);
     }
+    public void UnlockNextConstellationPage(int nextConstellation)
+    {
+        currentConstellation = nextConstellation;
+    }
+
+
     public override void _Ready()
     {
         if (bookRootControl != null)
         {
             bookRootControl.GuiInput += OnBookGuiInput;
+            GameProgression.Instance.NewConstellationUnlocked += UnlockNextConstellationPage;
         }
+        currentConstellation = GameProgression.Instance.GetCurrentConstellation();
     }
     public override void _Process(double delta)
     {
@@ -214,17 +242,19 @@ public partial class BookReader : CanvasLayer
 
 
 
-    private void UpdateBookDisplay()
+    private void UpdateBookDisplay(int page = -1)
     {
         bool isClosed = (CurrentState == 0);
-        if (isClosed)
+        if (isClosed && page == -1)
         {
             prevButton.Visible = false;
             leftPageRect.Visible = false;
             rightPageRect.Visible = true;
             rightPageRect.Texture = coverPageTexture;
+            pinPageRight.Visible = false;
+            pinPageLeft.Visible = false;
         }
-        else
+        else if(page == -1)
         {
 
             if (rightPageRect != null)
@@ -236,16 +266,50 @@ public partial class BookReader : CanvasLayer
         int rightIndex = leftIndex + 1;
         for (int i = 0; i < pages.Count; i++)
         {
-            pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
+            if(page != -1)
+            {
+                if(page == i)
+                {
+                    pages[i].Visible = true;
+                }
+                else
+                {
+                    pages[i].Visible =false;
+                    
+                }
+
+                if( i == rightIndex && i != page)
+                {
+                    rightPageRect.Texture = null;
+                }
+                else if(i == leftIndex && i != page) 
+                {
+                    leftPageRect.Texture = null;
+                }
+            }
+            else
+            {
+                pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
+            }
+            
         }
         int totalSpreads = Mathf.CeilToInt(pages.Count / 2f);
         if (prevButton != null)
         {
             prevButton.Visible = CurrentState > 0;
+            pinPageLeft.Visible = CurrentState > 0;
         }
         if (nextButton != null)
         {
             nextButton.Visible = CurrentState < totalSpreads;
+            pinPageRight.Visible = CurrentState < totalSpreads;
+        }
+        if(page != -1)
+        {
+            prevButton.Visible = false;
+            nextButton.Visible = false;
+            pinPageLeft.Visible = false;
+            pinPageRight.Visible = false;
         }
     }
 

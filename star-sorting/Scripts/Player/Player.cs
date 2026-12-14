@@ -11,14 +11,18 @@ public partial class Player : CharacterBody3D
 
     [Export]
     public Marker3D CarryObjectMarker;
-    [Export]
-    public CanvasLayer Keyboard;
+  
 
     [Export]
     public CanvasLayer PauseMenu;
 
     [Export]
-    public CanvasLayer Crosshair;
+    public CanvasLayer PlayerUI;
+
+    [Export]
+    public RichTextLabel PlayerInteractLabel;
+    [Export]
+    public RichTextLabel PlayerPickupLabel;
 
     [ExportCategory("Variables")]
     [Export]
@@ -33,7 +37,7 @@ public partial class Player : CharacterBody3D
 
     public bool IsReading = false;
     public bool IsOperatingStarmap = false;
-    public bool TabMenuOpen = true;
+  
 
 
     public override void _Ready()
@@ -52,7 +56,7 @@ public partial class Player : CharacterBody3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
+        if (IsReading || IsOperatingStarmap || PauseMenu.Visible)
         {
             return;
         }
@@ -83,13 +87,37 @@ public partial class Player : CharacterBody3D
 
         Velocity = velocity;
         MoveAndSlide();
+        string interactText = null;
+        string pickupText = null;
+        if (heldItem != null)
+        {
+            interactText = "Press F to interact with held item";
+            pickupText = PlayerInteractor.CurrentSnapSlot != null? "Press LMB to place held item": "Press LMB to drop held item";
+        }
+        else
+        {
+            if (PlayerInteractor.CurrentInteractable != null)
+            {
+                interactText = "Press F to interact with item";
+            }
+
+            if (PlayerInteractor.CurrentPickable != null)
+            {
+                pickupText = "Press LMB to pick up item";
+            }
+        }
+        PlayerInteractLabel.Text = interactText ?? "";
+        PlayerInteractLabel.Visible = interactText != null;
+
+        PlayerPickupLabel.Text = pickupText ?? "";
+        PlayerPickupLabel.Visible = pickupText != null;
     }
 
     public override void _Input(InputEvent @event)
     {
         if (@event is InputEventMouseMotion eventMouseMotion)
         {
-            if (IsReading || IsOperatingStarmap || TabMenuOpen || PauseMenu.Visible)
+            if (IsReading || IsOperatingStarmap || PauseMenu.Visible)
             {
 
             }
@@ -177,8 +205,8 @@ public partial class Player : CharacterBody3D
             }
             if (PauseMenu.Visible)
             {
-                PauseMenu.Visible = false;
-                Input.MouseMode = Input.MouseModeEnum.Captured;
+                var pause = (PauseMenu)PauseMenu;
+                pause.OnResumePressed();
                 return;
 
             }
@@ -187,13 +215,7 @@ public partial class Player : CharacterBody3D
             Input.MouseMode = Input.MouseModeEnum.Visible;
         }
         //show the menu describing inputs
-        if (InputManager.Instance.TabMenuPressed && !IsReading && !IsOperatingStarmap)
-        {
-            InputManager.Instance.TabMenuPressed = false;
-            TabMenuOpen = !Keyboard.Visible;
-            Keyboard.Visible = !Keyboard.Visible;
-
-        }
+      
 
     }
 
@@ -207,17 +229,17 @@ public partial class Player : CharacterBody3D
     public void StartOperatingStarmap()
     {
         IsOperatingStarmap = true;
-        Crosshair.Visible = false;
+        PlayerUI.Visible = false;
         //(GetParent().GetNode<Node3D>("StarMapPrototype1") as StarMapPrototype1).OperateStarMap = true;
         //GetParent().GetNode<Node3D>("StarMapPrototype1").GetNode<Camera3D>("Camera3D").Current = true;
-        GD.Print("Tried operating starmap");
+      
     }
     public void StopOperatingStarmap()
     {
         GameEvents.Instance.EmitStarmapEnded();
-        Crosshair.Visible = true;
+        PlayerUI.Visible = true;
         IsOperatingStarmap = false;
-        GD.Print("Tried leaving starmap");
+        
 
     }
 
@@ -226,7 +248,7 @@ public partial class Player : CharacterBody3D
     //Reading code
     public void StartReading()
     {
-        Crosshair.Visible = false;
+        PlayerUI.Visible = false;
         IsReading = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -234,7 +256,7 @@ public partial class Player : CharacterBody3D
     public void StopReading()
     {
         GameEvents.Instance.EmitReadingEnded();
-        Crosshair.Visible = true;
+        PlayerUI.Visible = true;
         IsReading = false;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;

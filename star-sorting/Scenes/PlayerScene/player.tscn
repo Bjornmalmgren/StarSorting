@@ -8,12 +8,14 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_67vl3"]
 
-[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("PlayerCamera", "PlayerInteractor", "CarryObjectMarker", "Crosshair")]
+[node name="Player" type="CharacterBody3D" unique_id=1506620306 node_paths=PackedStringArray("PlayerCamera", "PlayerInteractor", "CarryObjectMarker", "PlayerUI", "PlayerInteractLabel", "PlayerPickupLabel")]
 script = ExtResource("1_o3ui7")
 PlayerCamera = NodePath("Pivot/Camera3D")
 PlayerInteractor = NodePath("Pivot/Camera3D/InteractionRay")
 CarryObjectMarker = NodePath("Pivot/CarryObjectMarker")
-Crosshair = NodePath("Pivot/Camera3D/CanvasLayer")
+PlayerUI = NodePath("Pivot/Camera3D/CanvasLayer")
+PlayerInteractLabel = NodePath("Pivot/Camera3D/CanvasLayer/Control/VBoxContainer/PlayerInteractLabel")
+PlayerPickupLabel = NodePath("Pivot/Camera3D/CanvasLayer/Control/VBoxContainer/PlayerPickupLabel")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1974041574]
 
@@ -52,7 +54,51 @@ grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_kbykq")
 
-[node name="InteractionRay" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1559127591]
+[node name="VBoxContainer" type="VBoxContainer" parent="Pivot/Camera3D/CanvasLayer/Control" unique_id=194374263]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(350, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1038.0
+offset_top = 510.0
+offset_right = -682.0
+offset_bottom = -520.0
+
+[node name="PlayerInteractLabel" type="RichTextLabel" parent="Pivot/Camera3D/CanvasLayer/Control/VBoxContainer" unique_id=138828372]
+visible = false
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+fit_content = true
+scroll_active = false
+
+[node name="ColorRect" type="ColorRect" parent="Pivot/Camera3D/CanvasLayer/Control/VBoxContainer/PlayerInteractLabel" unique_id=1114488320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="PlayerPickupLabel" type="RichTextLabel" parent="Pivot/Camera3D/CanvasLayer/Control/VBoxContainer" unique_id=406054833]
+visible = false
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+fit_content = true
+scroll_active = false
+
+[node name="ColorRect" type="ColorRect" parent="Pivot/Camera3D/CanvasLayer/Control/VBoxContainer/PlayerPickupLabel" unique_id=1166820820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28627452)
+
+[node name="InteractionRay" type="RayCast3D" parent="Pivot/Camera3D" unique_id=1559127591 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 target_position = Vector3(0, 0, -2)
 collision_mask = 10
@@ -60,6 +106,7 @@ collide_with_areas = true
 debug_shape_custom_color = Color(0.90588236, 0, 0, 1)
 debug_shape_thickness = 1
 script = ExtResource("2_b7mnp")
+player = NodePath("../../..")
 
 [node name="CarryObjectMarker" type="Marker3D" parent="Pivot" unique_id=1216873199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.8186587)

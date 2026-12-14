@@ -1,4 +1,6 @@
 using Godot;
+using Godot.Collections;
+//using static System.Runtime.InteropServices.JavaScript.JSType;
 
 [Tool]
 [GlobalClass]
@@ -32,7 +34,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [ExportToolButton("Refresh Book Visuals")]
     public Callable RefreshVisualsButton => Callable.From(UpdateBookVisuals);
 
-    private BookReader activeBookUI;
+    public BookReader activeBookUI;
     public bool IsReadingOpen => activeBookUI != null;
 
     private uint defaultCollisionLayer;
@@ -56,6 +58,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
         defaultCollisionLayer = CollisionLayer;
         defaultCollisionMask = CollisionMask;
+        
 
     }
     public override void _ExitTree()
@@ -111,6 +114,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
 
     }
+
 
     //Dynamic collision resizing
     private void FitCollisionToModel(Node modelRoot)
@@ -224,7 +228,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     public void Interact()
     {
         GameEvents.Instance.EmitReadingStarted();
-        OpenReadingUI(BookOpenMode.FullScreen);
+        OpenReadingUI(UIMode.FullScreen);
 
 
     }
@@ -245,7 +249,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     }
     //----------------------------------------------------------------------------------------
     //IReadable Implementation
-    public void OpenReadingUI(BookOpenMode mode = BookOpenMode.FullScreen)
+    public void OpenReadingUI(UIMode mode = UIMode.FullScreen, int page = -1)
     {
         if (activeBookUI != null || bookReaderScene == null || Data == null)
         {
@@ -253,7 +257,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         }
         activeBookUI = bookReaderScene.Instantiate<BookReader>();
         GetTree().Root.AddChild(activeBookUI);
-        if (mode == BookOpenMode.WorkstationWindow)
+        if (mode == UIMode.PopupWindow)
         {
 
             activeBookUI.SetWindowMode(true);
@@ -265,12 +269,13 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
             activeBookUI.SetWindowMode(false);
 
         }
-        activeBookUI.Initialize(Data);
+        activeBookUI.Initialize(Data, page);
+        
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
     }
     public void CloseReadingUI()
     {
-
+        GD.Print("close book");
         if (activeBookUI != null)
         {
             //saves the page the book was on
@@ -283,8 +288,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
             GameEvents.Instance.ReadingEnded -= CloseReadingUI;
         }
     }
-    public void OpenInWorkstation()
+    public void OpenInWorkstation(int page = -1)
     {
-        OpenReadingUI(BookOpenMode.WorkstationWindow);
+        OpenReadingUI(UIMode.PopupWindow,page); 
     }
 }

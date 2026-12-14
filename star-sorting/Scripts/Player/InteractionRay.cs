@@ -1,14 +1,20 @@
 using Godot;
+using System.Runtime.InteropServices.JavaScript;
 
 public partial class InteractionRay : RayCast3D
 {
-    private IInteractable currentInteractable;
-    private IPickable currentPickable;
+    public IInteractable CurrentInteractable;
+    public IPickable CurrentPickable;
 
-    private SnapSlot currentSnapSlot;
+    public SnapSlot CurrentSnapSlot;
+    public bool IsLookingAtSomething = false;
+
+    [Export]
+    private Player player;
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
+       
     }
 
     // Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,15 +28,18 @@ public partial class InteractionRay : RayCast3D
         IInteractable hitInteractable = null;
         IPickable hitPickable = null;
         SnapSlot hitSnapSlot = null;
-
+        IsLookingAtSomething = IsColliding();
         if (IsColliding())
         {
+            
+            
             var collider = GetCollider() as Node;
             var target = (collider is IInteractable || collider is IPickable || collider is SnapSlot) ? collider : collider?.GetParent();
 
             if (target is IInteractable interactable && interactable.CanInteract)
             {
                 hitInteractable = interactable;
+                
             }
 
             if (target is IPickable pickable && pickable.CanPickUp)
@@ -43,35 +52,37 @@ public partial class InteractionRay : RayCast3D
                 hitSnapSlot = snapSlot;
             }
         }
-
-        if (hitInteractable != currentInteractable)
+        
+        if (hitInteractable != CurrentInteractable)
         {
-            currentInteractable?.HidePrompt();
-            currentInteractable = hitInteractable;
-            currentInteractable?.ShowPrompt();
+            CurrentInteractable?.HidePrompt();
+            CurrentInteractable = hitInteractable;
+            CurrentInteractable?.ShowPrompt();
         }
-        currentSnapSlot = hitSnapSlot;
-        currentPickable = hitPickable;
+        CurrentSnapSlot = hitSnapSlot;
+        CurrentPickable = hitPickable;
+
+
     }
 
     public void Interact()
     {
-        if (currentInteractable != null && currentInteractable.CanInteract)
+        if (CurrentInteractable != null && CurrentInteractable.CanInteract)
         {
-            currentInteractable.Interact();
+            CurrentInteractable.Interact();
         }
     }
 
     public SnapSlot GetSnapSlot()
     {
-        return currentSnapSlot;
+        return CurrentSnapSlot;
     }
     public IPickable GetPickable()
     {
-        return currentPickable;
+        return CurrentPickable;
     }
     public IInteractable GetInteractable()
     {
-        return currentInteractable;
+        return CurrentInteractable;
     }
 }

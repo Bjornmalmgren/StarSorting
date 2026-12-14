@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://behhbb8mrfgud"]
+[gd_scene format=3 uid="uid://yfeprihemy72"]
 
 [ext_resource type="PackedScene" uid="uid://bk3pke0x72hv0" path="res://Scenes/BookPrototype/BookTemplate.tscn" id="1_fty7g"]
 
@@ -11,6 +11,13 @@ font_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_5nfw5"]
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Gradient" id="Gradient_n1k6e"]
+offsets = PackedFloat32Array(0.8614458, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ja8mh"]
+gradient = SubResource("Gradient_n1k6e")
+
 [sub_resource type="LabelSettings" id="LabelSettings_p5lo7"]
 font_color = Color(0, 0, 0, 1)
 
@@ -21,7 +28,6 @@ offset_right = 498.0
 offset_bottom = 800.0
 
 [node name="Page1" parent="." unique_id=1890375510 instance=ExtResource("1_fty7g")]
-visible = false
 layout_mode = 0
 
 [node name="TextureRect" type="TextureRect" parent="Page1" unique_id=517801359]
@@ -72,7 +78,7 @@ offset_left = 63.0
 offset_top = 393.0
 offset_right = 654.0
 offset_bottom = 494.0
-text = "Continuing north west from there the size shrinks even more to a speck
+text = "Continuing north east from there the size shrinks even more to a speck
  and the region becomes warm"
 label_settings = SubResource("LabelSettings_5nfw5")
 
@@ -82,10 +88,17 @@ offset_left = 63.0
 offset_top = 470.0
 offset_right = 654.0
 offset_bottom = 571.0
-text = "Lastly we go more south west and the color changes back to the mellow 
+text = "Lastly we go more south east and the color changes back to the mellow 
 color and grows even more in size until it's so big it's unimaginable
 "
 label_settings = SubResource("LabelSettings_5nfw5")
+
+[node name="PageBlackout" type="TextureRect" parent="Page1" unique_id=34666891]
+visible = false
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_ja8mh")
 
 [node name="Page2" parent="." unique_id=843439818 instance=ExtResource("1_fty7g")]
 visible = false
@@ -120,22 +133,29 @@ offset_bottom = 227.99994
 rotation = 0.009119408
 text = "Start in the north west corner with a small red star
 
-Go west from there but dont lose altitude, there a big blue
+Go east from there but dont lose altitude, there a big blue
 star should be
 
-Continue  to the south west and add a red star so big it dwarfs
+Continue  to the south east and add a red star so big it dwarfs
 all previous ones
 
 Now go the most west that this constellation will experience and 
 add a star so bright it shines white while being a grain of sand on
 the map
 
-Now the finale go south west from there and a small red star should
+Now the finale go south east from there and a small red star should
 have its home be there
 "
 label_settings = SubResource("LabelSettings_p5lo7")
 
+[node name="PageBlackout" type="TextureRect" parent="Page2" unique_id=417310434]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_ja8mh")
+
 [node name="Page3" parent="." unique_id=196797660 instance=ExtResource("1_fty7g")]
+visible = false
 layout_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="Page3" unique_id=1199064559]
@@ -191,3 +211,9 @@ anyone who looks at it with a size so small it could be
 mistaken for a grain of sand.
 "
 label_settings = SubResource("LabelSettings_p5lo7")
+
+[node name="PageBlackout" type="TextureRect" parent="Page3" unique_id=448175797]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 1001.0
+texture = SubResource("GradientTexture2D_ja8mh")

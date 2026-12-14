@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 
 
 [Tool]
@@ -17,7 +18,7 @@ public partial class BookData : Resource
     public bool RotateCover90Degrees { get; set; } = false;
     [Export]
     public bool RotateClockwise { get; set; } = false;
-
+    
     public int LeftAtPage = 0;
 
     [ExportCategory("If Book Is Scene")]

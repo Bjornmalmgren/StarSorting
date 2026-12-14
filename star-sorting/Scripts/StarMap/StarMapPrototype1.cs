@@ -32,13 +32,18 @@ public partial class StarMapPrototype1 : Node3D
     public ConstellationManager ConstellationManager;
     [Export]
     public CanvasLayer GridOverlay;
+    [Export]
+    public CanvasLayer StarmapUI;
 
+    //Worktable exports
     [Export]
     WorkTable bookTable;
-    [Export]
-    Control storedBookContainer;
-    [Export]
-    Container bookButtonContainer;
+    //[Export]
+    //Control storedBookContainer;
+    //[Export]
+    //Container bookButtonContainer;
+    //
+    
 
     [ExportCategory("Variables")]
     [Export] private Vector2 mapMinBounds = new Vector2(100, 0);
@@ -69,15 +74,21 @@ public partial class StarMapPrototype1 : Node3D
     Vector2 lastFramesMousePos = new Vector2();
 
     Vector2 mousePositionWhenExiting = new Vector2();
-    float maxZoom = 26f;
+    float maxZoom = 38f;
     public float MinZoom = 13f;
     [Export]
     bool lmb = false;
+
+    bool wiggleMouse = false;
+    //1 or -1 othrwise wont work
+    int wiggleMouseDirection = 1;
+    int pinnedPage = 0;
     public override void _Ready()
     {
+        
         rayCast = new RayCast3D();
         AddChild(rayCast);
-
+        
         var nodeArray = FindChildren("*Constellation*");
 
         foreach (var node in nodeArray)
@@ -102,15 +113,16 @@ public partial class StarMapPrototype1 : Node3D
         holdingStarLabel.Text = "";
 
 
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = false;
-        }
-
-        if (bookTable != null)
-        {
-            bookTable.BooksChanged += RefreshBookButtons;
-        }
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = false;
+        //}
+        //
+        //if (bookTable != null)
+        //{
+        //    bookTable.BooksChanged += RefreshBookButtons;
+        //}
+        
 
         //sets camera position to middle of the starting grid
         camera.GlobalPosition = new Vector3(starMapGrid.GridSquares[currentGrid].BLCorner.X, starMapGrid.GridSquares[currentGrid].BLCorner.Y, 0) + new Vector3(0.5f, 0.5f, 0);
@@ -123,41 +135,48 @@ public partial class StarMapPrototype1 : Node3D
             (camera.GetChild(0) as MeshInstance3D).Visible = false;
             (camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
+        bookTable.workArea.PagedPinned += PinPage;
+
         CreateOverlay();
     }
     public override void _ExitTree()
     {
-        if (bookTable != null)
-        {
-            bookTable.BooksChanged -= RefreshBookButtons;
-        }
+        //if (bookTable != null)
+        //{
+        //    bookTable.BooksChanged -= RefreshBookButtons;
+        //}
     }
     //BOok overlay implementation
 
-    private void RefreshBookButtons()
+    //private void RefreshBookButtons()
+    //{
+    //    if (bookButtonContainer == null || bookTable == null)
+    //        return;
+    //
+    //    // Clear old buttons
+    //    foreach (Node child in bookButtonContainer.GetChildren())
+    //    {
+    //        child.QueueFree();
+    //    }
+    //
+    //
+    //    foreach (Book book in bookTable.PlacedBooks)
+    //    {
+    //
+    //        Button btn = new Button
+    //        {
+    //            Text = book.Data?.Title ?? book.Name
+    //        };
+    //
+    //
+    //        btn.Pressed += () => ToggleBook(book);
+    //        bookButtonContainer.AddChild(btn);
+    //    }
+    //}
+    
+    public void PinPage(int page)
     {
-        if (bookButtonContainer == null || bookTable == null)
-            return;
-
-        // Clear old buttons
-        foreach (Node child in bookButtonContainer.GetChildren())
-        {
-            child.QueueFree();
-        }
-
-
-        foreach (Book book in bookTable.PlacedBooks)
-        {
-
-            Button btn = new Button
-            {
-                Text = book.Data?.Title ?? book.Name
-            };
-
-
-            btn.Pressed += () => ToggleBook(book);
-            bookButtonContainer.AddChild(btn);
-        }
+        pinnedPage = page;
     }
 
     private void ToggleBook(Book book)
@@ -168,16 +187,16 @@ public partial class StarMapPrototype1 : Node3D
         }
         else
         {
-            book.OpenInWorkstation();
+            book.OpenInWorkstation(pinnedPage);
         }
     }
-
+    //
     // End of book overlay Implementation
     public void CreateOverlay()
     {
         //spawn labels at the correct intreval in x and y direction
         //use controll labels that are anchored to a specific point in 3d space and then move them
-        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2.0f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2.0f, 0);
+        Vector3 startingPosition = new Vector3(starMapGrid.GlobalPosition.X - starMapGrid.Scale.X * 2.0f, starMapGrid.GlobalPosition.Y - starMapGrid.Scale.Y * 2.0f+0.4f, 0);
         //start with x
         for (int i = 0; i < starMapGrid.Scale.X; i++)
         {
@@ -250,6 +269,7 @@ public partial class StarMapPrototype1 : Node3D
 
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
+                wiggleMouse = false;
                 (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
                 CurrentlyHeldStar = null;
                 InputManager.Instance.MouseLeftJustPressed = false;
@@ -289,7 +309,49 @@ public partial class StarMapPrototype1 : Node3D
 
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * sideOfScreen * zoomDiff, -0.15f, 0);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
+                //could cause performance issues later
+                bool closeEnough = false;
+                foreach(var constellation in constellations)
+                {
+                    for(int i = 0; i < constellation.CorrectPositions.Length;i++)
+                    {
+                        //checks if the held star is close to a position it belongs in
+                        if((CurrentlyHeldStar as StarPrototype).TypeOfStar == constellation.CorrectStars[i])
+                        {
+                            if(constellation.StarsInConstellation == 4)
+                            {
+                                //GD.Print(camera.ProjectPosition(GetViewport().GetMousePosition(), 10));
+                               // GD.Print();
+                            }
+                            
+                            //check how close it is
+                            if (camera.ProjectPosition(GetViewport().GetMousePosition(), 10).DistanceTo(new Vector3(constellation.CorrectPositions[i].X, constellation.CorrectPositions[i].Y, -10)) < 1)
+                            {
+                                
+                                //toggle wiggle mouse
+                                closeEnough = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (closeEnough)
+                {
+                    wiggleMouse = true;
+                }
+                else
+                {
+                    wiggleMouse = false;
+                }
             }
+
+            if (wiggleMouse)
+            {
+                //move the mouse right than left
+                GetViewport().WarpMouse(GetViewport().GetMousePosition() + new Vector2(2 * wiggleMouseDirection, 0));
+                wiggleMouseDirection *= -1;
+            }
+
             //zoom
             if (InputManager.Instance.ScrollWheelUp)
             {
@@ -311,7 +373,7 @@ public partial class StarMapPrototype1 : Node3D
 
 
             //drag the camera with the mouse and pick up stars
-            if (InputManager.Instance.MouseRightJustPressed && !currentlyHoveringStar)
+            if (InputManager.Instance.MouseRightJustPressed )
             {
                 dragScreen = true;
                 lastFramesMousePos = GetViewport().GetMousePosition();
@@ -322,7 +384,7 @@ public partial class StarMapPrototype1 : Node3D
                 dragScreen = false;
             }
             //drag the camera
-            if (dragScreen && !currentlyDrawing)
+            if (dragScreen)
             {
                 Vector2 newFramesMousePos = GetViewport().GetMousePosition();
                 Vector2 movement = newFramesMousePos - lastFramesMousePos;
@@ -331,6 +393,11 @@ public partial class StarMapPrototype1 : Node3D
                 camera.GlobalPosition += new Vector3(-movement.X * 0.01f * zoomDiff, movement.Y * 0.01f * zoomDiff, 0);
 
             }
+
+           
+            
+
+
             Vector3 projectMouse = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
             currentGrid = starMapGrid.GridPosition(currentGrid, new Vector2(projectMouse.X, projectMouse.Y));
             gridLabel.Text = "Grid: " + starMapGrid.GridSquares[currentGrid].Designation;
@@ -374,8 +441,17 @@ public partial class StarMapPrototype1 : Node3D
         {
             currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;
+            //open book
+            foreach (Book book in bookTable.PlacedBooks)
+            {
+                ToggleBook(book);
+            }
         }
-
+        if(InputManager.Instance.TabMenuPressed)
+        {
+            //bookTable?.workArea?.ToggleStarmapNotes();
+            InputManager.Instance.TabMenuPressed = false;
+        }
         if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !currentlyDrawing)
         {
 
@@ -418,11 +494,13 @@ public partial class StarMapPrototype1 : Node3D
         currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = false;
-        }
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = false;
+        //}
         bookTable?.CloseAllBooks();
+        bookTable?.workArea?.CloseNotesUI();
+        StarmapUI.Visible = false;
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
@@ -435,12 +513,15 @@ public partial class StarMapPrototype1 : Node3D
         OperateStarMap = true;
         camera.Current = true;
         starHolder.Visible = true;
-        if (storedBookContainer != null)
-        {
-            storedBookContainer.Visible = true;
-        }
+        //if (storedBookContainer != null)
+        //{
+        //    storedBookContainer.Visible = true;
+        //}
 
-        RefreshBookButtons();
+        //RefreshBookButtons();
+        StarmapUI.Visible = true;
+       
+
         GetViewport().WarpMouse(mousePositionWhenExiting);
     }
     private void ClampCameraToMap()
