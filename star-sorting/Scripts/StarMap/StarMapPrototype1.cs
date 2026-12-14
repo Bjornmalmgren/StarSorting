@@ -135,7 +135,7 @@ public partial class StarMapPrototype1 : Node3D
             (camera.GetChild(0) as MeshInstance3D).Visible = false;
             (camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
-        bookTable.workArea.PagedPinned += PinPage;
+        bookTable.WorkArea.PagedPinned += PinPage;
 
         CreateOverlay();
     }
@@ -499,7 +499,7 @@ public partial class StarMapPrototype1 : Node3D
         //    storedBookContainer.Visible = false;
         //}
         bookTable?.CloseAllBooks();
-        bookTable?.workArea?.CloseNotesUI();
+        bookTable?.WorkArea?.CloseNotesUI();
         StarmapUI.Visible = false;
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;

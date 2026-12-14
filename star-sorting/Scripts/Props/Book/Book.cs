@@ -34,8 +34,8 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [ExportToolButton("Refresh Book Visuals")]
     public Callable RefreshVisualsButton => Callable.From(UpdateBookVisuals);
 
-    public BookReader activeBookUI;
-    public bool IsReadingOpen => activeBookUI != null;
+    public BookReader ActiveBookUI;
+    public bool IsReadingOpen => ActiveBookUI != null;
 
     private uint defaultCollisionLayer;
     private uint defaultCollisionMask;
@@ -251,37 +251,37 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     //IReadable Implementation
     public void OpenReadingUI(UIMode mode = UIMode.FullScreen, int page = -1)
     {
-        if (activeBookUI != null || bookReaderScene == null || Data == null)
+        if (ActiveBookUI != null || bookReaderScene == null || Data == null)
         {
             return;
         }
-        activeBookUI = bookReaderScene.Instantiate<BookReader>();
-        GetTree().Root.AddChild(activeBookUI);
+        ActiveBookUI = bookReaderScene.Instantiate<BookReader>();
+        GetTree().Root.AddChild(ActiveBookUI);
         if (mode == UIMode.PopupWindow)
         {
 
-            activeBookUI.SetWindowMode(true);
+            ActiveBookUI.SetWindowMode(true);
 
         }
         else
         {
 
-            activeBookUI.SetWindowMode(false);
+            ActiveBookUI.SetWindowMode(false);
 
         }
-        activeBookUI.Initialize(Data, page);
+        ActiveBookUI.Initialize(Data, page);
         
         GameEvents.Instance.ReadingEnded += CloseReadingUI;
     }
     public void CloseReadingUI()
     {
         GD.Print("close book");
-        if (activeBookUI != null)
+        if (ActiveBookUI != null)
         {
             //saves the page the book was on
-            Data.LeftAtPage = activeBookUI.CurrentState;
-            activeBookUI.QueueFree();
-            activeBookUI = null;
+            Data.LeftAtPage = ActiveBookUI.CurrentState;
+            ActiveBookUI.QueueFree();
+            ActiveBookUI = null;
         }
         if (GameEvents.Instance != null)
         {

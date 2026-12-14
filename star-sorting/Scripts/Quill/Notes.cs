@@ -93,12 +93,12 @@ public partial class Notes : CanvasLayer
             if (isDrawing)
             {
                 isDrawing = false;
-                book.activeBookUI.Layer = 20;
+                book.ActiveBookUI.Layer = 20;
             }
             else if (!isDrawing)
             {
                 isDrawing = true;
-                book.activeBookUI.Layer = 10;
+                book.ActiveBookUI.Layer = 10;
             }
 
         }

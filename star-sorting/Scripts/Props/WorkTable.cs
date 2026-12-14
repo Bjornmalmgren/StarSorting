@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public partial class WorkTable : Node3D
 {
     [Export]
-    public WorkArea workArea { get; private set; }
+    public WorkArea WorkArea { get; private set; }
     public event Action BooksChanged;
     [Export] private Node3D slotsContainer;
 

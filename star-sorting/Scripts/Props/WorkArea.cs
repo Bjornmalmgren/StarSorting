@@ -88,15 +88,15 @@ public partial class WorkArea : Node3D, IInteractable
     public void Interact()
     {
         if (workTable.PlacedBooks.Count== 0) return;
-        if (workTable.PlacedBooks[0].activeBookUI != null) return;
+        if (workTable.PlacedBooks[0].ActiveBookUI != null) return;
         //OpenNotes(UIMode.FullScreen);
         if(workTable.PlacedBooks.Count > 0)
         {
            
             workTable.PlacedBooks[0].OpenReadingUI(UIMode.FullScreen);
 
-            workTable.PlacedBooks[0].activeBookUI.pinPageLeft.Pressed += PinPageNumberLeft;
-            workTable.PlacedBooks[0].activeBookUI.pinPageRight.Pressed += PinPageNumberRight;
+            workTable.PlacedBooks[0].ActiveBookUI.pinPageLeft.Pressed += PinPageNumberLeft;
+            workTable.PlacedBooks[0].ActiveBookUI.pinPageRight.Pressed += PinPageNumberRight;
 
 
             
@@ -111,14 +111,14 @@ public partial class WorkArea : Node3D, IInteractable
     public void PinPageNumberLeft()
     {
         
-        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
+        int leftIndex = (workTable.PlacedBooks[0].ActiveBookUI.CurrentState - 1) * 2;
         EmitSignal(SignalName.PagedPinned, leftIndex);
     }
 
     public void PinPageNumberRight()
     {
         
-        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
+        int leftIndex = (workTable.PlacedBooks[0].ActiveBookUI.CurrentState - 1) * 2;
         int rightIndex = leftIndex + 1;
         EmitSignal(SignalName.PagedPinned, rightIndex);
     }
