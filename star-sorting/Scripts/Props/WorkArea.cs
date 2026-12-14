@@ -87,6 +87,7 @@ public partial class WorkArea : Node3D, IInteractable
     //IInteractable implementation
     public void Interact()
     {
+        if (workTable.PlacedBooks.Count== 0) return;
         if (workTable.PlacedBooks[0].activeBookUI != null) return;
         //OpenNotes(UIMode.FullScreen);
         if(workTable.PlacedBooks.Count > 0)
