@@ -82,11 +82,13 @@ public partial class StarMapPrototype1 : Node3D
     bool wiggleMouse = false;
     //1 or -1 othrwise wont work
     int wiggleMouseDirection = 1;
+    int pinnedPage = 0;
     public override void _Ready()
     {
+        
         rayCast = new RayCast3D();
         AddChild(rayCast);
-
+        
         var nodeArray = FindChildren("*Constellation*");
 
         foreach (var node in nodeArray)
@@ -133,6 +135,8 @@ public partial class StarMapPrototype1 : Node3D
             (camera.GetChild(0) as MeshInstance3D).Visible = false;
             (camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
+        bookTable.workArea.PagedPinned += PinPage;
+
         CreateOverlay();
     }
     public override void _ExitTree()
@@ -170,6 +174,11 @@ public partial class StarMapPrototype1 : Node3D
     //    }
     //}
     
+    public void PinPage(int page)
+    {
+        pinnedPage = page;
+    }
+
     private void ToggleBook(Book book)
     {
         if (book.IsReadingOpen)
@@ -178,7 +187,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         else
         {
-            book.OpenInWorkstation();
+            book.OpenInWorkstation(pinnedPage);
         }
     }
     //

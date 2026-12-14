@@ -13,7 +13,8 @@ public partial class WorkArea : Node3D, IInteractable
 
     public string PromptMessage => "Scratchpad";
     public bool CanInteract { get; set; } = true;
-
+    [Signal]
+    public delegate void PagedPinnedEventHandler(int page);
 
     private WorkTable workTable;
     private Notes activeNotesUI;
@@ -96,9 +97,9 @@ public partial class WorkArea : Node3D, IInteractable
             workTable.PlacedBooks[0].activeBookUI.pinPageLeft.Pressed += PinPageNumberLeft;
             workTable.PlacedBooks[0].activeBookUI.pinPageRight.Pressed += PinPageNumberRight;
 
-            workTable.PlacedBooks[0].activeBookUI.pinPageLeft.Visible = true;
-            workTable.PlacedBooks[0].activeBookUI.pinPageRight.Visible = true;
 
+            
+            
 
             GameEvents.Instance.EmitReadingStarted();
         }
@@ -108,16 +109,17 @@ public partial class WorkArea : Node3D, IInteractable
 
     public void PinPageNumberLeft()
     {
-        GD.Print("pin page");
-        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
         
+        int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
+        EmitSignal(SignalName.PagedPinned, leftIndex);
     }
 
     public void PinPageNumberRight()
     {
-        GD.Print("pin page");
+        
         int leftIndex = (workTable.PlacedBooks[0].activeBookUI.CurrentState - 1) * 2;
         int rightIndex = leftIndex + 1;
+        EmitSignal(SignalName.PagedPinned, rightIndex);
     }
 
     public void ShowPrompt()

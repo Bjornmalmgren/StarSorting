@@ -24,15 +24,15 @@ public partial class BookReader : CanvasLayer
     private SubViewport rightSubViewport;
 
     [Export]
-    private TextureRect leftPageRect;   // left TextureRect
+    public TextureRect leftPageRect;   // left TextureRect
     [Export]
-    private TextureRect rightPageRect;   // Right TextureRect
+    public TextureRect rightPageRect;   // Right TextureRect
 
 
     [Export]
-    private Button prevButton;
+    public Button prevButton;
     [Export]
-    private Button nextButton;
+    public Button nextButton;
     [Export]
     public Button pinPageLeft;
     [Export]
@@ -43,12 +43,12 @@ public partial class BookReader : CanvasLayer
     private bool isDragging = false;
     private Vector2 dragOffset;
 
-    private Texture2D coverPageTexture;
+    public Texture2D coverPageTexture;
     
     public List<Control> pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
-    public void Initialize(BookData data)
+    public void Initialize(BookData data, int page = -1)
     {
         if (data == null)
         {
@@ -102,7 +102,7 @@ public partial class BookReader : CanvasLayer
 
 
         CurrentState = data.LeftAtPage;
-        UpdateBookDisplay();
+        UpdateBookDisplay(page);
     }
     public void UnlockNextConstellationPage(int nextConstellation)
     {
@@ -242,17 +242,19 @@ public partial class BookReader : CanvasLayer
 
 
 
-    private void UpdateBookDisplay()
+    private void UpdateBookDisplay(int page = -1)
     {
         bool isClosed = (CurrentState == 0);
-        if (isClosed)
+        if (isClosed && page == -1)
         {
             prevButton.Visible = false;
             leftPageRect.Visible = false;
             rightPageRect.Visible = true;
             rightPageRect.Texture = coverPageTexture;
+            pinPageRight.Visible = false;
+            pinPageLeft.Visible = false;
         }
-        else
+        else if(page == -1)
         {
 
             if (rightPageRect != null)
@@ -264,16 +266,50 @@ public partial class BookReader : CanvasLayer
         int rightIndex = leftIndex + 1;
         for (int i = 0; i < pages.Count; i++)
         {
-            pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
+            if(page != -1)
+            {
+                if(page == i)
+                {
+                    pages[i].Visible = true;
+                }
+                else
+                {
+                    pages[i].Visible =false;
+                    
+                }
+
+                if( i == rightIndex && i != page)
+                {
+                    rightPageRect.Texture = null;
+                }
+                else if(i == leftIndex && i != page) 
+                {
+                    leftPageRect.Texture = null;
+                }
+            }
+            else
+            {
+                pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
+            }
+            
         }
         int totalSpreads = Mathf.CeilToInt(pages.Count / 2f);
         if (prevButton != null)
         {
             prevButton.Visible = CurrentState > 0;
+            pinPageLeft.Visible = CurrentState > 0;
         }
         if (nextButton != null)
         {
             nextButton.Visible = CurrentState < totalSpreads;
+            pinPageRight.Visible = CurrentState < totalSpreads;
+        }
+        if(page != -1)
+        {
+            prevButton.Visible = false;
+            nextButton.Visible = false;
+            pinPageLeft.Visible = false;
+            pinPageRight.Visible = false;
         }
     }
 
