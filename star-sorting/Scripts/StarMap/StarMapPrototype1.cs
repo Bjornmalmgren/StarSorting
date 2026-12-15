@@ -26,8 +26,8 @@ public partial class StarMapPrototype1 : Node3D
     Label holdingStarLabel;
     [Export]
     Sprite2D starHolder;
-    [Export]
-    Node2D drawSystem;
+    //[Export]
+    //Node2D drawSystem;
     [Export]
     public ConstellationManager ConstellationManager;
     [Export]
@@ -57,7 +57,7 @@ public partial class StarMapPrototype1 : Node3D
 
     bool mouseCameraMovement = true;
     public bool OperateStarMap = false;
-    bool currentlyDrawing = false;
+    //bool currentlyDrawing = false;
     int currentGrid = 44 + 7;
     float cameraSpeed = 0.06f;
     float cameraSpeedFaster = 0.04f;
@@ -251,7 +251,7 @@ public partial class StarMapPrototype1 : Node3D
             }
             starHolder.Position = GetViewport().GetMousePosition() + new Vector2(50 * sideOfScreen, 0);
             //pickup
-            if (InputManager.Instance.MouseLeftJustPressed && currentlyHoveringStar && CurrentlyHeldStar == null && !currentlyDrawing)
+            if (InputManager.Instance.MouseLeftJustPressed && currentlyHoveringStar && CurrentlyHeldStar == null)
             {
 
                 CurrentlyHeldStar = ConstellationManager.Stars[currentHoverinStarIndex];
@@ -262,7 +262,7 @@ public partial class StarMapPrototype1 : Node3D
 
 
             }
-            else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !currentlyDrawing)
+            else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null)
             {
 
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
@@ -399,7 +399,6 @@ public partial class StarMapPrototype1 : Node3D
 
         if (InputManager.Instance.PreviousPressed && CurrentlyHeldStar == null)
         {
-            currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;
             ToggleBook(CelestialBook);
             //open book
@@ -413,7 +412,7 @@ public partial class StarMapPrototype1 : Node3D
             //bookTable?.workArea?.ToggleStarmapNotes();
             InputManager.Instance.TabMenuPressed = false;
         }
-        if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null && !currentlyDrawing)
+        if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar == null)
         {
 
             rayCast.ForceRaycastUpdate();
@@ -431,14 +430,14 @@ public partial class StarMapPrototype1 : Node3D
 
 
         }
-        else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !currentlyDrawing && !mouseCameraMovement)
+        else if (InputManager.Instance.MouseLeftJustPressed && CurrentlyHeldStar != null && !mouseCameraMovement)
         {
             (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
             CurrentlyHeldStar = null;
             holdingStarLabel.Text = "";
 
         }
-        if (CurrentlyHeldStar != null && !currentlyDrawing && !mouseCameraMovement)
+        if (CurrentlyHeldStar != null  && !mouseCameraMovement)
         {
             Vector3 newPosition = camera.GlobalPosition;
             newPosition.Z = CurrentlyHeldStar.GlobalPosition.Z;
@@ -449,10 +448,10 @@ public partial class StarMapPrototype1 : Node3D
     public void StarMapExit()
     {
         mousePositionWhenExiting = GetViewport().GetMousePosition();
-        (drawSystem as CanvasDraw).InDrawMode = false;
-        (drawSystem as CanvasDraw).Menu.Visible = false;
+        //(drawSystem as CanvasDraw).InDrawMode = false;
+        //(drawSystem as CanvasDraw).Menu.Visible = false;
         starHolder.Visible = false;
-        currentlyDrawing = false;
+        //currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
         //if (storedBookContainer != null)

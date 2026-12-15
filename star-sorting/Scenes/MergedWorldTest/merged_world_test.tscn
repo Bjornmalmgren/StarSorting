@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
-[ext_resource type="PackedScene" uid="uid://dsbw8ex6ul3cs" path="res://Assets/ArmillerySphere/armillery_sphere_BC.tscn" id="10_mcxj7"]
 
 [sub_resource type="Sky" id="Sky_efgwt"]
 sky_material = ExtResource("7_0atyl")
@@ -107,6 +106,3 @@ size = 100.0
 
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
 visible = false
-
-[node name="armillery sphere" parent="." unique_id=52983572 instance=ExtResource("10_mcxj7")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45821786, 0.0056746006, -5.0423293)
