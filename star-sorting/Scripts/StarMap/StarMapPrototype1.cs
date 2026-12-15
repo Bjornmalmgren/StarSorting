@@ -34,10 +34,11 @@ public partial class StarMapPrototype1 : Node3D
     public CanvasLayer GridOverlay;
     [Export]
     public CanvasLayer StarmapUI;
-
-    //Worktable exports
     [Export]
-    WorkTable bookTable;
+    public Book CelestialBook;
+    //Worktable exports
+    //[Export]
+    //WorkTable bookTable;
     //[Export]
     //Control storedBookContainer;
     //[Export]
@@ -135,7 +136,7 @@ public partial class StarMapPrototype1 : Node3D
             (camera.GetChild(0) as MeshInstance3D).Visible = false;
             (camera.GetChild(1) as MeshInstance3D).Visible = false;
         }
-        bookTable.WorkArea.PagedPinned += PinPage;
+        GameEvents.Instance.PagePin += PinPage;
 
         CreateOverlay();
     }
@@ -441,11 +442,12 @@ public partial class StarMapPrototype1 : Node3D
         {
             currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;
+            ToggleBook(CelestialBook);
             //open book
-            foreach (Book book in bookTable.PlacedBooks)
-            {
-                ToggleBook(book);
-            }
+            //foreach (Book book in bookTable.PlacedBooks)
+            //{
+            //    ToggleBook(book);
+            //}
         }
         if(InputManager.Instance.TabMenuPressed)
         {
@@ -498,8 +500,8 @@ public partial class StarMapPrototype1 : Node3D
         //{
         //    storedBookContainer.Visible = false;
         //}
-        bookTable?.CloseAllBooks();
-        bookTable?.WorkArea?.CloseNotesUI();
+        //bookTable?.CloseAllBooks();
+        //bookTable?.WorkArea?.CloseNotesUI();
         StarmapUI.Visible = false;
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;

@@ -27,6 +27,9 @@ public partial class GameEvents : Node
     public delegate void HoveringPageEventHandler();
     [Signal]
     public delegate void EndHoveringPageEventHandler();
+    [Signal]
+    public delegate void PagePinEventHandler(int index);
+
 
 
     public override void _Ready()
@@ -77,5 +80,10 @@ public partial class GameEvents : Node
     {
         EmitSignal(SignalName.EndHoveringPage);
     }
+    public void EmitPagePin(int index)
+    {
+        EmitSignal(SignalName.PagePin, index);
+    }
+
 
 }

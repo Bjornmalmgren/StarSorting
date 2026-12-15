@@ -114,7 +114,7 @@ OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser")]
 script = ExtResource("5_3ghi2")
-constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3"), null]
+constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
 positionChoser = NodePath("ChosePosition")
 
 [node name="ChosePosition" type="Node3D" parent="ConstellationManager" unique_id=1072206434]
