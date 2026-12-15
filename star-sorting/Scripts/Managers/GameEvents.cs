@@ -23,6 +23,10 @@ public partial class GameEvents : Node
     public delegate void MouseEnteredStarEventHandler(int StarIndex, int ConstellationIndex);
     [Signal]
     public delegate void MouseExitedStarEventHandler(int StarIndex, int ConstellationIndex);
+    [Signal]
+    public delegate void HoveringPageEventHandler();
+    [Signal]
+    public delegate void EndHoveringPageEventHandler();
 
 
     public override void _Ready()
@@ -64,6 +68,14 @@ public partial class GameEvents : Node
     public void EmitMouseExitedStar(int StarIndex, int ConstellationIndex)
     {
         EmitSignal(SignalName.MouseExitedStar, StarIndex, ConstellationIndex);
+    }
+    public void EmitHoveringPage()
+    {
+        EmitSignal(SignalName.HoveringPage);
+    }
+    public void EmitEndHoveringPage()
+    {
+        EmitSignal(SignalName.EndHoveringPage);
     }
 
 }

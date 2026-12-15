@@ -190,5 +190,7 @@ size_flags_vertical = 8
 text = "Pin Page"
 autowrap_mode = 2
 
+[connection signal="mouse_entered" from="FullscreenOverlay/BookRoot/HBoxContainer" to="." method="HoveringPages"]
+[connection signal="mouse_exited" from="FullscreenOverlay/BookRoot/HBoxContainer" to="." method="EndHoveringPages"]
 [connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonPrevious" to="." method="OnButtonPreviousPressed"]
 [connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonNext" to="." method="OnButtonNextPressed"]

@@ -97,6 +97,8 @@ public partial class CanvasDraw : Node2D
         lastMousePos = currentMousePosition;
         currentMousePosition = GetGlobalMousePosition();
         QueueRedraw();
+        GameEvents.Instance.HoveringPage += HoveringGUI;
+        GameEvents.Instance.EndHoveringPage += NotHoveringGUI;
 
     }
 

@@ -311,6 +311,7 @@ public partial class BookReader : CanvasLayer
             nextButton.Visible = false;
             pinPageLeft.Visible = false;
             pinPageRight.Visible = false;
+            
         }
     }
 
@@ -339,5 +340,16 @@ public partial class BookReader : CanvasLayer
 
         img.Rotate90(clockwise ? ClockDirection.Clockwise : ClockDirection.Counterclockwise);
         return ImageTexture.CreateFromImage(img);
+    }
+
+    public void HoveringPages()
+    {
+        GameEvents.Instance.EmitHoveringPage();
+    }
+
+    public void EndHoveringPages()
+    {
+        if(!isDragging)
+            GameEvents.Instance.EmitEndHoveringPage();
     }
 }
