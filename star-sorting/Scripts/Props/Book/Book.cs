@@ -50,6 +50,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
 
         if (Data != null)
         {
+            Data = (BookData)Data.Duplicate();
             UpdateBookVisuals();
         }
         if (Engine.IsEditorHint())
@@ -67,6 +68,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         {
             GameEvents.Instance.ReadingEnded -= CloseReadingUI;
         }
+       
     }
     private void UpdateBookVisuals()
     {

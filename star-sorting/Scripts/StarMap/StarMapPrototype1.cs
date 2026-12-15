@@ -139,6 +139,11 @@ public partial class StarMapPrototype1 : Node3D
     }
     public override void _ExitTree()
     {
+        GameEvents.Instance.StarmapEnded -= StarMapExit;
+        GameEvents.Instance.StarmapStarted -= StarMapEnter;
+        GameEvents.Instance.MouseEnteredStar -= MouseEnteredStar;
+        GameEvents.Instance.MouseExitedStar -= MouseExitedStar;
+        GameEvents.Instance.PagePin -= PinPage;
         //if (bookTable != null)
         //{
         //    bookTable.BooksChanged -= RefreshBookButtons;

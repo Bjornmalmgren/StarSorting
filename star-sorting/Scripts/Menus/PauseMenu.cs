@@ -14,6 +14,10 @@ public partial class PauseMenu : CanvasLayer
     {
         inputPanel.Visible = true;
     }
+    public void OnRestartPressed()
+    {
+        GetTree().ReloadCurrentScene();
+    }
     public void OnClosePressed()
     {
         GetTree().Quit();
