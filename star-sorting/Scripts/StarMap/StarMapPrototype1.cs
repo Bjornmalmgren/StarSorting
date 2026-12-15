@@ -437,7 +437,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         cameraSpeedFaster = 0;
 
-        if (InputManager.Instance.ChangeToDrawingModePressed && CurrentlyHeldStar == null)
+        if (InputManager.Instance.PreviousPressed && CurrentlyHeldStar == null)
         {
             currentlyDrawing = !currentlyDrawing;
             starHolder.Visible = !starHolder.Visible;

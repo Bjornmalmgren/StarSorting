@@ -131,9 +131,9 @@ public partial class BookReader : CanvasLayer
             InputManager.Instance.NextPressed = false;
             OnButtonNextPressed();
         }
-        if (InputManager.Instance.ChangeToDrawingModePressed)
+        if (InputManager.Instance.PreviousPressed)
         {
-            InputManager.Instance.ChangeToDrawingModePressed = false;
+            InputManager.Instance.PreviousPressed = false;
             OnButtonPreviousPressed();
         }
     }
