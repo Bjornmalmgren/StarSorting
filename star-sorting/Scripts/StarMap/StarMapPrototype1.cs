@@ -24,8 +24,8 @@ public partial class StarMapPrototype1 : Node3D
     Label gridLabel;
     [Export]
     Label holdingStarLabel;
-    [Export]
-    Sprite2D starHolder;
+    //[Export]
+    //Sprite2D starHolder;
     //[Export]
     //Node2D drawSystem;
     [Export]
@@ -247,9 +247,10 @@ public partial class StarMapPrototype1 : Node3D
             //picking up stars
             
            
-            starHolder.Position = GetViewport().GetMousePosition()+new Vector2(-25,0) ;
-            holdingStarLabel.Position = new Vector2(100, 0);
-            gridLabel.Position = new Vector2(100, 50);
+            gridLabel.Position = GetViewport().GetMousePosition()+new Vector2(-25,0) ;
+            holdingStarLabel.Position = GetViewport().GetMousePosition() + new Vector2(-25, 0);
+            holdingStarLabel.Position += new Vector2(100, 0);
+            gridLabel.Position += new Vector2(100, 50);
             //pickup
             if (InputManager.Instance.MouseLeftJustPressed && currentlyHoveringStar && CurrentlyHeldStar == null)
             {
@@ -451,7 +452,7 @@ public partial class StarMapPrototype1 : Node3D
         mousePositionWhenExiting = GetViewport().GetMousePosition();
         //(drawSystem as CanvasDraw).InDrawMode = false;
         //(drawSystem as CanvasDraw).Menu.Visible = false;
-        starHolder.Visible = false;
+        //starHolder.Visible = false;
         //currentlyDrawing = false;
         GridOverlay.Visible = false;
         OperateStarMap = false;
@@ -470,11 +471,11 @@ public partial class StarMapPrototype1 : Node3D
 
     public void StarMapEnter()
     {
-        Input.MouseMode = Input.MouseModeEnum.ConfinedHidden;
+        Input.MouseMode = Input.MouseModeEnum.Confined;
         GridOverlay.Visible = true;
         OperateStarMap = true;
         camera.Current = true;
-        starHolder.Visible = true;
+        //starHolder.Visible = true;
         ToggleBook(CelestialBook);
         //if (storedBookContainer != null)
         //{

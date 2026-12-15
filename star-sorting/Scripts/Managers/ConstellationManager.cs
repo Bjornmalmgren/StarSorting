@@ -31,6 +31,8 @@ public partial class ConstellationManager : Node3D
     [Export]
     Node3D positionChoser;
 
+    [Export]
+    private Array<MeshInstance3D> completeConstellations;
     public Callable GetPositionAndDrawArray
     {
         get => Callable.From(ChangeExistingConstellations);
@@ -663,6 +665,16 @@ public partial class ConstellationManager : Node3D
     {
 
         constellations[GameProgression.Instance.GetCurrentConstellation()].CheckCorrectPositions((Stars[StarIndex] as StarPrototype).TypeOfStar, Stars[StarIndex].GlobalPosition, StarIndex);
+        
+    }
+
+    public void ShowCompleteConstellation(int completeConstellation)
+    {
+        completeConstellations[completeConstellation].Visible = true;
+        for(int i = 0; i < constellations[completeConstellation].correctStarsInConstellation.Count; i++)
+        {
+            constellations[completeConstellation].correctStarsInConstellation[i].Visible = false;
+        }
         
     }
 

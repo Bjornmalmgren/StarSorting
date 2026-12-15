@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://bakmoic5cyp0f" path="res://Scripts/Grid.cs" id="3_7fhu6"]
 [ext_resource type="PackedScene" uid="uid://bqepf8s4nx4f5" path="res://Scenes/StarMapPrototype/Constellation.tscn" id="4_c6in8"]
 [ext_resource type="Script" uid="uid://defukebk2uqqb" path="res://Scripts/Managers/ConstellationManager.cs" id="5_3ghi2"]
+[ext_resource type="Texture2D" uid="uid://lcnice0eacv2" path="res://Images/StarConstelation03.png" id="6_1k2ha"]
+[ext_resource type="Texture2D" uid="uid://qqvvgalqlcjk" path="res://Images/StarConstelation01.png" id="6_gokfv"]
+[ext_resource type="Texture2D" uid="uid://dyxmxl765y4jt" path="res://Images/StarConstelation02.png" id="7_0ijk4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fhu6"]
 albedo_color = Color(1, 0, 0, 1)
@@ -30,13 +33,33 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "ConstellationManager", "GridOverlay", "StarmapUI")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drx5q"]
+transparency = 1
+albedo_texture = ExtResource("6_gokfv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g7wuw"]
+material = SubResource("StandardMaterial3D_drx5q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_856jo"]
+transparency = 1
+albedo_texture = ExtResource("7_0ijk4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ip3n7"]
+material = SubResource("StandardMaterial3D_856jo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aenr5"]
+transparency = 1
+albedo_texture = ExtResource("6_1k2ha")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gtmse"]
+material = SubResource("StandardMaterial3D_aenr5")
+
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "ConstellationManager", "GridOverlay", "StarmapUI")]
 script = ExtResource("1_6usu6")
 starMapGrid = NodePath("StarMapGrid")
 camera = NodePath("Camera3D")
-gridLabel = NodePath("StarmapUI/BesideMouse/GridLabel")
-holdingStarLabel = NodePath("StarmapUI/BesideMouse/StarHoldingLabel")
-starHolder = NodePath("StarmapUI/BesideMouse")
+gridLabel = NodePath("StarmapUI/GridLabel")
+holdingStarLabel = NodePath("StarmapUI/StarHoldingLabel")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
 StarmapUI = NodePath("StarmapUI")
@@ -89,7 +112,7 @@ disabled = true
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 2
-CorrectPositions = PackedVector2Array(122, 45, 130, 42)
+CorrectPositions = PackedVector2Array(122, 45, 128, 43)
 CorrectStars = [0, 3]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 
@@ -106,14 +129,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 63.984)
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 4
-CorrectPositions = PackedVector2Array(129, 14, 135, 9, 134, 19, 139, 13)
+CorrectPositions = PackedVector2Array(129.5, 14, 134.5, 9.5, 134, 18, 138, 13)
 CorrectStars = [0, 3, 5, 1]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
 
-[node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser")]
+[node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser", "completeConstellations")]
 script = ExtResource("5_3ghi2")
 constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
 positionChoser = NodePath("ChosePosition")
+completeConstellations = [NodePath("../MeshInstance3D"), NodePath("../MeshInstance3D2"), NodePath("../MeshInstance3D3")]
 
 [node name="ChosePosition" type="Node3D" parent="ConstellationManager" unique_id=1072206434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.821667, 18.764416, -9.400113)
@@ -139,18 +163,18 @@ visible = false
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_1k2ha")
 
-[node name="GridLabel" type="Label" parent="StarmapUI/BesideMouse" unique_id=1515303695]
-offset_left = 102.66667
-offset_top = -34.666668
-offset_right = 142.66667
-offset_bottom = -11.666668
+[node name="GridLabel" type="Label" parent="StarmapUI" unique_id=1515303695]
+offset_left = 77.0
+offset_top = -26.0
+offset_right = 117.0
+offset_bottom = 8.0
 label_settings = SubResource("LabelSettings_1k2ha")
 
-[node name="StarHoldingLabel" type="Label" parent="StarmapUI/BesideMouse" unique_id=1001955539]
-offset_left = 100.0
-offset_top = -13.333333
-offset_right = 140.0
-offset_bottom = 20.666668
+[node name="StarHoldingLabel" type="Label" parent="StarmapUI" unique_id=1001955539]
+offset_left = 75.0
+offset_top = -10.0
+offset_right = 115.0
+offset_bottom = 24.0
 label_settings = SubResource("LabelSettings_g7wuw")
 
 [node name="GridPositionOverlay" type="CanvasLayer" parent="." unique_id=1276819852]
@@ -198,3 +222,18 @@ offset_left = -215.0
 offset_top = -234.0
 grow_horizontal = 0
 grow_vertical = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1948662042]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 25.152657, 44.17014, -8.727608)
+visible = false
+mesh = SubResource("PlaneMesh_g7wuw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=849871632]
+transform = Transform3D(12, 0, 0, 0, -5.2453663e-07, -12, 0, 12, -5.2453663e-07, 60.45149, 41.02342, -9.130196)
+visible = false
+mesh = SubResource("PlaneMesh_ip3n7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1780515031]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 34, 14, -9)
+visible = false
+mesh = SubResource("PlaneMesh_gtmse")

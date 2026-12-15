@@ -48,7 +48,7 @@ public partial class Constellation : Node3D
     [Export]
     bool debug = false;
     [Export]
-    private Array<Node3D> correctStarsInConstellation = new Array<Node3D>();
+    public Array<Node3D> correctStarsInConstellation = new Array<Node3D>();
 
     public override void _Ready()
     {
@@ -141,6 +141,7 @@ public partial class Constellation : Node3D
 
             GameEvents.Instance.EmitConstellationDone(OrderToDrawBetweenStars, CorrectPositions, correctStarsInConstellation);
             isConstellationDone = true;
+            (GetParent() as StarMapPrototype1).ConstellationManager.ShowCompleteConstellation(GameProgression.Instance.GetCurrentConstellation());
             GameProgression.Instance.NextConstellation();
         }
 

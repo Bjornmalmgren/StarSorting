@@ -3,12 +3,25 @@
 [ext_resource type="PackedScene" uid="uid://flscfr31xoqa" path="res://Scenes/EnvBlocking/Observatory_v2.tscn" id="1_61tx4"]
 [ext_resource type="PackedScene" uid="uid://cpx6mih7appuk" path="res://Scenes/PlayerScene/player.tscn" id="2_67l1d"]
 [ext_resource type="PackedScene" uid="uid://bqudq6kxckdto" path="res://Scenes/BookPrototype/BaseBook.tscn" id="3_efgwt"]
-[ext_resource type="Resource" uid="uid://b7ssgbfk7qrab" path="res://Scenes/BookPrototype/CelestialCartography101.tres" id="4_0atyl"]
+[ext_resource type="ArrayMesh" uid="uid://cpg5lcxv5xbd2" path="res://Assets/Book.fbx" id="4_aberv"]
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
+[ext_resource type="Texture2D" uid="uid://cwa555u00e42n" path="res://Assets/BookPrototypeAtlas.tres" id="5_sbfn5"]
+[ext_resource type="PackedScene" uid="uid://tkjepy7yldrw" path="res://Scenes/BookPrototype/CelestialCartography101Pages.tscn" id="6_5qjyo"]
 [ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
+[ext_resource type="Script" uid="uid://byghvsccelgsp" path="res://Scripts/Props/Book/BookData.cs" id="7_3s2nk"]
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
+[ext_resource type="Texture2D" uid="uid://lcnice0eacv2" path="res://Images/StarConstelation03.png" id="13_kdc6b"]
+
+[sub_resource type="Resource" id="Resource_aberv"]
+script = ExtResource("7_3s2nk")
+Title = "Celestial Cartography 101"
+FrontCoverTexture = ExtResource("5_sbfn5")
+PagesContentScene = ExtResource("6_5qjyo")
+RotateCover90Degrees = true
+BookMesh = ExtResource("4_aberv")
+metadata/_custom_type_script = "uid://byghvsccelgsp"
 
 [sub_resource type="Sky" id="Sky_efgwt"]
 sky_material = ExtResource("7_0atyl")
@@ -17,6 +30,12 @@ sky_material = ExtResource("7_0atyl")
 background_mode = 2
 sky = SubResource("Sky_efgwt")
 tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbfn5"]
+albedo_texture = ExtResource("13_kdc6b")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5nfw5"]
+material = SubResource("StandardMaterial3D_sbfn5")
 
 [node name="MergedWorldTest" type="Node3D" unique_id=2018115536]
 
@@ -28,7 +47,7 @@ PauseMenu = NodePath("../PauseMenu")
 
 [node name="Celestial Cartography 101" parent="." unique_id=966136128 instance=ExtResource("3_efgwt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8011155, 0.9274585, -4.7476034)
-Data = ExtResource("4_0atyl")
+Data = SubResource("Resource_aberv")
 ModelRotationDegrees = Vector3(-90, 90, 0)
 ModelScale = 100.0
 
@@ -106,3 +125,8 @@ size = 100.0
 
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
 visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=153067206]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 134.03738, 14.008331, -9)
+visible = false
+mesh = SubResource("PlaneMesh_5nfw5")
