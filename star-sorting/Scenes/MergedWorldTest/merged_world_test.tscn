@@ -7,10 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
 [ext_resource type="Texture2D" uid="uid://cwa555u00e42n" path="res://Assets/BookPrototypeAtlas.tres" id="5_sbfn5"]
 [ext_resource type="PackedScene" uid="uid://tkjepy7yldrw" path="res://Scenes/BookPrototype/CelestialCartography101Pages.tscn" id="6_5qjyo"]
-[ext_resource type="Material" uid="uid://biny8m7o0amgi" path="res://Scenes/ShaderTesting/materials/space.tres" id="7_0atyl"]
 [ext_resource type="Script" uid="uid://byghvsccelgsp" path="res://Scripts/Props/Book/BookData.cs" id="7_3s2nk"]
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
+[ext_resource type="Texture2D" uid="uid://cqefa0b4yenux" path="res://Assets/Textures/NightSky/NightSprite2_4096.hdr" id="9_3s2nk"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
 [ext_resource type="Texture2D" uid="uid://lcnice0eacv2" path="res://Images/StarConstelation03.png" id="13_kdc6b"]
 
@@ -23,12 +23,16 @@ RotateCover90Degrees = true
 BookMesh = ExtResource("4_aberv")
 metadata/_custom_type_script = "uid://byghvsccelgsp"
 
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_aberv"]
+panorama = ExtResource("9_3s2nk")
+
 [sub_resource type="Sky" id="Sky_efgwt"]
-sky_material = ExtResource("7_0atyl")
+sky_material = SubResource("PanoramaSkyMaterial_aberv")
 
 [sub_resource type="Environment" id="Environment_tlm5k"]
 background_mode = 2
 sky = SubResource("Sky_efgwt")
+sky_rotation = Vector3(0, 0, 1.5707964)
 tonemap_mode = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbfn5"]
