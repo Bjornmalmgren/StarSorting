@@ -8,16 +8,17 @@ viewport_path = NodePath("LeftSubviewport")
 [sub_resource type="ViewportTexture" id="ViewportTexture_25xp6"]
 viewport_path = NodePath("RightSubviewport")
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "LeftPageRect", "RightPageRect", "PrevButton", "NextButton", "PinPageLeft", "PinPageRight")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1951357638 node_paths=PackedStringArray("bookRootControl", "backgroundDimmer", "leftSubViewport", "rightSubViewport", "LeftPageRect", "RightPageRect", "LeftPageView", "RightPageView", "PrevButton", "NextButton", "PinPageLeft", "PinPageRight")]
 layer = 3
 script = ExtResource("1_rrtj1")
 bookRootControl = NodePath("FullscreenOverlay/BookRoot")
-workstationWindowSize = Vector2(500, 350)
 backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
 leftSubViewport = NodePath("LeftSubviewport")
 rightSubViewport = NodePath("RightSubviewport")
 LeftPageRect = NodePath("FullscreenOverlay/BookRoot/LeftTexture")
 RightPageRect = NodePath("FullscreenOverlay/BookRoot/RightTexture")
+LeftPageView = NodePath("FullscreenOverlay/BookRoot/Control/LeftPageView")
+RightPageView = NodePath("FullscreenOverlay/BookRoot/Control/RightPageView")
 PrevButton = NodePath("FullscreenOverlay/BookRoot/ButtonPrevious")
 NextButton = NodePath("FullscreenOverlay/BookRoot/ButtonNext")
 PinPageLeft = NodePath("FullscreenOverlay/BookRoot/PinPageLeft")
@@ -64,12 +65,14 @@ offset_right = 701.0
 offset_bottom = 500.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="LeftTexture" type="TextureRect" parent="FullscreenOverlay/BookRoot" unique_id=1848282559]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5
 anchor_bottom = 1.0
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
 
@@ -79,32 +82,38 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="FullscreenOverlay/BookRoot" unique_id=27837651]
+[node name="Control" type="Control" parent="FullscreenOverlay/BookRoot" unique_id=468381660]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="LeftPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/HBoxContainer" unique_id=2124691157]
-layout_mode = 2
-size_flags_horizontal = 3
 mouse_filter = 2
+
+[node name="LeftPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/Control" unique_id=2124691157]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+size_flags_horizontal = 3
+mouse_filter = 0
 texture = SubResource("ViewportTexture_67vl3")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RightPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/HBoxContainer" unique_id=308756945]
-layout_mode = 2
+[node name="RightPageView" type="TextureRect" parent="FullscreenOverlay/BookRoot/Control" unique_id=308756945]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
 size_flags_horizontal = 3
-mouse_filter = 2
+mouse_filter = 0
 texture = SubResource("ViewportTexture_25xp6")
 expand_mode = 1
 stretch_mode = 5
@@ -184,7 +193,5 @@ size_flags_vertical = 8
 text = "Pin Page"
 autowrap_mode = 2
 
-[connection signal="mouse_entered" from="FullscreenOverlay/BookRoot/HBoxContainer" to="." method="HoveringPages"]
-[connection signal="mouse_exited" from="FullscreenOverlay/BookRoot/HBoxContainer" to="." method="EndHoveringPages"]
 [connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonPrevious" to="." method="OnButtonPreviousPressed"]
 [connection signal="pressed" from="FullscreenOverlay/BookRoot/ButtonNext" to="." method="OnButtonNextPressed"]

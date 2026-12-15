@@ -27,6 +27,10 @@ public partial class BookReader : CanvasLayer
     public TextureRect LeftPageRect;   // left TextureRect
     [Export]
     public TextureRect RightPageRect;   // Right TextureRect
+    [Export]
+    public TextureRect LeftPageView;   // left TextureRect
+    [Export]
+    public TextureRect RightPageView;   // Right TextureRect
 
 
     [Export]
@@ -115,7 +119,14 @@ public partial class BookReader : CanvasLayer
     {
         if (bookRootControl != null)
         {
-            bookRootControl.GuiInput += OnBookGuiInput;
+            Control[] dragHandles = {LeftPageView, RightPageView};
+            foreach (Control handle in dragHandles)
+            {
+                if (handle != null)
+                {
+                    handle.GuiInput += OnBookGuiInput;
+                }
+            }
             GameProgression.Instance.NewConstellationUnlocked += UnlockNextConstellationPage;
         }
         currentConstellation = GameProgression.Instance.GetCurrentConstellation();
@@ -264,6 +275,19 @@ public partial class BookReader : CanvasLayer
         }
         int leftIndex = (CurrentState - 1) * 2;
         int rightIndex = leftIndex + 1;
+        bool hasLeftPage = (page != -1) ? (page == leftIndex && page >= 0 && page < Pages.Count): (!isClosed && leftIndex >= 0 && leftIndex < Pages.Count);
+
+        bool hasRightPage = (page != -1) ? (page == rightIndex && page >= 0 && page < Pages.Count): (!isClosed && rightIndex >= 0 && rightIndex < Pages.Count);
+
+        if (LeftPageView != null)
+        {
+            LeftPageView.Visible = hasLeftPage;
+
+        }
+        if (RightPageView != null)
+        {
+            RightPageView.Visible = hasRightPage;
+        }
         for (int i = 0; i < Pages.Count; i++)
         {
             if(page != -1)
