@@ -99,7 +99,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         mousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
 
-        Input.MouseMode = Input.MouseModeEnum.Hidden;
+        Input.MouseMode = Input.MouseModeEnum.ConfinedHidden;
 
         //checks if this is the correct start position
 
@@ -464,7 +464,7 @@ public partial class StarMapPrototype1 : Node3D
 
     public void StarMapEnter()
     {
-        Input.MouseMode = Input.MouseModeEnum.Hidden;
+        Input.MouseMode = Input.MouseModeEnum.ConfinedHidden;
         GridOverlay.Visible = true;
         OperateStarMap = true;
         camera.Current = true;

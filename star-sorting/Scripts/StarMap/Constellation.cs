@@ -119,7 +119,7 @@ public partial class Constellation : Node3D
                     }
                     starInCorrectPosition[i] = true;
                     correctStarsInConstellation[i] = (GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex];
-                    GD.Print("In correct position");
+                    (correctStarsInConstellation[i].GetChild(0).GetChild(0).GetChild(0) as CollisionShape3D).Disabled = true;
 
                 }
                 else
