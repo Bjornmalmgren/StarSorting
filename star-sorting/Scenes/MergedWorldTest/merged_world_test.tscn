@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://flscfr31xoqa" path="res://Scenes/EnvBlocking/Observatory_v2.tscn" id="1_61tx4"]
 [ext_resource type="PackedScene" uid="uid://cpx6mih7appuk" path="res://Scenes/PlayerScene/player.tscn" id="2_67l1d"]
-[ext_resource type="PackedScene" uid="uid://c14bkq03do54v" path="res://Scenes/Props/WorkTable.tscn" id="2_mcxj7"]
 [ext_resource type="PackedScene" uid="uid://bqudq6kxckdto" path="res://Scenes/BookPrototype/BaseBook.tscn" id="3_efgwt"]
 [ext_resource type="Resource" uid="uid://b7ssgbfk7qrab" path="res://Scenes/BookPrototype/CelestialCartography101.tres" id="4_0atyl"]
 [ext_resource type="PackedScene" uid="uid://cnf5bs0ywgdxy" path="res://Scenes/StarMapPrototype/StarMapPrototype1.tscn" id="5_67l1d"]
@@ -10,7 +9,6 @@
 [ext_resource type="Script" uid="uid://ci04vjgddm8lq" path="res://Scripts/StarMap/TextureLoader.cs" id="7_yr7xu"]
 [ext_resource type="Material" uid="uid://dfut0cxhksons" path="res://Assets/Materials/StarmapMaterial.tres" id="8_mx83o"]
 [ext_resource type="PackedScene" uid="uid://bilx2i8agc0qt" path="res://Scenes/Menu/PauseMenu.tscn" id="9_mx83o"]
-[ext_resource type="PackedScene" uid="uid://dsbw8ex6ul3cs" path="res://Assets/ArmillerySphere/armillery_sphere_BC.tscn" id="10_mcxj7"]
 
 [sub_resource type="Sky" id="Sky_efgwt"]
 sky_material = ExtResource("7_0atyl")
@@ -34,9 +32,9 @@ Data = ExtResource("4_0atyl")
 ModelRotationDegrees = Vector3(-90, 90, 0)
 ModelScale = 100.0
 
-[node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("bookTable") instance=ExtResource("5_67l1d")]
+[node name="StarMapPrototype1" parent="." unique_id=1944135883 node_paths=PackedStringArray("CelestialBook") instance=ExtResource("5_67l1d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
-bookTable = NodePath("../WorkTable")
+CelestialBook = NodePath("../Celestial Cartography 101")
 
 [node name="Lighting" type="Node3D" parent="." unique_id=521220023]
 
@@ -108,9 +106,3 @@ size = 100.0
 
 [node name="PauseMenu" parent="." unique_id=1762634797 instance=ExtResource("9_mx83o")]
 visible = false
-
-[node name="armillery sphere" parent="." unique_id=52983572 instance=ExtResource("10_mcxj7")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.45821786, 0.0056746006, -5.0423293)
-
-[node name="WorkTable" parent="." unique_id=1840593339 instance=ExtResource("2_mcxj7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6910658, 0.9791804, 1.6974008)

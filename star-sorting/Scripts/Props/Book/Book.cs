@@ -280,7 +280,6 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         {
             //saves the page the book was on
             Data.LeftAtPage = ActiveBookUI.CurrentState;
-            ActiveBookUI.InWorkStation = false;
             ActiveBookUI.QueueFree();
             ActiveBookUI = null;
             

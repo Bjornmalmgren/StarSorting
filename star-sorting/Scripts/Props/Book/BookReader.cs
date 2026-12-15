@@ -52,7 +52,6 @@ public partial class BookReader : CanvasLayer
     public List<Control> Pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
-    public bool InWorkStation = false;
     public void Initialize(BookData data, int page = -1)
     {
         if (data == null)
@@ -337,11 +336,7 @@ public partial class BookReader : CanvasLayer
             PinPageRight.Visible = false;
             
         }
-        if (!InWorkStation)
-        {
-            PinPageLeft.Visible = false;
-            PinPageRight.Visible = false;
-        }
+
     }
 
     //Rotate texture helper
@@ -380,5 +375,20 @@ public partial class BookReader : CanvasLayer
     {
         if(!isDragging)
             GameEvents.Instance.EmitEndHoveringPage();
+    }
+
+    public void PinPageNumberLeft()
+    {
+
+        int leftIndex = (CurrentState - 1) * 2;
+        GameEvents.Instance.EmitPagePin(leftIndex);
+    }
+
+    public void PinPageNumberRight()
+    {
+
+        int leftIndex = (CurrentState - 1) * 2;
+        int rightIndex = leftIndex + 1;
+        GameEvents.Instance.EmitPagePin(rightIndex);
     }
 }
