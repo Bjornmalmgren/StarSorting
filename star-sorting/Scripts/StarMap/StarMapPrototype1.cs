@@ -99,7 +99,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         mousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
 
-        Input.MouseMode = Input.MouseModeEnum.ConfinedHidden;
+        //Input.MouseMode = Input.MouseModeEnum.ConfinedHidden;
 
         //checks if this is the correct start position
 
