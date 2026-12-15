@@ -456,6 +456,7 @@ public partial class StarMapPrototype1 : Node3D
         //}
         //bookTable?.CloseAllBooks();
         //bookTable?.WorkArea?.CloseNotesUI();
+        CelestialBook.CloseReadingUI();
         StarmapUI.Visible = false;
         camera.Current = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;

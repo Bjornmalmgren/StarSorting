@@ -88,10 +88,10 @@ disabled = true
 [node name="Constellation" parent="." unique_id=441383494 node_paths=PackedStringArray("Camera", "starMapGridMesh") instance=ExtResource("4_c6in8")]
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
-StarsInConstellation = 4
-CorrectPositions = PackedVector2Array(122, 45, 122, 38, 130, 42, 135, 35)
-CorrectStars = [0, 1, 3, 5]
-OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,0", "2,3")
+StarsInConstellation = 2
+CorrectPositions = PackedVector2Array(122, 45, 130, 42)
+CorrectStars = [0, 3]
+OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 
 [node name="Constellation 2" parent="." unique_id=37396266 node_paths=PackedStringArray("Camera", "starMapGridMesh") instance=ExtResource("4_c6in8")]
 Camera = NodePath("../Camera3D")
