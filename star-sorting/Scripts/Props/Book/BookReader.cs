@@ -13,7 +13,7 @@ public partial class BookReader : CanvasLayer
     [Export]
     private Control bookRootControl;
     [Export]
-    private Vector2 workstationWindowSize = new Vector2(550, 380);
+    private Vector2 popUpWindowSize = new Vector2(500, 350);
 
     [Export]
     private ColorRect backgroundDimmer;
