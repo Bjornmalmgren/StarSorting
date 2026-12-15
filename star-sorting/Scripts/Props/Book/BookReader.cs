@@ -24,28 +24,28 @@ public partial class BookReader : CanvasLayer
     private SubViewport rightSubViewport;
 
     [Export]
-    public TextureRect leftPageRect;   // left TextureRect
+    public TextureRect LeftPageRect;   // left TextureRect
     [Export]
-    public TextureRect rightPageRect;   // Right TextureRect
+    public TextureRect RightPageRect;   // Right TextureRect
 
 
     [Export]
-    public Button prevButton;
+    public Button PrevButton;
     [Export]
-    public Button nextButton;
+    public Button NextButton;
     [Export]
-    public Button pinPageLeft;
+    public Button PinPageLeft;
     [Export]
-    public Button pinPageRight;
+    public Button PinPageRight;
 
 
     private bool isWorkstationWindow = false;
     private bool isDragging = false;
     private Vector2 dragOffset;
 
-    public Texture2D coverPageTexture;
+    public Texture2D CoverPageTexture;
     
-    public List<Control> pages = new();
+    public List<Control> Pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
     public void Initialize(BookData data, int page = -1)
@@ -56,14 +56,14 @@ public partial class BookReader : CanvasLayer
         }
         if (data.RotateCover90Degrees)
         {
-            coverPageTexture = RotateTexture90(data.FrontCoverTexture, data.RotateClockwise);
+            CoverPageTexture = RotateTexture90(data.FrontCoverTexture, data.RotateClockwise);
         }
         else
         {
-            coverPageTexture = data.FrontCoverTexture;
+            CoverPageTexture = data.FrontCoverTexture;
         }
 
-        pages.Clear();
+        Pages.Clear();
         if (data.PagesContentScene != null)
         {
             Control contentRoot = data.PagesContentScene.Instantiate<Control>();
@@ -71,17 +71,17 @@ public partial class BookReader : CanvasLayer
             foreach (Node child in contentRoot.GetChildren())
             {
                 if (child is Control pageNode)
-                    pages.Add(pageNode);
+                    Pages.Add(pageNode);
             }
 
             // Even indices (0, 2, 4...) -> Left container | Odd indices (1, 3, 5...) -> Right container
-            for (int i = 0; i < pages.Count; i++)
+            for (int i = 0; i < Pages.Count; i++)
             {
                 SubViewport targetViewport = (i % 2 == 0) ? leftSubViewport : rightSubViewport;
-                pages[i].Owner = null;
-                pages[i].Reparent(targetViewport);
+                Pages[i].Owner = null;
+                Pages[i].Reparent(targetViewport);
 
-                pages[i].Visible = false;
+                Pages[i].Visible = false;
 
 
                 
@@ -92,7 +92,7 @@ public partial class BookReader : CanvasLayer
                 if (GameProgression.Instance.ConstellationsPages[i].X == currentConstellation || GameProgression.Instance.ConstellationsPages[i].X < currentConstellation)
                 {
 
-                    var blackoutChild = pages[i].FindChild("PageBlackout");
+                    var blackoutChild = Pages[i].FindChild("PageBlackout");
                     (blackoutChild as TextureRect).Visible = false;
                 }
             }
@@ -148,7 +148,7 @@ public partial class BookReader : CanvasLayer
     }
     public void OnButtonNextPressed()
     {
-        int totalPages = Mathf.CeilToInt(pages.Count / 2f);
+        int totalPages = Mathf.CeilToInt(Pages.Count / 2f);
         if (CurrentState >= totalPages)
         {
             return;
@@ -247,70 +247,70 @@ public partial class BookReader : CanvasLayer
         bool isClosed = (CurrentState == 0);
         if (isClosed && page == -1)
         {
-            prevButton.Visible = false;
-            leftPageRect.Visible = false;
-            rightPageRect.Visible = true;
-            rightPageRect.Texture = coverPageTexture;
-            pinPageRight.Visible = false;
-            pinPageLeft.Visible = false;
+            PrevButton.Visible = false;
+            LeftPageRect.Visible = false;
+            RightPageRect.Visible = true;
+            RightPageRect.Texture = CoverPageTexture;
+            PinPageRight.Visible = false;
+            PinPageLeft.Visible = false;
         }
         else if(page == -1)
         {
 
-            if (rightPageRect != null)
+            if (RightPageRect != null)
             {
-                rightPageRect.Visible = false;
+                RightPageRect.Visible = false;
             }
         }
         int leftIndex = (CurrentState - 1) * 2;
         int rightIndex = leftIndex + 1;
-        for (int i = 0; i < pages.Count; i++)
+        for (int i = 0; i < Pages.Count; i++)
         {
             if(page != -1)
             {
                 if(page == i)
                 {
-                    pages[i].Visible = true;
+                    Pages[i].Visible = true;
                 }
                 else
                 {
-                    pages[i].Visible =false;
+                    Pages[i].Visible =false;
                     
                 }
 
                 if( i == rightIndex && i != page)
                 {
-                    rightPageRect.Texture = null;
+                    RightPageRect.Texture = null;
                 }
                 else if(i == leftIndex && i != page) 
                 {
-                    leftPageRect.Texture = null;
+                    LeftPageRect.Texture = null;
                 }
             }
             else
             {
-                pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
+                Pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
             }
             
         }
-        int totalSpreads = Mathf.CeilToInt(pages.Count / 2f);
-        if (prevButton != null)
+        int totalSpreads = Mathf.CeilToInt(Pages.Count / 2f);
+        if (PrevButton != null)
         {
-            prevButton.Visible = CurrentState > 0;
-            pinPageLeft.Visible = CurrentState > 0;
+            PrevButton.Visible = CurrentState > 0;
+            PinPageLeft.Visible = CurrentState > 0;
         }
-        if (nextButton != null)
+        if (NextButton != null)
         {
-            nextButton.Visible = CurrentState < totalSpreads;
+            NextButton.Visible = CurrentState < totalSpreads;
             if(!isClosed)
-                pinPageRight.Visible = CurrentState < totalSpreads;
+                PinPageRight.Visible = CurrentState < totalSpreads;
         }
         if(page != -1)
         {
-            prevButton.Visible = false;
-            nextButton.Visible = false;
-            pinPageLeft.Visible = false;
-            pinPageRight.Visible = false;
+            PrevButton.Visible = false;
+            NextButton.Visible = false;
+            PinPageLeft.Visible = false;
+            PinPageRight.Visible = false;
             
         }
     }
