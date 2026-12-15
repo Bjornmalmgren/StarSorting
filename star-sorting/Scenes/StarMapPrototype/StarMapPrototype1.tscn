@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cnf5bs0ywgdxy"]
 
 [ext_resource type="Script" uid="uid://dyqh4j2liejyk" path="res://Scripts/StarMap/StarMapPrototype1.cs" id="1_6usu6"]
-[ext_resource type="Texture2D" uid="uid://bpd261jr1rxbs" path="res://Scenes/StarMapPrototype/test.png" id="2_1k2ha"]
 [ext_resource type="Script" uid="uid://bakmoic5cyp0f" path="res://Scripts/Grid.cs" id="3_7fhu6"]
 [ext_resource type="PackedScene" uid="uid://bqepf8s4nx4f5" path="res://Scenes/StarMapPrototype/Constellation.tscn" id="4_c6in8"]
 [ext_resource type="Script" uid="uid://defukebk2uqqb" path="res://Scripts/Managers/ConstellationManager.cs" id="5_3ghi2"]
+[ext_resource type="Texture2D" uid="uid://bqhk4qpiquqc1" path="res://Assets/Sprites/LensFlare.png" id="5_gokfv"]
 [ext_resource type="Texture2D" uid="uid://lcnice0eacv2" path="res://Images/StarConstelation03.png" id="6_1k2ha"]
 [ext_resource type="Texture2D" uid="uid://qqvvgalqlcjk" path="res://Images/StarConstelation01.png" id="6_gokfv"]
 [ext_resource type="Texture2D" uid="uid://dyxmxl765y4jt" path="res://Images/StarConstelation02.png" id="7_0ijk4"]
@@ -33,6 +33,13 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_g7wuw"]
 font_size = 24
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gokfv"]
+transparency = 1
+albedo_texture = ExtResource("5_gokfv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j7ty3"]
+material = SubResource("StandardMaterial3D_gokfv")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drx5q"]
 transparency = 1
 albedo_texture = ExtResource("6_gokfv")
@@ -54,12 +61,13 @@ albedo_texture = ExtResource("6_1k2ha")
 [sub_resource type="PlaneMesh" id="PlaneMesh_gtmse"]
 material = SubResource("StandardMaterial3D_aenr5")
 
-[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "ConstellationManager", "GridOverlay", "StarmapUI")]
+[node name="StarMapPrototype1" type="Node3D" unique_id=1944135883 node_paths=PackedStringArray("starMapGrid", "camera", "gridLabel", "holdingStarLabel", "starHolder", "ConstellationManager", "GridOverlay", "StarmapUI")]
 script = ExtResource("1_6usu6")
 starMapGrid = NodePath("StarMapGrid")
 camera = NodePath("Camera3D")
 gridLabel = NodePath("StarmapUI/GridLabel")
 holdingStarLabel = NodePath("StarmapUI/StarHoldingLabel")
+starHolder = NodePath("StarmapUI/MeshInstance3D")
 ConstellationManager = NodePath("ConstellationManager")
 GridOverlay = NodePath("GridPositionOverlay")
 StarmapUI = NodePath("StarmapUI")
@@ -161,7 +169,7 @@ layer = 6
 [node name="BesideMouse" type="Sprite2D" parent="StarmapUI" unique_id=1864029889]
 visible = false
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_1k2ha")
+texture = ExtResource("5_gokfv")
 
 [node name="GridLabel" type="Label" parent="StarmapUI" unique_id=1515303695]
 offset_left = 77.0
@@ -176,6 +184,10 @@ offset_top = -10.0
 offset_right = 115.0
 offset_bottom = 24.0
 label_settings = SubResource("LabelSettings_g7wuw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StarmapUI" unique_id=659797554]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, -9)
+mesh = SubResource("PlaneMesh_j7ty3")
 
 [node name="GridPositionOverlay" type="CanvasLayer" parent="." unique_id=1276819852]
 visible = false

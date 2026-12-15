@@ -118,9 +118,8 @@ D: Move Right
 
 Left Mouse Button: Pick up objects
 F: Interact with objects
-Tab: Open and close this menu
-E: In books goes to next page
-Q: In books goes to previous page"
+E/Right Arrow: In books goes to next page
+Q/Left Arrow: In books goes to previous page"
 
 [node name="StarMapInputs" type="Label" parent="Control/Panel" unique_id=599845009]
 layout_mode = 1
@@ -139,9 +138,7 @@ text = "Star Map Inputs
 Left Mouse Button: Picks up stars
 Right Mouse Button: Hold  and drag
 to move around
-
-Q: Switch to drawing mode
-Left Mouse Button: Hold it to draw"
+"
 
 [connection signal="pressed" from="Control/ResumeButton" to="." method="OnResumePressed"]
 [connection signal="pressed" from="Control/InputsButton" to="." method="OnInputsPressed"]
