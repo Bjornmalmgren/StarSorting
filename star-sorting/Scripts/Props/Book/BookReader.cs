@@ -174,12 +174,12 @@ public partial class BookReader : CanvasLayer
         {
 
             bookRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
-            bookRootControl.Size = workstationWindowSize;
+            bookRootControl.Size = popUpWindowSize;
 
 
             Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
             float offset = (float)GD.RandRange(-45.0, 45.0);
-            bookRootControl.Position = (viewportSize - workstationWindowSize) * 0.5f + new Vector2(offset, offset);
+            bookRootControl.Position = (viewportSize - popUpWindowSize) * 0.5f + new Vector2(offset, offset);
         }
         else
         {
