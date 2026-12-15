@@ -99,7 +99,7 @@ public partial class StarMapPrototype1 : Node3D
         }
         mousePositionWhenExiting = GetViewport().GetVisibleRect().Size * 0.5f;
 
-        Input.MouseMode = Input.MouseModeEnum.Captured;
+        Input.MouseMode = Input.MouseModeEnum.Hidden;
 
         //checks if this is the correct start position
 
@@ -240,22 +240,11 @@ public partial class StarMapPrototype1 : Node3D
         if (OperateStarMap && mouseCameraMovement)
         {
             //picking up stars
-            if (GetViewport().GetMousePosition().X > GetViewport().GetVisibleRect().Size.X / 2)
-            {
-                sideOfScreen = -1;
-                holdingStarLabel.Position = new Vector2(-100 - holdingStarLabel.Size.X, 0);
-                gridLabel.Position = new Vector2(-200, 50);
-                starHolder.FlipH = true;
-
-            }
-            else if (GetViewport().GetMousePosition().X < GetViewport().GetVisibleRect().Size.X / 2)
-            {
-                sideOfScreen = 1;
-                starHolder.FlipH = false;
-                holdingStarLabel.Position = new Vector2(100, 0);
-                gridLabel.Position = new Vector2(100, 50);
-            }
-            starHolder.Position = GetViewport().GetMousePosition() + new Vector2(50 * sideOfScreen, 0);
+            
+           
+            starHolder.Position = GetViewport().GetMousePosition()+new Vector2(-25,0) ;
+            holdingStarLabel.Position = new Vector2(100, 0);
+            gridLabel.Position = new Vector2(100, 50);
             //pickup
             if (InputManager.Instance.MouseLeftJustPressed && currentlyHoveringStar && CurrentlyHeldStar == null)
             {
@@ -310,7 +299,7 @@ public partial class StarMapPrototype1 : Node3D
             if (CurrentlyHeldStar != null)
             {
 
-                Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * sideOfScreen * zoomDiff, -0.15f, 0);
+                Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
                 //could cause performance issues later
                 
@@ -475,7 +464,7 @@ public partial class StarMapPrototype1 : Node3D
 
     public void StarMapEnter()
     {
-        Input.MouseMode = Input.MouseModeEnum.Confined;
+        Input.MouseMode = Input.MouseModeEnum.Hidden;
         GridOverlay.Visible = true;
         OperateStarMap = true;
         camera.Current = true;
