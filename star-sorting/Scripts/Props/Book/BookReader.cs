@@ -48,6 +48,7 @@ public partial class BookReader : CanvasLayer
     public List<Control> Pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
+    public bool InWorkStation = false;
     public void Initialize(BookData data, int page = -1)
     {
         if (data == null)
@@ -251,8 +252,7 @@ public partial class BookReader : CanvasLayer
             LeftPageRect.Visible = false;
             RightPageRect.Visible = true;
             RightPageRect.Texture = CoverPageTexture;
-            PinPageRight.Visible = false;
-            PinPageLeft.Visible = false;
+
         }
         else if(page == -1)
         {
@@ -312,6 +312,11 @@ public partial class BookReader : CanvasLayer
             PinPageLeft.Visible = false;
             PinPageRight.Visible = false;
             
+        }
+        if (!InWorkStation)
+        {
+            PinPageLeft.Visible = false;
+            PinPageRight.Visible = false;
         }
     }
 

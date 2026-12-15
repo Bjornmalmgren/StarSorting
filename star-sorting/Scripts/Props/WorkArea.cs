@@ -95,12 +95,9 @@ public partial class WorkArea : Node3D, IInteractable
            
             workTable.PlacedBooks[0].OpenReadingUI(UIMode.FullScreen);
 
-            workTable.PlacedBooks[0].ActiveBookUI.pinPageLeft.Pressed += PinPageNumberLeft;
-            workTable.PlacedBooks[0].ActiveBookUI.pinPageRight.Pressed += PinPageNumberRight;
-
-
-            
-            
+            workTable.PlacedBooks[0].ActiveBookUI.PinPageLeft.Pressed += PinPageNumberLeft;
+            workTable.PlacedBooks[0].ActiveBookUI.PinPageRight.Pressed += PinPageNumberRight;
+            workTable.PlacedBooks[0].ActiveBookUI.InWorkStation = true;
 
             GameEvents.Instance.EmitReadingStarted();
         }

@@ -68,9 +68,9 @@ size = Vector3(0.6671074, 0.02, 0.8314575)
 [sub_resource type="BoxShape3D" id="BoxShape3D_67vl3"]
 size = Vector3(0.6841278, 0.024230957, 0.83813477)
 
-[node name="WorkTable" type="Node3D" unique_id=1840593339 node_paths=PackedStringArray("workArea", "slotsContainer")]
+[node name="WorkTable" type="Node3D" unique_id=1840593339 node_paths=PackedStringArray("WorkArea", "slotsContainer")]
 script = ExtResource("2_j2qfn")
-workArea = NodePath("WorkArea")
+WorkArea = NodePath("WorkArea")
 slotsContainer = NodePath("table2/SnapSlotRoot")
 
 [node name="table2" type="MeshInstance3D" parent="." unique_id=469433593]
