@@ -177,15 +177,21 @@ public partial class StarMapPrototype1 : Node3D
         pinnedPage = page;
     }
 
+    
+
     private void ToggleBook(Book book)
     {
+
+        
         if (book.IsReadingOpen)
         {
-            book.CloseReadingUI();
+            book.ActiveBookUI.Visible = !book.ActiveBookUI.Visible;
         }
         else
         {
             book.OpenInWorkstation(pinnedPage);
+            //book.ActiveBookUI.Visible = true;
+            //book.ActiveBookUI.BookRootControl.Position = book.ActiveBookUI.BookRootControl.Size;
         }
     }
     //
@@ -399,8 +405,9 @@ public partial class StarMapPrototype1 : Node3D
 
         if (InputManager.Instance.PreviousPressed && CurrentlyHeldStar == null)
         {
-            starHolder.Visible = !starHolder.Visible;
-            ToggleBook(CelestialBook);
+            InputManager.Instance.PreviousPressed = false;
+            //starHolder.Visible = !starHolder.Visible;
+            
             //open book
             //foreach (Book book in bookTable.PlacedBooks)
             //{
@@ -473,6 +480,7 @@ public partial class StarMapPrototype1 : Node3D
         OperateStarMap = true;
         camera.Current = true;
         starHolder.Visible = true;
+        ToggleBook(CelestialBook);
         //if (storedBookContainer != null)
         //{
         //    storedBookContainer.Visible = true;
