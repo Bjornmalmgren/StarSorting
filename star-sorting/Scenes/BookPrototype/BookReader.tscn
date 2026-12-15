@@ -2,10 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c2f870rk3vyk2" path="res://Scripts/Props/Book/BookReader.cs" id="1_rrtj1"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ukaml"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i5mp3"]
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_67vl3"]
 viewport_path = NodePath("LeftSubviewport")
 
@@ -16,7 +12,7 @@ viewport_path = NodePath("RightSubviewport")
 layer = 3
 script = ExtResource("1_rrtj1")
 bookRootControl = NodePath("FullscreenOverlay/BookRoot")
-workstationWindowSize = Vector2(800, 571)
+workstationWindowSize = Vector2(500, 350)
 backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
 leftSubViewport = NodePath("LeftSubviewport")
 rightSubViewport = NodePath("RightSubviewport")
@@ -74,7 +70,6 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5
 anchor_bottom = 1.0
-texture = SubResource("PlaceholderTexture2D_ukaml")
 expand_mode = 1
 stretch_mode = 5
 
@@ -84,7 +79,6 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = SubResource("PlaceholderTexture2D_i5mp3")
 expand_mode = 1
 stretch_mode = 5
 

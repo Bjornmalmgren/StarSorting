@@ -77,11 +77,11 @@ public partial class CanvasDraw : Node2D
     // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
     {
-        if (InputManager.Instance.ChangeToDrawingModePressed && starMap.CurrentlyHeldStar == null && starMap.OperateStarMap)
+        if (InputManager.Instance.PreviousPressed && starMap.CurrentlyHeldStar == null && starMap.OperateStarMap)
         {
             InDrawMode = !InDrawMode;
             ShowDrawMenu(!Menu.Visible);
-            InputManager.Instance.ChangeToDrawingModePressed = false;
+            InputManager.Instance.PreviousPressed = false;
         }
         if (brush.Selected != selectedBrush)
         {

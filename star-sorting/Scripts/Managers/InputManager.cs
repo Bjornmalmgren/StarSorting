@@ -8,7 +8,7 @@ public partial class InputManager : Node
     public bool PickupPressed = false;
     public bool MoveFasterPressed = false;
     public bool NextPressed = false;
-    public bool ChangeToDrawingModePressed = false;
+    public bool PreviousPressed = false;
     public InputEventMouseMotion MouseMotion = new InputEventMouseMotion();
     public bool ScrollWheelUp = false;
     public bool ScrollWheelDown = false;
@@ -47,7 +47,7 @@ public partial class InputManager : Node
         //E
         NextPressed = Input.IsActionJustPressed("next");
         //Q
-        ChangeToDrawingModePressed = Input.IsActionJustPressed("change_to_drawing_mode");
+        PreviousPressed = Input.IsActionJustPressed("previous");
 
         TabMenuPressed = Input.IsActionJustPressed("tab_menu");
         //mouse motion

@@ -13,7 +13,7 @@ public partial class BookReader : CanvasLayer
     [Export]
     private Control bookRootControl;
     [Export]
-    private Vector2 workstationWindowSize = new Vector2(550, 380);
+    private Vector2 popUpWindowSize = new Vector2(500, 350);
 
     [Export]
     private ColorRect backgroundDimmer;
@@ -130,9 +130,9 @@ public partial class BookReader : CanvasLayer
             InputManager.Instance.NextPressed = false;
             OnButtonNextPressed();
         }
-        if (InputManager.Instance.ChangeToDrawingModePressed)
+        if (InputManager.Instance.PreviousPressed)
         {
-            InputManager.Instance.ChangeToDrawingModePressed = false;
+            InputManager.Instance.PreviousPressed = false;
             OnButtonPreviousPressed();
         }
     }
@@ -173,12 +173,12 @@ public partial class BookReader : CanvasLayer
         {
 
             bookRootControl.SetAnchorsPreset(Control.LayoutPreset.TopLeft);
-            bookRootControl.Size = workstationWindowSize;
+            bookRootControl.Size = popUpWindowSize;
 
 
             Vector2 viewportSize = bookRootControl.GetViewportRect().Size;
             float offset = (float)GD.RandRange(-45.0, 45.0);
-            bookRootControl.Position = (viewportSize - workstationWindowSize) * 0.5f + new Vector2(offset, offset);
+            bookRootControl.Position = (viewportSize - popUpWindowSize) * 0.5f + new Vector2(offset, offset);
         }
         else
         {
