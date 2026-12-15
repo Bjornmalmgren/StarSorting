@@ -80,9 +80,6 @@ public partial class StarMapPrototype1 : Node3D
     [Export]
     bool lmb = false;
 
-    bool wiggleMouse = false;
-    //1 or -1 othrwise wont work
-    int wiggleMouseDirection = 1;
     int pinnedPage = 0;
     public override void _Ready()
     {
@@ -270,7 +267,6 @@ public partial class StarMapPrototype1 : Node3D
 
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
-                wiggleMouse = false;
                 (CurrentlyHeldStar.GetParent() as ConstellationManager).CheckCorrectPosition((CurrentlyHeldStar as StarPrototype).StarIndex);
                 CurrentlyHeldStar = null;
                 InputManager.Instance.MouseLeftJustPressed = false;
@@ -311,47 +307,10 @@ public partial class StarMapPrototype1 : Node3D
                 Vector3 mouseToStar = camera.ProjectPosition(GetViewport().GetMousePosition(), 10) + new Vector3(1 * sideOfScreen * zoomDiff, -0.15f, 0);
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
                 //could cause performance issues later
-                bool closeEnough = false;
-                foreach(var constellation in constellations)
-                {
-                    for(int i = 0; i < constellation.CorrectPositions.Length;i++)
-                    {
-                        //checks if the held star is close to a position it belongs in
-                        if((CurrentlyHeldStar as StarPrototype).TypeOfStar == constellation.CorrectStars[i])
-                        {
-                            if(constellation.StarsInConstellation == 4)
-                            {
-                                //GD.Print(camera.ProjectPosition(GetViewport().GetMousePosition(), 10));
-                               // GD.Print();
-                            }
-                            
-                            //check how close it is
-                            if (camera.ProjectPosition(GetViewport().GetMousePosition(), 10).DistanceTo(new Vector3(constellation.CorrectPositions[i].X, constellation.CorrectPositions[i].Y, -10)) < 1)
-                            {
-                                
-                                //toggle wiggle mouse
-                                closeEnough = true;
-                                break;
-                            }
-                        }
-                    }
-                }
-                if (closeEnough)
-                {
-                    wiggleMouse = true;
-                }
-                else
-                {
-                    wiggleMouse = false;
-                }
+                
+               
             }
 
-            if (wiggleMouse)
-            {
-                //move the mouse right than left
-                GetViewport().WarpMouse(GetViewport().GetMousePosition() + new Vector2(2 * wiggleMouseDirection, 0));
-                wiggleMouseDirection *= -1;
-            }
 
             //zoom
             if (InputManager.Instance.ScrollWheelUp)
