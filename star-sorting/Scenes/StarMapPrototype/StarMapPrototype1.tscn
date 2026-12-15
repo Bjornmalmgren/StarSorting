@@ -114,7 +114,7 @@ OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser")]
 script = ExtResource("5_3ghi2")
-constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3")]
+constellations = [NodePath("../Constellation"), NodePath("../Constellation 2"), NodePath("../Constellation 3"), null]
 positionChoser = NodePath("ChosePosition")
 
 [node name="ChosePosition" type="Node3D" parent="ConstellationManager" unique_id=1072206434]
@@ -170,6 +170,7 @@ offset_bottom = 109.0
 text = "Press Q to toggle quill mode"
 
 [node name="NoteLabel" type="Label" parent="StarmapUI" unique_id=850653421]
+visible = false
 z_index = 2
 offset_left = 17.0
 offset_top = 297.0
