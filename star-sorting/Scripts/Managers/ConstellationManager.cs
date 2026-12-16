@@ -178,8 +178,10 @@ public partial class ConstellationManager : Node3D
     [Export]
     public Array<Node3D> Stars = new Array<Node3D>();
 
-    int randomXFloor = 100;
-    int randomXCeiling = 188;
+    [Export]
+    int randomXFloor = 1000;
+    [Export]
+    int randomXCeiling = 1088;
 
     int randomYFloor = 0;
     int randomYCeiling = 56;
