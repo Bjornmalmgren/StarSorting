@@ -3,7 +3,7 @@ using Godot.Collections;
 
 public enum StarType
 {
-    Thriple_Quasar,
+    Triple_Quasar,
     Blue_Giant,
     Red_Supergiant,
     Red_Dwarf,

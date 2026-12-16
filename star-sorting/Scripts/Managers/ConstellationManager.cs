@@ -649,7 +649,7 @@ public partial class ConstellationManager : Node3D
                 starSize = new Vector2(1.2f, 1.2f);
                 starColor = new Godot.Color(1f, 0f, 0f, 1);
                 break;
-            case StarType.Thriple_Quasar:
+            case StarType.Triple_Quasar:
                 starSize = new Vector2(1.6f, 1.6f);
                 starColor = Colors.Yellow;
                 break;
@@ -675,7 +675,7 @@ public partial class ConstellationManager : Node3D
         completeConstellations[completeConstellation].Visible = true;
         for(int i = 0; i < constellations[completeConstellation].correctStarsInConstellation.Count; i++)
         {
-            constellations[completeConstellation].correctStarsInConstellation[i].Visible = false;
+            (constellations[completeConstellation].correctStarsInConstellation[i].GetChild(0) as MeshInstance3D).Visible = false;
         }
         //reset all stars, bad for now
         foreach(var star in Stars)

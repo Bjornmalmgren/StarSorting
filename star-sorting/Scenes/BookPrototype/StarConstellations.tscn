@@ -47,7 +47,7 @@ offset_left = 204.0
 offset_top = 356.0
 offset_right = 319.0
 offset_bottom = 382.0
-text = "Thriple Quasar"
+text = "Triple Quasar"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label" type="Label" parent="Page1" unique_id=1258471309]
