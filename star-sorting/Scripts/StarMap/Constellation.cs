@@ -120,6 +120,7 @@ public partial class Constellation : Node3D
                     starInCorrectPosition[i] = true;
                     correctStarsInConstellation[i] = (GetParent() as StarMapPrototype1).ConstellationManager.Stars[StarIndex];
                     (correctStarsInConstellation[i].GetChild(0).GetChild(0).GetChild(0) as CollisionShape3D).Disabled = true;
+                    (correctStarsInConstellation[i].GetChild(1) as MeshInstance3D).Visible = true;
 
                 }
                 else

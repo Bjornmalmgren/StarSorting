@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwlur7j23gm0u"]
 
 [ext_resource type="Script" uid="uid://bru3ix2txammc" path="res://Scripts/StarMap/StarPrototype.cs" id="1_47l23"]
+[ext_resource type="Texture2D" uid="uid://bqhk4qpiquqc1" path="res://Assets/Sprites/LensFlare.png" id="2_n3biq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ghi2"]
 disable_receive_shadows = true
@@ -10,6 +11,14 @@ material = SubResource("StandardMaterial3D_3ghi2")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5nfw5"]
 radius = 1.4544195
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4y8y"]
+transparency = 1
+albedo_color = Color(0, 1, 0.116666794, 1)
+albedo_texture = ExtResource("2_n3biq")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5nfw5"]
+material = SubResource("StandardMaterial3D_a4y8y")
 
 [node name="Star" type="Node3D" unique_id=2036784439]
 script = ExtResource("1_47l23")
@@ -23,3 +32,8 @@ mesh = SubResource("SphereMesh_5nfw5")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Area3D" unique_id=2036991743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002362579, 0, 0)
 shape = SubResource("SphereShape3D_5nfw5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=650537720]
+transform = Transform3D(2, 0, 0, 0, 0.07525303, -1.9985838, 0, 1.9985838, 0.07525303, 0, 0, 0.32443702)
+visible = false
+mesh = SubResource("PlaneMesh_5nfw5")
