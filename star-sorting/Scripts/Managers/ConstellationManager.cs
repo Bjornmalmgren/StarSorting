@@ -675,7 +675,7 @@ public partial class ConstellationManager : Node3D
         completeConstellations[completeConstellation].Visible = true;
         for(int i = 0; i < constellations[completeConstellation].correctStarsInConstellation.Count; i++)
         {
-            constellations[completeConstellation].correctStarsInConstellation[i].Visible = false;
+            (constellations[completeConstellation].correctStarsInConstellation[i].GetChild(0) as MeshInstance3D).Visible = false;
         }
         //reset all stars, bad for now
         foreach(var star in Stars)

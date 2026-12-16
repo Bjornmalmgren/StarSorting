@@ -120,7 +120,7 @@ disabled = true
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 2
-CorrectPositions = PackedVector2Array(1022, 45, 1028, 43)
+CorrectPositions = PackedVector2Array(1022, 45, 1028.75, 42.75)
 CorrectStars = [0, 3]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 
