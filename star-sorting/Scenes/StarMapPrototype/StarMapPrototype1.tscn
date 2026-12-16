@@ -120,7 +120,7 @@ disabled = true
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 2
-CorrectPositions = PackedVector2Array(122, 45, 128, 43)
+CorrectPositions = PackedVector2Array(1022, 45, 1028, 43)
 CorrectStars = [0, 3]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 
@@ -128,7 +128,7 @@ OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 5
-CorrectPositions = PackedVector2Array(154, 45, 165, 46, 170, 42, 150, 38, 158, 35)
+CorrectPositions = PackedVector2Array(1054, 45, 1065, 46, 1070, 42, 1050, 38, 1058, 35)
 CorrectStars = [3, 1, 2, 4, 3]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,2")
 
@@ -137,7 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 63.984)
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
 StarsInConstellation = 4
-CorrectPositions = PackedVector2Array(129.5, 14, 134.5, 9.5, 134, 18, 138, 13)
+CorrectPositions = PackedVector2Array(1029.5, 14, 1034.5, 9.5, 1034, 18, 1038, 13)
 CorrectStars = [0, 3, 5, 1]
 OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
 
