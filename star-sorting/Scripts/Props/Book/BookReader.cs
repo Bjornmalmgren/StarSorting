@@ -1,6 +1,6 @@
 using Godot;
 using Godot.Collections;
-using System.Collections.Generic;
+
 
 public enum UIMode
 {
@@ -49,7 +49,7 @@ public partial class BookReader : CanvasLayer
 
     public Texture2D CoverPageTexture;
     
-    public List<Control> Pages = new();
+    public Dictionary<int, Control> Pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
     public void Initialize(BookData data, int page = -1)
@@ -72,40 +72,42 @@ public partial class BookReader : CanvasLayer
         {
             Control contentRoot = data.PagesContentScene.Instantiate<Control>();
 
+            int pageNumber = 1; //First page is page 1
             foreach (Node child in contentRoot.GetChildren())
             {
                 if (child is Control pageNode)
-                    Pages.Add(pageNode);
-            }
-
-            // Even indices (0, 2, 4...) -> Left container | Odd indices (1, 3, 5...) -> Right container
-            for (int i = 0; i < Pages.Count; i++)
-            {
-                SubViewport targetViewport = (i % 2 == 0) ? leftSubViewport : rightSubViewport;
-                Pages[i].Owner = null;
-                Pages[i].Reparent(targetViewport);
-
-                Pages[i].Visible = false;
-
-
-                
-            }
-            //handles the blackout of pages
-            for (int i = 0; i < GameProgression.Instance.ConstellationsPages.Count; i++)
-            {
-                if (GameProgression.Instance.ConstellationsPages[i].X == currentConstellation || GameProgression.Instance.ConstellationsPages[i].X < currentConstellation)
                 {
+                    // Odd page numbers (1, 3, 5...) -> Left | Even (2, 4, 6...) -> Right
+                    SubViewport targetViewport = (pageNumber % 2 != 0) ? leftSubViewport : rightSubViewport;
+                    pageNode.Owner = null;
+                    pageNode.Reparent(targetViewport);
+                    pageNode.Visible = false;
 
-                    var blackoutChild = Pages[i].FindChild("PageBlackout");
-                    (blackoutChild as TextureRect).Visible = false;
+                    Pages[pageNumber] = pageNode;
+                    pageNumber++;
                 }
             }
 
-                contentRoot.QueueFree();
+
+
+            //handles the blackout of pages
+            for (int i = 0; i < GameProgression.Instance.ConstellationsPages.Count; i++)
+            {
+                int targetPage = i + 1;
+                if (Pages.ContainsKey(targetPage) && GameProgression.Instance.ConstellationsPages[i].X <= currentConstellation)
+                {
+                    if (Pages[targetPage].FindChild("PageBlackout") is TextureRect blackout)
+                    {
+                        blackout.Visible = false;
+                    }
+                }
+            }
+
+            contentRoot.QueueFree();
         }
 
 
-        CurrentState = data.LeftAtPage;
+        CurrentState = (page > 0) ? Mathf.CeilToInt(page / 2f) : data.LeftAtPage;
         UpdateBookDisplay(page);
     }
     public void UnlockNextConstellationPage(int nextConstellation)
@@ -129,6 +131,13 @@ public partial class BookReader : CanvasLayer
             GameProgression.Instance.NewConstellationUnlocked += UnlockNextConstellationPage;
         }
         currentConstellation = GameProgression.Instance.GetCurrentConstellation();
+    }
+    public override void _ExitTree()
+    {
+        if (GameProgression.Instance != null)
+        {
+            GameProgression.Instance.NewConstellationUnlocked -= UnlockNextConstellationPage;
+        }
     }
     public override void _Process(double delta)
     {
@@ -248,96 +257,54 @@ public partial class BookReader : CanvasLayer
 
     }
 
-
-
-
-
-
-    private void UpdateBookDisplay(int page = -1)
+    private void UpdateBookDisplay(int page = 0)
     {
+        bool isPinned = page > 0;
         bool isClosed = (CurrentState == 0);
-        if (isClosed && page == -1)
+        if (isClosed && !isPinned)
         {
             PrevButton.Visible = false;
             LeftPageRect.Visible = false;
             RightPageRect.Visible = true;
             RightPageRect.Texture = CoverPageTexture;
-
         }
-        else if(page == -1)
+        else if (RightPageRect != null)
         {
-
-            if (RightPageRect != null)
-            {
-                RightPageRect.Visible = false;
-            }
+            RightPageRect.Visible = false;
         }
-        int leftIndex = (CurrentState - 1) * 2;
-        int rightIndex = leftIndex + 1;
-        bool hasLeftPage = (page != -1) ? (page == leftIndex && page >= 0 && page < Pages.Count): (!isClosed && leftIndex >= 0 && leftIndex < Pages.Count);
 
-        bool hasRightPage = (page != -1) ? (page == rightIndex && page >= 0 && page < Pages.Count): (!isClosed && rightIndex >= 0 && rightIndex < Pages.Count);
+
+        int leftPage = (CurrentState * 2) - 1;
+        int rightPage = CurrentState * 2;
+        bool hasLeftPage = isPinned? (page == leftPage && Pages.ContainsKey(leftPage)): (!isClosed && Pages.ContainsKey(leftPage));
+
+        bool hasRightPage = isPinned? (page == rightPage && Pages.ContainsKey(rightPage)) : (!isClosed && Pages.ContainsKey(rightPage));
 
         if (LeftPageView != null)
         {
             LeftPageView.Visible = hasLeftPage;
-
         }
         if (RightPageView != null)
-        {
-            RightPageView.Visible = hasRightPage;
+        { 
+            RightPageView.Visible = hasRightPage;   
         }
-        for (int i = 0; i < Pages.Count; i++)
-        {
-            if(page != -1)
-            {
-                if(page == i)
-                {
-                    Pages[i].Visible = true;
-                }
-                else
-                {
-                    Pages[i].Visible =false;
-                    
-                }
+        
 
-                if( i == rightIndex && i != page)
-                {
-                    RightPageRect.Texture = null;
-                }
-                else if(i == leftIndex && i != page) 
-                {
-                    LeftPageRect.Texture = null;
-                }
-            }
-            else
-            {
-                Pages[i].Visible = !isClosed && (i == leftIndex || i == rightIndex);
-            }
-            
+        foreach (var (pageNum, pageNode) in Pages)
+        {
+            pageNode.Visible = isPinned? (pageNum == page): (!isClosed && (pageNum == leftPage || pageNum == rightPage));
         }
+
         int totalSpreads = Mathf.CeilToInt(Pages.Count / 2f);
         if (PrevButton != null)
         {
-            PrevButton.Visible = CurrentState > 0;
-            PinPageLeft.Visible = CurrentState > 0;
+            PrevButton.Visible = !isPinned && CurrentState > 0;
+            PinPageLeft.Visible = !isPinned && hasLeftPage;
         }
         if (NextButton != null)
         {
-            NextButton.Visible = CurrentState < totalSpreads;
-            if(!isClosed)
-                PinPageRight.Visible = CurrentState < totalSpreads;
-            
-        }
-        if (CurrentState == 2)
-            PinPageRight.Visible = true;
-        if (page != -1)
-        {
-            PrevButton.Visible = false;
-            NextButton.Visible = false;
-            PinPageLeft.Visible = false;
-            PinPageRight.Visible = false;
-            
+            NextButton.Visible = !isPinned && CurrentState < totalSpreads;
+            PinPageRight.Visible = !isPinned && hasRightPage;
         }
 
     }
@@ -382,16 +349,14 @@ public partial class BookReader : CanvasLayer
 
     public void PinPageNumberLeft()
     {
-
-        int leftIndex = (CurrentState - 1) * 2;
-        GameEvents.Instance.EmitPagePin(leftIndex);
+        int leftPage = (CurrentState * 2) - 1; 
+        GameEvents.Instance.EmitPagePin(leftPage);
     }
 
     public void PinPageNumberRight()
     {
-
-        int leftIndex = (CurrentState - 1) * 2;
-        int rightIndex = leftIndex + 1;
-        GameEvents.Instance.EmitPagePin(rightIndex);
+        int rightPage = CurrentState * 2;  
+        GameEvents.Instance.EmitPagePin(rightPage);
     }
+
 }

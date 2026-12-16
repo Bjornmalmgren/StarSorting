@@ -24,6 +24,14 @@ public partial class Player : CharacterBody3D
     [Export]
     public RichTextLabel PlayerPickupLabel;
 
+    [Export]
+    private Control pinIconNode;
+
+    [Export]
+    private Label pinText;
+
+
+
     [ExportCategory("Variables")]
     [Export]
     public float Speed { get; set; } = 5.0f;
@@ -45,6 +53,7 @@ public partial class Player : CharacterBody3D
         Input.MouseMode = Input.MouseModeEnum.Captured;
         GameEvents.Instance.ReadingStarted += StartReading;
         GameEvents.Instance.StarmapStarted += StartOperatingStarmap;
+        GameEvents.Instance.PagePin += PagePinned;
     }
     public override void _ExitTree()
     {
@@ -52,6 +61,7 @@ public partial class Player : CharacterBody3D
         {
             GameEvents.Instance.ReadingStarted -= StartReading;
             GameEvents.Instance.StarmapStarted -= StartOperatingStarmap;
+            GameEvents.Instance.PagePin -= PagePinned;
         }
     }
     public override void _PhysicsProcess(double delta)
@@ -222,7 +232,11 @@ public partial class Player : CharacterBody3D
 
     //----------------------------
     //General interaction code
-
+    public void PagePinned(int page)
+    {
+        pinIconNode.Visible = true;
+        pinText.Text = page.ToString();
+    }
 
     //-----------------------------
     //Starmap code
@@ -248,7 +262,7 @@ public partial class Player : CharacterBody3D
     //Reading code
     public void StartReading()
     {
-        PlayerUI.Visible = false;
+       // PlayerUI.Visible = false;
         IsReading = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
@@ -256,7 +270,7 @@ public partial class Player : CharacterBody3D
     public void StopReading()
     {
         GameEvents.Instance.EmitReadingEnded();
-        PlayerUI.Visible = true;
+        //PlayerUI.Visible = true;
         IsReading = false;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
