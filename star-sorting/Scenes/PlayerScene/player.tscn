@@ -65,11 +65,15 @@ offset_left = 1038.0
 offset_top = 510.0
 offset_right = -682.0
 offset_bottom = -520.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PlayerInteractLabel" type="RichTextLabel" parent="Pivot/Camera3D/CanvasLayer/Control/VBoxContainer" unique_id=138828372]
 visible = false
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
 fit_content = true
 scroll_active = false
 
@@ -86,6 +90,8 @@ color = Color(0, 0, 0, 0.28627452)
 visible = false
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
 fit_content = true
 scroll_active = false
 
