@@ -93,6 +93,7 @@ theme_override_font_sizes/font_size = 40
 text = "Close game"
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1202413128]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
