@@ -647,7 +647,7 @@ public partial class ConstellationManager : Node3D
                 starSize = new Vector2(1.2f, 1.2f);
                 starColor = new Godot.Color(1f, 0f, 0f, 1);
                 break;
-            case StarType.Thriple_Quasar:
+            case StarType.Triple_Quasar:
                 starSize = new Vector2(1.6f, 1.6f);
                 starColor = Colors.Yellow;
                 break;
