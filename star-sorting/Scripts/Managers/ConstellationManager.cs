@@ -675,7 +675,11 @@ public partial class ConstellationManager : Node3D
         {
             constellations[completeConstellation].correctStarsInConstellation[i].Visible = false;
         }
-        
+        //reset all stars, bad for now
+        foreach(var star in Stars)
+        {
+            (star.GetChild(0).GetChild(0).GetChild(0) as CollisionShape3D).Disabled = false;
+        }
     }
 
 

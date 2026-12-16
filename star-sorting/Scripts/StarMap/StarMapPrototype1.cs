@@ -316,43 +316,79 @@ public partial class StarMapPrototype1 : Node3D
                 CurrentlyHeldStar.GlobalPosition = mouseToStar;
                 //could cause performance issues later
                 //loop and check if the mouse is close to the current constellation and held stars position
-                for(int i = 0; i < constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectStars.Count; i++)
+
+                //if there is multiple check which on eis closest amd onlt show that one
+                Array<int> multiIndexes = new Array<int>();
+                for(int i = 0; i < constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectStars.Count; i++) 
                 {
                     if (constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectStars[i] == (CurrentlyHeldStar as StarPrototype).TypeOfStar)
                     {
-                        Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[i];
-                        Color newColor = (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor;
-                        if ((new Vector3(starPosition.X, starPosition.Y,-9)).DistanceTo(starHolder.Position) < 1)
-                        {
-                            //100 opacity
-                            
-                            newColor.A = 1;
-                            (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
-                        } else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 2)
-                        {
-                            //75 opacity
-                            newColor.A = 0.75f;
-                            (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
-                        } else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 3)
-                        {
-                            //50 opacity
-                            newColor.A = 0.5f;
-                            (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
-                        }
-                        else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 4)
-                        {
-                            //25 opacity
-                            newColor.A = 0.25f;
-                            (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
-                        }
-                        else
-                        {
-                            //0 opacity
-                            newColor.A = 0;
-                            (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
-                        }
+                        multiIndexes.Add(i);
                     }
                 }
+
+                if(multiIndexes.Count == 1) 
+                {
+                    Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[0]];
+                    Color newColor = (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor;
+                    if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 2)
+                    {
+                        //100 opacity
+
+                        newColor.A = 1;
+                        (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    }
+                    else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 5)
+                    {
+                        //75 opacity
+                        newColor.A = 0.35f;
+                        (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    }
+                    else
+                    {
+                        //0 opacity
+                        newColor.A = 0.25f;
+                        (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    }
+                }
+                else if(multiIndexes.Count > 1)
+                {
+                    int closestIndex = 0;
+                    for(int i = 1; i < multiIndexes.Count; i++)
+                    {
+                        Vector2 starPositionCurrent = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[i]];
+                        Vector2 starPositionClosest = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[closestIndex]];
+                        float currentDistance = (new Vector3(starPositionCurrent.X, starPositionCurrent.Y, -9)).DistanceTo(starHolder.Position);
+                        float closestDistance = (new Vector3(starPositionClosest.X, starPositionClosest.Y, -9)).DistanceTo(starHolder.Position);
+                     
+                        if(currentDistance < closestDistance) closestIndex = multiIndexes[i];
+                    }
+
+                    Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[closestIndex];
+                    Color newColor = (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor;
+                    if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 2)
+                    {
+                        //100 opacity
+
+                        newColor.A = 1;
+                        (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    }
+                    //else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 5)
+                    //{
+                    //    //25 opacity
+                    //    newColor.A = 0.25f;
+                    //    (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    //}
+                    else
+                    {
+                        //0 opacity
+                        newColor.A = 0.1f;
+                        (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
+                    }
+                }
+
+
+                
                
             }
 
