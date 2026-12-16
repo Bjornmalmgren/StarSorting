@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bilx2i8agc0qt"]
 
 [ext_resource type="Script" uid="uid://druipep488x26" path="res://Scripts/Menus/PauseMenu.cs" id="1_0vmhm"]
+[ext_resource type="Texture2D" uid="uid://cpvcxyevttnan" path="res://Assets/Sprites/LetterFrame.png" id="2_no7rw"]
+[ext_resource type="LabelSettings" uid="uid://i5wt86quc6qy" path="res://Assets/Sprites/UILabels.tres" id="3_6xh6b"]
+[ext_resource type="Texture2D" uid="uid://bp1gj8br78w14" path="res://Assets/Sprites/ArrowKeyIcon.png" id="4_6xh6b"]
+[ext_resource type="Texture2D" uid="uid://b4aqehx386dkk" path="res://Assets/Sprites/MouseClickIcon.png" id="5_uwfi6"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1762634797 node_paths=PackedStringArray("inputPanel")]
 script = ExtResource("1_0vmhm")
@@ -89,13 +93,16 @@ theme_override_font_sizes/font_size = 40
 text = "Close game"
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1202413128]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="Control/Panel" unique_id=1832173887]
+color = Color(0.08424459, 0.09147047, 0.11721616, 1)
+polygon = PackedVector2Array(51, 31, 51, 1033, 1876, 1033, 1876, 31)
 
 [node name="PlayerInputs" type="Label" parent="Control/Panel" unique_id=852668675]
 layout_mode = 1
@@ -104,10 +111,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -363.0
-offset_top = -145.0
-offset_right = 4.1400146
-offset_bottom = 246.0
+offset_left = -1354.0
+offset_top = -445.0
+offset_right = -986.86
+offset_bottom = -54.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Player Inputs
@@ -128,10 +135,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 2.0
-offset_top = -145.0
-offset_right = 369.14
-offset_bottom = 246.0
+offset_left = -1416.0
+offset_top = -100.0
+offset_right = -1048.86
+offset_bottom = 291.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Star Map Inputs
@@ -139,6 +146,270 @@ Left Mouse Button: Picks up stars
 Right Mouse Button: Hold  and drag
 to move around
 "
+
+[node name="LetterFrame2" type="Sprite2D" parent="Control/Panel" unique_id=740498676]
+position = Vector2(336, 354)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame5" type="Sprite2D" parent="Control/Panel" unique_id=169105301]
+position = Vector2(336, 560)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame3" type="Sprite2D" parent="Control/Panel" unique_id=675228693]
+position = Vector2(471, 354)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame4" type="Sprite2D" parent="Control/Panel" unique_id=1759167297]
+position = Vector2(200, 355)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame6" type="Sprite2D" parent="Control/Panel" unique_id=1711816745]
+position = Vector2(336, 219)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame7" type="Sprite2D" parent="Control/Panel" unique_id=700461440]
+position = Vector2(1191.999, 272)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame8" type="Sprite2D" parent="Control/Panel" unique_id=318969177]
+position = Vector2(1191.999, 457)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame9" type="Sprite2D" parent="Control/Panel" unique_id=784503287]
+position = Vector2(1311.999, 309)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame10" type="Sprite2D" parent="Control/Panel" unique_id=1263772468]
+position = Vector2(1311.999, 482)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame11" type="Sprite2D" parent="Control/Panel" unique_id=1533569898]
+position = Vector2(324.99902, 806)
+texture = ExtResource("2_no7rw")
+
+[node name="LetterFrame12" type="Sprite2D" parent="Control/Panel" unique_id=55481238]
+position = Vector2(1234.999, 788)
+texture = ExtResource("2_no7rw")
+
+[node name="Label2" type="Label" parent="Control/Panel" unique_id=1983206667]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 321.99805
+offset_top = 309.4375
+offset_right = -1565.002
+offset_bottom = -687.5625
+text = "S"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Control/Panel" unique_id=1751624382]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 307.99902
+offset_top = 177.0
+offset_right = -1555.001
+offset_bottom = -820.0
+text = "W"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Control/Panel" unique_id=229951454]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 448.5
+offset_top = 312.4375
+offset_right = -1427.5
+offset_bottom = -684.5625
+text = "D"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArrowKeyIcon" type="Sprite2D" parent="Control/Panel" unique_id=1765261356]
+position = Vector2(1192.999, 272)
+rotation = -1.5707964
+scale = Vector2(0.859375, 0.859375)
+texture = ExtResource("4_6xh6b")
+
+[node name="ArrowKeyIcon2" type="Sprite2D" parent="Control/Panel" unique_id=5779995]
+position = Vector2(1193.9989, 458)
+rotation = 1.5707964
+scale = Vector2(0.859, 0.859)
+texture = ExtResource("4_6xh6b")
+
+[node name="Label4" type="Label" parent="Control/Panel" unique_id=1463216746]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1291.999
+offset_top = 258.0
+offset_right = -581.001
+offset_bottom = -722.125
+text = "Q"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Control/Panel" unique_id=2104481113]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.99902
+offset_top = 312.0
+offset_right = -1699.001
+offset_bottom = -685.0
+text = "A"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="Control/Panel" unique_id=1500198271]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1294.999
+offset_top = 437.0
+offset_right = -592.001
+offset_bottom = -560.0
+text = "E"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="Control/Panel" unique_id=677512871]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 318.50293
+offset_top = 516.4375
+offset_right = -1569.4971
+offset_bottom = -480.5625
+text = "F"
+label_settings = ExtResource("3_6xh6b")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MouseClickIcon" type="Sprite2D" parent="Control/Panel" unique_id=2116164726]
+position = Vector2(1235.999, 787)
+scale = Vector2(-0.695, 0.695)
+texture = ExtResource("5_uwfi6")
+
+[node name="MouseClickIcon2" type="Sprite2D" parent="Control/Panel" unique_id=1512652463]
+position = Vector2(325.02826, 805.9705)
+scale = Vector2(0.67233026, 0.67233026)
+texture = ExtResource("5_uwfi6")
+
+[node name="StarMapInputs2" type="Label" parent="Control/Panel" unique_id=1697487847]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 592.999
+offset_top = 304.0
+offset_right = -1015.001
+offset_bottom = -693.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Movement"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs3" type="Label" parent="Control/Panel" unique_id=1420284527]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1337.999
+offset_top = 718.0
+offset_right = -180.00098
+offset_bottom = -193.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Move around 
+starmap"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs4" type="Label" parent="Control/Panel" unique_id=663210839]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 458.99902
+offset_top = 527.0
+offset_right = -1149.001
+offset_bottom = -470.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Interact"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs5" type="Label" parent="Control/Panel" unique_id=2075633040]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1420.999
+offset_top = 290.0
+offset_right = -102.00098
+offset_bottom = -707.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Page Forward"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs6" type="Label" parent="Control/Panel" unique_id=1475455121]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1159.999
+offset_top = 861.0
+offset_right = -358.00098
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hold"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs7" type="Label" parent="Control/Panel" unique_id=1157186913]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 438.99902
+offset_top = 727.0
+offset_right = -1040.001
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Pick up star
+/ Pick up object"
+label_settings = ExtResource("3_6xh6b")
+
+[node name="StarMapInputs8" type="Label" parent="Control/Panel" unique_id=1402280022]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1426.999
+offset_top = 442.0
+offset_right = -181.00098
+offset_bottom = -555.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Page Back"
+label_settings = ExtResource("3_6xh6b")
 
 [connection signal="pressed" from="Control/ResumeButton" to="." method="OnResumePressed"]
 [connection signal="pressed" from="Control/InputsButton" to="." method="OnInputsPressed"]
