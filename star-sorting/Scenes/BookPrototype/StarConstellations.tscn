@@ -8,11 +8,12 @@
 
 [sub_resource type="DrawableTexture2D" id="DrawableTexture2D_25xp6"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_p5lo7"]
-font_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_67vl3"]
 font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p5lo7"]
+font_size = 20
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_n1k6e"]
@@ -21,6 +22,9 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_dlhl3"]
 gradient = SubResource("Gradient_n1k6e")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0n2ah"]
+font_color = Color(0, 0, 0, 1)
 
 [node name="StarConstellations" type="Control" unique_id=24946020]
 layout_mode = 3
@@ -40,16 +44,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("DrawableTexture2D_25xp6")
 
-[node name="Label2" type="Label" parent="Page1" unique_id=2027400310]
-z_index = 2
-layout_mode = 0
-offset_left = 204.0
-offset_top = 356.0
-offset_right = 319.0
-offset_bottom = 382.0
-text = "Triple Quasar"
-label_settings = SubResource("LabelSettings_p5lo7")
-
 [node name="Label" type="Label" parent="Page1" unique_id=1258471309]
 layout_mode = 0
 offset_left = 180.0
@@ -62,20 +56,30 @@ horizontal_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="Page1" unique_id=1547936518]
 layout_mode = 0
-offset_left = 126.0
-offset_top = 327.0
-offset_right = 577.0
-offset_bottom = 727.0
+offset_left = 28.0
+offset_top = 210.0
+offset_right = 682.0
+offset_bottom = 866.0
 texture = ExtResource("2_fu1nh")
 expand_mode = 1
+
+[node name="Label2" type="Label" parent="Page1" unique_id=2027400310]
+z_index = 2
+layout_mode = 0
+offset_left = 159.0
+offset_top = 266.0
+offset_right = 274.0
+offset_bottom = 292.0
+text = "Triple Quasar"
+label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label3" type="Label" parent="Page1" unique_id=1959730]
 z_index = 2
 layout_mode = 0
-offset_left = 404.0
-offset_top = 441.0
-offset_right = 494.0
-offset_bottom = 467.0
+offset_left = 441.0
+offset_top = 488.0
+offset_right = 531.0
+offset_bottom = 514.0
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
@@ -133,25 +137,26 @@ horizontal_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="Page2" unique_id=1649014862]
 layout_mode = 0
-offset_left = 126.0
-offset_top = 327.0
-offset_right = 577.0
-offset_bottom = 727.0
+offset_left = 35.0
+offset_top = 218.0
+offset_right = 676.0
+offset_bottom = 892.0
 texture = ExtResource("3_xpgjp")
 expand_mode = 1
 
 [node name="Label2" type="Label" parent="Page2" unique_id=1284685680]
 z_index = 2
 layout_mode = 0
-offset_left = 185.0
-offset_top = 394.99997
-offset_right = 275.0
-offset_bottom = 420.99997
+offset_left = 119.0
+offset_top = 333.00003
+offset_right = 220.0
+offset_bottom = 361.00003
 rotation = 0.009119408
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label3" type="Label" parent="Page2" unique_id=916917013]
+visible = false
 z_index = 2
 layout_mode = 0
 offset_left = 228.0
@@ -176,10 +181,10 @@ label_settings = SubResource("LabelSettings_p5lo7")
 [node name="Label5" type="Label" parent="Page2" unique_id=333985313]
 z_index = 2
 layout_mode = 0
-offset_left = 114.999985
-offset_top = 535.0
-offset_right = 211.99998
-offset_bottom = 561.0
+offset_left = 62.0
+offset_top = 566.0
+offset_right = 183.0
+offset_bottom = 594.0
 rotation = 0.009119408
 text = "White Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
@@ -187,10 +192,10 @@ label_settings = SubResource("LabelSettings_p5lo7")
 [node name="Label6" type="Label" parent="Page2" unique_id=43340520]
 z_index = 2
 layout_mode = 0
-offset_left = 262.99997
-offset_top = 632.99994
-offset_right = 352.99997
-offset_bottom = 658.99994
+offset_left = 240.99997
+offset_top = 734.0
+offset_right = 341.99997
+offset_bottom = 762.0
 rotation = 0.009119408
 text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
@@ -226,10 +231,10 @@ horizontal_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="Page3" unique_id=522743132]
 layout_mode = 0
-offset_left = 126.0
-offset_top = 327.0
-offset_right = 577.0
-offset_bottom = 727.0
+offset_left = 75.0
+offset_top = 226.0
+offset_right = 632.0
+offset_bottom = 933.0
 texture = ExtResource("4_6f2v8")
 expand_mode = 1
 
@@ -248,20 +253,20 @@ label_settings = SubResource("LabelSettings_p5lo7")
 [node name="Label3" type="Label" parent="Page3" unique_id=1017422338]
 z_index = 2
 layout_mode = 0
-offset_left = 421.0
-offset_top = 320.0
-offset_right = 511.0
-offset_bottom = 346.0
+offset_left = 504.0
+offset_top = 241.0
+offset_right = 605.0
+offset_bottom = 269.0
 text = "Blue Giant"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label4" type="Label" parent="Page3" unique_id=2127476484]
 z_index = 2
 layout_mode = 0
-offset_left = 509.99997
-offset_top = 493.99994
-offset_right = 631.0
-offset_bottom = 519.99994
+offset_left = 421.0
+offset_top = 437.99994
+offset_right = 572.0
+offset_bottom = 465.99994
 rotation = 0.009119408
 text = "Red SuperGiant"
 label_settings = SubResource("LabelSettings_p5lo7")
@@ -291,6 +296,7 @@ text = "Red Dwarf"
 label_settings = SubResource("LabelSettings_p5lo7")
 
 [node name="Label7" type="Label" parent="Page3" unique_id=839402848]
+visible = false
 z_index = 2
 layout_mode = 0
 offset_left = 228.0
@@ -331,9 +337,9 @@ horizontal_alignment = 1
 
 [node name="TextureRect2" type="TextureRect" parent="Page4" unique_id=416487930]
 layout_mode = 0
-offset_left = 116.0
+offset_left = 52.0
 offset_top = 200.0
-offset_right = 567.0
+offset_right = 648.0
 offset_bottom = 600.0
 texture = ExtResource("5_uqxu6")
 expand_mode = 1
@@ -361,7 +367,7 @@ blue glow should be with a size smaller than the last one
 but still big.
 
 "
-label_settings = SubResource("LabelSettings_p5lo7")
+label_settings = SubResource("LabelSettings_0n2ah")
 
 [node name="Label3" type="Label" parent="Page4" unique_id=803649782]
 visible = false
