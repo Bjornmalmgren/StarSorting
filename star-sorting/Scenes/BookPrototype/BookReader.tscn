@@ -12,6 +12,7 @@ viewport_path = NodePath("RightSubviewport")
 layer = 3
 script = ExtResource("1_rrtj1")
 bookRootControl = NodePath("FullscreenOverlay/BookRoot")
+popUpWindowSize = Vector2(600, 420)
 backgroundDimmer = NodePath("FullscreenOverlay/ColorRect")
 leftSubViewport = NodePath("LeftSubviewport")
 rightSubViewport = NodePath("RightSubviewport")
