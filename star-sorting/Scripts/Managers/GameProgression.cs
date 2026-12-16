@@ -29,7 +29,10 @@ public partial class GameProgression : Node
 	public override void _Process(double delta)
 	{
 	}
-
+    public void ResetGameProgression()
+    {
+        currentConstellation = 0;
+    }
     public void NextConstellation()
     {
         currentConstellation++;

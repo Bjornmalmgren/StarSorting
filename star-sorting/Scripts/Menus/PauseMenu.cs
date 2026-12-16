@@ -17,6 +17,7 @@ public partial class PauseMenu : CanvasLayer
     public void OnRestartPressed()
     {
         GetTree().ReloadCurrentScene();
+        GameProgression.Instance.ResetGameProgression();
     }
     public void OnClosePressed()
     {
