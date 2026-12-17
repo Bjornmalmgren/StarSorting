@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bqepf8s4nx4f5" path="res://Scenes/StarMapPrototype/Constellation.tscn" id="4_c6in8"]
 [ext_resource type="Script" uid="uid://defukebk2uqqb" path="res://Scripts/Managers/ConstellationManager.cs" id="5_3ghi2"]
 [ext_resource type="Texture2D" uid="uid://bqhk4qpiquqc1" path="res://Assets/Sprites/LensFlare.png" id="5_gokfv"]
-[ext_resource type="Texture2D" uid="uid://lcnice0eacv2" path="res://Images/StarConstelation03.png" id="6_1k2ha"]
 [ext_resource type="Texture2D" uid="uid://qqvvgalqlcjk" path="res://Images/StarConstelation01.png" id="6_gokfv"]
-[ext_resource type="Texture2D" uid="uid://dyxmxl765y4jt" path="res://Images/StarConstelation02.png" id="7_0ijk4"]
+[ext_resource type="Texture2D" uid="uid://dfcov2h28djlr" path="res://Images/StarConstelation05.png" id="7_gokfv"]
+[ext_resource type="Texture2D" uid="uid://b52a1sag2al6y" path="res://Images/StarConstelation04.png" id="8_0ijk4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fhu6"]
 albedo_color = Color(1, 0, 0, 1)
@@ -49,14 +49,14 @@ material = SubResource("StandardMaterial3D_drx5q")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_856jo"]
 transparency = 1
-albedo_texture = ExtResource("7_0ijk4")
+albedo_texture = ExtResource("7_gokfv")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ip3n7"]
 material = SubResource("StandardMaterial3D_856jo")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aenr5"]
 transparency = 1
-albedo_texture = ExtResource("6_1k2ha")
+albedo_texture = ExtResource("8_0ijk4")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gtmse"]
 material = SubResource("StandardMaterial3D_aenr5")
@@ -127,19 +127,19 @@ OrderToDrawBetweenStars = PackedStringArray("0,1", "1.0")
 [node name="Constellation 2" parent="." unique_id=37396266 node_paths=PackedStringArray("Camera", "starMapGridMesh") instance=ExtResource("4_c6in8")]
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
-StarsInConstellation = 5
-CorrectPositions = PackedVector2Array(1054, 45, 1065, 46, 1070, 42, 1050, 38, 1058, 35)
-CorrectStars = [3, 1, 2, 4, 3]
-OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,2")
+StarsInConstellation = 7
+CorrectPositions = PackedVector2Array(1054.2, 45.25, 1050.9, 41.5, 1050.5, 35.35, 1051.26, 29, 1046.5, 26, 1052.82, 18.1, 1057.6, 23.2)
+CorrectStars = [3, 4, 3, 1, 0, 1, 2]
+OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,4", "4,5", "5,6", "6,3")
 
 [node name="Constellation 3" parent="." unique_id=1352842749 node_paths=PackedStringArray("Camera", "starMapGridMesh") instance=ExtResource("4_c6in8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 63.984)
 Camera = NodePath("../Camera3D")
 starMapGridMesh = NodePath("../StarMapGrid")
-StarsInConstellation = 4
-CorrectPositions = PackedVector2Array(1029.5, 14, 1034.5, 9.5, 1034, 18, 1038, 13)
-CorrectStars = [0, 3, 5, 1]
-OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "3,0")
+StarsInConstellation = 9
+CorrectPositions = PackedVector2Array(1014.53, 9.535, 1020.97, 12.66, 1025.12, 19.07, 1018.28, 24.73, 1030.57, 13.79, 1035.39, 8.656, 1032.74, 24.57, 1032.56, 32.8, 1035.45, 35.44)
+CorrectStars = [3, 4, 0, 2, 5, 1, 4, 3, 0]
+OrderToDrawBetweenStars = PackedStringArray("0,1", "1,2", "2,3", "2,4", "4,5", "2,6", "6,7", "7,8")
 
 [node name="ConstellationManager" type="Node3D" parent="." unique_id=271282735 node_paths=PackedStringArray("constellations", "positionChoser", "completeConstellations")]
 script = ExtResource("5_3ghi2")
@@ -241,11 +241,11 @@ visible = false
 mesh = SubResource("PlaneMesh_g7wuw")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=849871632]
-transform = Transform3D(12, 0, 0, 0, -5.2453663e-07, -12, 0, 12, -5.2453663e-07, 60.45149, 41.02342, -9.130196)
+transform = Transform3D(18, 0, 0, 0, -7.86805e-07, -18, 0, 18, -7.86805e-07, 52.07695, 32.79767, -9.04557)
 visible = false
 mesh = SubResource("PlaneMesh_ip3n7")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1780515031]
-transform = Transform3D(10, 0, 0, 0, -4.371139e-07, -10, 0, 10, -4.371139e-07, 34, 14, -9)
+transform = Transform3D(17, 0, 0, 0, -7.430936e-07, -17, 0, 17, -7.430936e-07, 23.920038, 20.941734, -9)
 visible = false
 mesh = SubResource("PlaneMesh_gtmse")

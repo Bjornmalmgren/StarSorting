@@ -19,10 +19,11 @@ public partial class GameProgression : Node
         Instance = this;
 
         //hardcoded for now
-        ConstellationsPages.Add(new Vector2(0, 0));
-        ConstellationsPages.Add(new Vector2(1, 1));
+        ConstellationsPages.Add(new Vector2(0, 1));
         ConstellationsPages.Add(new Vector2(1, 2));
-        ConstellationsPages.Add(new Vector2(2, 3));
+        ConstellationsPages.Add(new Vector2(1, 3));
+        ConstellationsPages.Add(new Vector2(2, 4));
+        ConstellationsPages.Add(new Vector2(2, 5));
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
