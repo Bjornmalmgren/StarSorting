@@ -360,11 +360,11 @@ public partial class StarMapPrototype1 : Node3D
                         Vector2 starPositionClosest = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[closestIndex]];
                         float currentDistance = (new Vector3(starPositionCurrent.X, starPositionCurrent.Y, -9)).DistanceTo(starHolder.Position);
                         float closestDistance = (new Vector3(starPositionClosest.X, starPositionClosest.Y, -9)).DistanceTo(starHolder.Position);
-                     
-                        if(currentDistance < closestDistance) closestIndex = multiIndexes[i];
+                        
+                        if(currentDistance < closestDistance) closestIndex = i;
                     }
 
-                    Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[closestIndex];
+                    Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[closestIndex]];
                     Color newColor = (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor;
                     if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 2)
                     {
