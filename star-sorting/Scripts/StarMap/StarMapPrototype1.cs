@@ -81,7 +81,7 @@ public partial class StarMapPrototype1 : Node3D
     [Export]
     bool lmb = false;
 
-    int pinnedPage = 1;
+    int pinnedPage = -1;
     public override void _Ready()
     {
         
@@ -331,14 +331,14 @@ public partial class StarMapPrototype1 : Node3D
                 {
                     Vector2 starPosition = constellations[GameProgression.Instance.GetCurrentConstellation()].CorrectPositions[multiIndexes[0]];
                     Color newColor = (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor;
-                    if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 2)
+                    if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 1.0f)
                     {
                         //100 opacity
 
                         newColor.A = 1;
                         (starHolder.Mesh.SurfaceGetMaterial(0) as StandardMaterial3D).AlbedoColor = newColor;
                     }
-                    else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 5)
+                    else if ((new Vector3(starPosition.X, starPosition.Y, -9)).DistanceTo(starHolder.Position) < 5.0f)
                     {
                         //75 opacity
                         newColor.A = 0.35f;

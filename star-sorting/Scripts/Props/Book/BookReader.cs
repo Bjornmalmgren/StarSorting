@@ -52,6 +52,10 @@ public partial class BookReader : CanvasLayer
     public Dictionary<int, Control> Pages = new();
     public int CurrentState = 0; // 0 = Closed cover, 1+ = Open spreads
     private int currentConstellation = 0;
+
+    private Color pressedButton = new Color(0, 1, 0);
+
+
     public void Initialize(BookData data, int page = -1)
     {
         if (data == null)
@@ -266,12 +270,17 @@ public partial class BookReader : CanvasLayer
             PrevButton.Visible = false;
             LeftPageRect.Visible = false;
             RightPageRect.Visible = true;
+            
+            
             RightPageRect.Texture = CoverPageTexture;
+            
+            
         }
         else if (RightPageRect != null)
         {
             RightPageRect.Visible = false;
-        }
+        } 
+
 
 
         int leftPage = (CurrentState * 2) - 1;
@@ -292,6 +301,7 @@ public partial class BookReader : CanvasLayer
 
         foreach (var (pageNum, pageNode) in Pages)
         {
+            GD.Print(isPinned);
             pageNode.Visible = isPinned? (pageNum == page): (!isClosed && (pageNum == leftPage || pageNum == rightPage));
         }
 
@@ -306,7 +316,13 @@ public partial class BookReader : CanvasLayer
             NextButton.Visible = !isPinned && CurrentState < totalSpreads;
             PinPageRight.Visible = !isPinned && hasRightPage;
         }
-
+        //dont remove make sure we dont have any pinning on startup
+        if (page == -1)
+        {
+            RightPageRect.Texture = null;
+            RightPageRect.Visible = false;
+            NextButton.Visible = false;
+        }
     }
 
     //Rotate texture helper
@@ -349,14 +365,26 @@ public partial class BookReader : CanvasLayer
 
     public void PinPageNumberLeft()
     {
+        CleanUpPin();
+        PinPageLeft.AddThemeColorOverride("icon_normal_color", pressedButton);
+        PinPageLeft.AddThemeColorOverride("icon_hovered_color", pressedButton);
+        PinPageLeft.AddThemeColorOverride("icon_focused_color", pressedButton);
         int leftPage = (CurrentState * 2) - 1; 
         GameEvents.Instance.EmitPagePin(leftPage);
     }
 
     public void PinPageNumberRight()
     {
-        int rightPage = CurrentState * 2;  
+        CleanUpPin();
+        int rightPage = CurrentState * 2;
+        PinPageRight.AddThemeColorOverride("icon_normal_color", pressedButton);
         GameEvents.Instance.EmitPagePin(rightPage);
+    }
+
+    void CleanUpPin()
+    {
+        PinPageLeft.RemoveThemeColorOverride("icon_normal_color");
+        PinPageRight.RemoveThemeColorOverride("icon_normal_color");
     }
 
 }

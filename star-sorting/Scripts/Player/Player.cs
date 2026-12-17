@@ -24,11 +24,11 @@ public partial class Player : CharacterBody3D
     [Export]
     public RichTextLabel PlayerPickupLabel;
 
-    [Export]
-    private Control pinIconNode;
-
-    [Export]
-    private Label pinText;
+    //[Export]
+    //private Control pinIconNode;
+    //
+    //[Export]
+    //private Label pinText;
 
 
 
@@ -234,8 +234,8 @@ public partial class Player : CharacterBody3D
     //General interaction code
     public void PagePinned(int page)
     {
-        pinIconNode.Visible = true;
-        pinText.Text = page.ToString();
+        //pinIconNode.Visible = true;
+        //pinText.Text = page.ToString();
     }
 
     //-----------------------------

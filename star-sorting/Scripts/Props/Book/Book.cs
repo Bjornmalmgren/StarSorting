@@ -251,7 +251,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     }
     //----------------------------------------------------------------------------------------
     //IReadable Implementation
-    public void OpenReadingUI(UIMode mode = UIMode.FullScreen, int page = -1)
+    public void OpenReadingUI(UIMode mode = UIMode.FullScreen, int page = 0)
     {
         if (ActiveBookUI != null || bookReaderScene == null || Data == null)
         {
@@ -291,7 +291,7 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
             GameEvents.Instance.ReadingEnded -= CloseReadingUI;
         }
     }
-    public void OpenInWorkstation(int page = -1)
+    public void OpenInWorkstation(int page = 0)
     {
         OpenReadingUI(UIMode.PopupWindow,page); 
     }
