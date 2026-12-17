@@ -16,9 +16,9 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
     [Export] private PackedScene bookReaderScene;
     [Export] private Node3D modelPivot;
     [Export] private Area3D interactableArea;
-
-    [Export]
-    private Label3D interactPrompt;
+   
+   // [Export]
+   // private Label3D interactPrompt;
 
     [ExportCategory("Parameters")]
     [Export]
@@ -241,13 +241,13 @@ public partial class Book : RigidBody3D, IInteractable, IPickable
         {
             return;
         }
-        interactPrompt.Text = PromptMessage;
-        interactPrompt.Visible = true;
+       // interactPrompt.Text = PromptMessage;
+       // interactPrompt.Visible = true;
     }
 
     public void HidePrompt()
     {
-        interactPrompt.Visible = false;
+        //interactPrompt.Visible = false;
     }
     //----------------------------------------------------------------------------------------
     //IReadable Implementation
