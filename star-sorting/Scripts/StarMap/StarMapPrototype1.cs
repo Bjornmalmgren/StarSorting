@@ -81,7 +81,7 @@ public partial class StarMapPrototype1 : Node3D
     [Export]
     bool lmb = false;
 
-    int pinnedPage = 0;
+    int pinnedPage = 1;
     public override void _Ready()
     {
         
