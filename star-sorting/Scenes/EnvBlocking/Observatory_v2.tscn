@@ -86,22 +86,22 @@ data = PackedVector3Array(-0.6523, 0.5198, 0.233, -0.6343, 0.519, 0.24669999, -0
 
 [node name="observatory test scene_v2" unique_id=1615855448 instance=ExtResource("1_mubur")]
 
-[node name="angle" parent="." index="0" unique_id=1409871389]
+[node name="angle" parent="." index="0" unique_id=1793891633]
 visible = false
 
-[node name="angle_002" parent="." index="1" unique_id=1795058714]
+[node name="angle_002" parent="." index="1" unique_id=810630850]
 visible = false
 
-[node name="books" parent="." index="2" unique_id=539302213]
+[node name="books" parent="." index="2" unique_id=631128884]
 visible = false
 material_override = ExtResource("3_cmy58")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="dome" parent_id_path=PackedInt32Array(942193428) index="0" unique_id=96808214]
+[node name="StaticBody3D" type="StaticBody3D" parent="dome" parent_id_path=PackedInt32Array(1181720819) index="0" unique_id=96808214]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="dome/StaticBody3D" index="0" unique_id=631045826]
 shape = SubResource("ConcavePolygonShape3D_fvwcg")
 
-[node name="floor" parent="." index="4" unique_id=1311098607]
+[node name="floor" parent="." index="4" unique_id=1635565506]
 visible = false
 material_override = ExtResource("4_kdbcn")
 
@@ -113,7 +113,7 @@ shape = SubResource("ConvexPolygonShape3D_mubur")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="floor/CollisionBody" index="1" unique_id=1302771141]
 shape = SubResource("ConvexPolygonShape3D_3fqx6")
 
-[node name="platform" parent="." index="5" unique_id=520352536]
+[node name="platform" parent="." index="5" unique_id=329836188]
 visible = false
 material_override = ExtResource("2_3fqx6")
 
@@ -128,18 +128,18 @@ transform = Transform3D(0.28415912, 0, 0, 0, 0.28415912, 0, 0, 0, 0.28415912, 5.
 visible = false
 mesh = ExtResource("5_1hybo")
 
-[node name="shelves" parent="." index="6" unique_id=272154526]
+[node name="shelves" parent="." index="6" unique_id=509942520]
 visible = false
 material_override = ExtResource("7_6n7g6")
 
-[node name="Sphere" parent="." index="7" unique_id=965908206]
+[node name="Sphere" parent="." index="7" unique_id=907706654]
 visible = false
 
-[node name="table" parent="." index="8" unique_id=952600679]
+[node name="table" parent="." index="8" unique_id=1657138180]
 transform = Transform3D(3.519155, 0, 0, 0, 3.519155, 0, 0, 0, 3.519155, 5.0463867, 0.68879974, -10.403446)
 material_override = ExtResource("8_ehf6g")
 
-[node name="the orb" parent="." index="9" unique_id=185311209 node_paths=PackedStringArray("interactPrompt")]
+[node name="the orb" parent="." index="9" unique_id=257859314 node_paths=PackedStringArray("interactPrompt")]
 transform = Transform3D(2.828427, 1.4142135, 2.4494896, 0, 3.4641016, -2, -2.828427, 1.4142135, 2.4494896, -0.4677757, 3.4456387, 0.73786044)
 material_override = ExtResource("3_1hybo")
 material_overlay = ExtResource("9_ehf6g")
@@ -167,15 +167,16 @@ outline_size = 5
 visible = false
 shape = SubResource("ConvexPolygonShape3D_g5xx3")
 
-[node name="window" parent="." index="10" unique_id=1323999394]
+[node name="window" parent="." index="10" unique_id=1247126842]
 material_override = ExtResource("10_6n7g6")
 
-[node name="window_001" parent="." index="11" unique_id=725879687]
+[node name="window_001" parent="." index="11" unique_id=755657656]
 visible = false
 material_override = ExtResource("2_3fqx6")
 
 [node name="window_002" type="MeshInstance3D" parent="." index="12" unique_id=1912616890]
 transform = Transform3D(4.229, 0, 0, 0, 4.229, 0, 0, 0, 4.229, -0.423, -1.38, 0.652)
+visible = false
 mesh = SubResource("ArrayMesh_cmy58")
 
 [node name="Floor03" type="MeshInstance3D" parent="." index="13" unique_id=2032706819]
